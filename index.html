@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>המנויים שלנו | בחרו את המסלול שלכם</title>
-<meta name="description" content="שישה מנויים. פרסומות בכולם.">
+<title>Our Subscriptions | Choose your plan</title>
+<meta name="description" content="Six subscriptions. Ads in all of them.">
 <style>
 :root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#4f46e5;--brand-d:#4338ca;--soft:#eef2ff;--green:#16a34a;--amber:#f59e0b}
 *{box-sizing:border-box}
@@ -42,7 +42,7 @@ section{padding:80px 0}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 24px}
 .plan.hot{border:2px solid var(--brand);box-shadow:0 20px 50px #4f46e526;transform:translateY(-8px)}
-.tag{position:absolute;top:-14px;right:50%;transform:translateX(50%);background:var(--brand);color:#fff;font-size:.8rem;font-weight:700;padding:5px 16px;border-radius:99px;white-space:nowrap}
+.tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:.8rem;font-weight:700;padding:5px 16px;border-radius:99px;white-space:nowrap}
 .plan h3{margin:0;font-size:1.3rem}
 .plan .sub{color:var(--muted);font-size:.95rem;margin:2px 0 18px;min-height:3em}
 .price{display:flex;align-items:baseline;gap:6px}
@@ -60,7 +60,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(-
 th,td{padding:16px;text-align:center;border-bottom:1px solid var(--line)}
 th{font-size:1.05rem}
 th.hot,td.hot{background:var(--soft)}
-td:first-child,th:first-child{text-align:right;font-weight:600}
+td:first-child,th:first-child{text-align:left;font-weight:600}
 tr:last-child td{border-bottom:0}
 .faq{max-width:720px;margin:auto}
 details{border-bottom:1px solid var(--line);padding:18px 0}
@@ -79,7 +79,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
 .md p{color:var(--muted);margin:0 0 20px}
 .md .btn{width:100%}
 .md .btn:disabled{opacity:.45;cursor:not-allowed}
-.x{position:absolute;top:12px;left:14px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted)}
+.x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted)}
 .adb{background:linear-gradient(135deg,#fde68a,#fdba74);border-radius:14px;padding:24px;margin-bottom:16px}
 .adb span{font-size:.75rem;background:#0002;border-radius:99px;padding:2px 10px}
 .adb h4{margin:10px 0 4px;font-size:1.4rem}
@@ -92,152 +92,152 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
 </head>
 <body>
 
-<div class="bar">מחירי ההשקה נגמרים בעוד <b id="t">00:00:00</b>. אחר כך הם נשארים אותו דבר.</div>
+<div class="bar">Launch prices end in <b id="t">00:00:00</b>. After that they stay the same.</div>
 
 <header>
   <div class="c">
-    <a class="logo" href="#">מנויים<span>+</span></a>
+    <a class="logo" href="#">Subs<span>+</span></a>
     <nav>
-      <a href="#plans">מחירים</a>
-      <a href="#compare">השוואה</a>
-      <a href="#faq">שאלות נפוצות</a>
-      <a class="btn btn-p" href="#plans">התחילו בחינם</a>
+      <a href="#plans">Pricing</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-p" href="#plans">Start for free</a>
     </nav>
   </div>
 </header>
 
 <div class="hero">
   <div class="c">
-    <span class="pill">חדש: פרסומות בכל מסלול</span>
-    <h1>שאלות ותשובות. <em>עם פרסומת</em> לפני כל תשובה.</h1>
-    <p>שישה מנויים שמתאימים לכל אחד. בחרו את המסלול, ותקבלו את הפרסומות שלכם.</p>
+    <span class="pill">New: ads in every plan</span>
+    <h1>Questions and answers. <em>With an ad</em> before every answer.</h1>
+    <p>Six subscriptions for everyone. Pick your plan and get your ads.</p>
     <div class="btns">
-      <a class="btn btn-p" href="#plans">התחילו בחינם</a>
-      <a class="btn btn-o" href="#compare">השוו מנויים</a>
+      <a class="btn btn-p" href="#plans">Start for free</a>
+      <a class="btn btn-o" href="#compare">Compare plans</a>
     </div>
-    <small>בלי כרטיס אשראי במסלול החינמי</small>
+    <small>No credit card needed on the Free plan</small>
   </div>
 </div>
 
 <div class="trust">
   <div class="c">
-    <div><b>100%</b><span>פרסומות</span></div>
-    <div><b>6</b><span>מסלולים</span></div>
-    <div><b>1-100</b><span>שאלות ביום, מגיע בהפתעה</span></div>
-    <div><b>0</b><span>דרכים לדלג</span></div>
+    <div><b>100%</b><span>ads</span></div>
+    <div><b>6</b><span>plans</span></div>
+    <div><b>1-100</b><span>questions a day, a surprise every time</span></div>
+    <div><b>0</b><span>ways to skip</span></div>
   </div>
 </div>
 
 <section id="plans">
   <div class="c">
     <div class="head">
-      <h2>בחרו את המסלול שלכם</h2>
-      <p>מחירים פשוטים. תשלום על כל יחידת זמן בנפרד.</p>
+      <h2>Choose your plan</h2>
+      <p>Simple pricing. You pay for each unit of time separately.</p>
     </div>
     <div class="plans">
 
       <div class="plan">
-        <h3>חינמי</h3>
-        <p class="sub">בשביל להתחיל, ולראות איך זה מרגיש.</p>
-        <div class="price"><b>₪0</b><span>לתמיד</span></div>
+        <h3>Free</h3>
+        <p class="sub">To get started and see how it feels.</p>
+        <div class="price"><b>₪0</b><span>forever</span></div>
         <div class="nosave"></div>
         <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>כל יום מספר רנדומלי של שאלות מ1-100</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>100% פרסומות</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>פרסומת לפני כל תשובה על שאלה</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Every day a random number of questions from 1-100</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>100% ads</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>An ad before every answer to a question</li>
         </ul>
-        <button class="btn btn-o" data-plan="free">בחרו חינמי</button>
+        <button class="btn btn-o" data-plan="free">Choose Free</button>
       </div>
 
       <div class="plan">
-        <h3>פלוס</h3>
-        <p class="sub">כפול שאלות, עם ניסיון חינמי.</p>
-        <div class="price"><b>₪12</b><span>לשנייה</span></div>
+        <h3>Plus</h3>
+        <p class="sub">Double the questions, with a free trial.</p>
+        <div class="price"><b>₪12</b><span>per second</span></div>
         <div class="nosave"></div>
         <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>ניסיון חינמי: מיליארדית שנייה, בלי תשלום</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל שנייה בנפרד. אי אפשר לשלם מראש או בדיעבד על הכול בבת אחת</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>צריך לשלם על יותר מהניסיון כדי לקבל משהו</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>פי 2 שאלות מהמנוי החינמי</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>עדיין 100% פרסומות</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Free trial: one billionth of a second, no charge</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Pay for every second separately. You can't pay in advance or afterwards for everything at once</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>You have to pay for more than the trial to get anything</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>2x the questions of the Free plan</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Still 100% ads</li>
         </ul>
-        <button class="btn btn-o" data-plan="plus">התחילו ניסיון</button>
+        <button class="btn btn-o" data-plan="plus">Start trial</button>
       </div>
 
       <div class="plan hot">
-        <span class="tag">הכי משתלם</span>
-        <h3>פרו</h3>
-        <p class="sub">יותר שאלות ופחות פרסומות.</p>
-        <div class="price"><b>₪144</b><span>לדקה</span></div>
-        <span class="save">חסכו 80% לעומת פלוס</span>
+        <span class="tag">Best value</span>
+        <h3>Pro</h3>
+        <p class="sub">More questions and fewer ads.</p>
+        <div class="price"><b>₪144</b><span>per minute</span></div>
+        <span class="save">Save 80% vs. Plus</span>
         <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>אין ניסיון חינמי</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל דקה בנפרד. אי אפשר לשלם הכול בבת אחת</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>כפול 3 שאלות ביום מהמנוי החינמי</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>בכל תשובה יש לך 25% פחות סיכוי לקבל פרסומת</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>No free trial</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Pay for every minute separately. You can't pay for everything at once</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>3x the questions per day of the Free plan</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Each answer has a 25% lower chance of showing you an ad</li>
         </ul>
-        <button class="btn btn-p" data-plan="prem">שדרגו לפרו</button>
+        <button class="btn btn-p" data-plan="prem">Upgrade to Pro</button>
       </div>
 
       <div class="plan">
-        <h3>פרימיום</h3>
-        <p class="sub">פי 5 שאלות ופחות סיכוי לפרסומת.</p>
-        <div class="price"><b>₪144</b><span>לשנייה</span></div>
+        <h3>Premium</h3>
+        <p class="sub">5x the questions and a lower chance of ads.</p>
+        <div class="price"><b>₪144</b><span>per second</span></div>
         <div class="nosave"></div>
         <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>אין ניסיון חינמי</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל שנייה בנפרד. אי אפשר לשלם מראש או בדיעבד על הכול בבת אחת</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>פי 5 שאלות מהמנוי החינמי</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>בכל תשובה יש לך 50% פחות סיכוי לקבל פרסומת</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>No free trial</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Pay for every second separately. You can't pay in advance or afterwards for everything at once</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>5x the questions of the Free plan</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Each answer has a 50% lower chance of showing you an ad</li>
         </ul>
-        <button class="btn btn-o" data-plan="prm">שדרגו לפרימיום</button>
+        <button class="btn btn-o" data-plan="prm">Upgrade to Premium</button>
       </div>
 
       <div class="plan">
-        <h3>אולטרה</h3>
-        <p class="sub">הכי הרבה שאלות, והכי פחות סיכוי לפרסומת.</p>
-        <div class="price"><b>₪1,728</b><span>לדקה</span></div>
+        <h3>Ultra</h3>
+        <p class="sub">The most questions, and the lowest chance of ads.</p>
+        <div class="price"><b>₪1,728</b><span>per minute</span></div>
         <div class="nosave"></div>
         <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>אין ניסיון חינמי</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל דקה בנפרד. אי אפשר לשלם הכול בבת אחת</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>כפול 10 שאלות מהמנוי החינמי</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>בכל תשובה יש לך 75% פחות סיכוי לקבל פרסומת</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>No free trial</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Pay for every minute separately. You can't pay for everything at once</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>10x the questions of the Free plan</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Each answer has a 75% lower chance of showing you an ad</li>
         </ul>
-        <button class="btn btn-o" data-plan="ultra">שדרגו לאולטרה</button>
+        <button class="btn btn-o" data-plan="ultra">Upgrade to Ultra</button>
       </div>
 
       <div class="plan">
-        <h3>מקס</h3>
-        <p class="sub">בלי הגבלה, ובלי (כמעט) פרסומות.</p>
-        <div class="price"><b>₪1,728</b><span>לשנייה</span></div>
+        <h3>Max</h3>
+        <p class="sub">No limits, and (almost) no ads.</p>
+        <div class="price"><b>₪1,728</b><span>per second</span></div>
         <div class="nosave"></div>
         <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>אין ניסיון חינמי</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל דקה בנפרד. אי אפשר לשלם הכול בבת אחת</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>שאלות ללא הגבלה</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>בכל תשובה הסיכוי לפרסומת שואף ל-100% פחות</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>No free trial</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Pay for every minute separately. You can't pay for everything at once</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Unlimited questions</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>The chance of an ad per answer aims at 100% lower</li>
         </ul>
-        <button class="btn btn-o" data-plan="max">שדרגו למקס</button>
+        <button class="btn btn-o" data-plan="max">Upgrade to Max</button>
       </div>
 
     </div>
-    <p class="note">ביטול בכל רגע. התשלום הוא על הזמן שבו אתם מנויים.</p>
+    <p class="note">Cancel anytime. You pay for the time you are subscribed.</p>
   </div>
 </section>
 
 <section class="alt" id="compare">
   <div class="c">
-    <div class="head"><h2>השוואה מלאה</h2><p>כל מה שצריך לדעת, בטבלה אחת.</p></div>
+    <div class="head"><h2>Full comparison</h2><p>Everything you need to know, in one table.</p></div>
     <table>
-      <thead><tr><th></th><th>חינמי</th><th>פלוס</th><th class="hot">פרו</th><th>פרימיום</th><th>אולטרה</th><th>מקס</th></tr></thead>
+      <thead><tr><th></th><th>Free</th><th>Plus</th><th class="hot">Pro</th><th>Premium</th><th>Ultra</th><th>Max</th></tr></thead>
       <tbody>
-        <tr><td>מחיר</td><td>₪0</td><td>₪12 לשנייה</td><td class="hot">₪144 לדקה</td><td>₪144 לשנייה</td><td>₪1,728 לדקה</td><td>₪1,728 לשנייה</td></tr>
-        <tr><td>ניסיון חינמי</td><td>לא רלוונטי</td><td>מיליארדית שנייה</td><td class="hot">אין</td><td>אין</td><td>אין</td><td>אין</td></tr>
-        <tr><td>שאלות ליום</td><td>מספר רנדומלי מ1-100</td><td>פי 2 מהחינמי</td><td class="hot">פי 3 מהחינמי</td><td>פי 5 מהחינמי</td><td>פי 10 מהחינמי</td><td>ללא הגבלה</td></tr>
-        <tr><td>פרסומות</td><td>100%</td><td>100%</td><td class="hot">25% פחות סיכוי בכל תשובה</td><td>50% פחות סיכוי בכל תשובה</td><td>75% פחות סיכוי בכל תשובה</td><td>שואף ל-100% פחות סיכוי</td></tr>
-        <tr><td>פרסומת לפני כל תשובה</td><td>כן</td><td>כן</td><td class="hot">לא תמיד</td><td>לא תמיד</td><td>לא תמיד</td><td>כמעט אף פעם</td></tr>
-        <tr><td>אופן תשלום</td><td>אין תשלום</td><td>כל שנייה בנפרד</td><td class="hot">כל דקה בנפרד</td><td>כל שנייה בנפרד</td><td>כל דקה בנפרד</td><td>כל דקה בנפרד</td></tr>
+        <tr><td>Price</td><td>₪0</td><td>₪12 per second</td><td class="hot">₪144 per minute</td><td>₪144 per second</td><td>₪1,728 per minute</td><td>₪1,728 per second</td></tr>
+        <tr><td>Free trial</td><td>N/A</td><td>One billionth of a second</td><td class="hot">None</td><td>None</td><td>None</td><td>None</td></tr>
+        <tr><td>Questions per day</td><td>Random number from 1-100</td><td>2x Free</td><td class="hot">3x Free</td><td>5x Free</td><td>10x Free</td><td>Unlimited</td></tr>
+        <tr><td>Ads</td><td>100%</td><td>100%</td><td class="hot">25% lower chance per answer</td><td>50% lower chance per answer</td><td>75% lower chance per answer</td><td>Aims at 100% lower chance</td></tr>
+        <tr><td>Ad before every answer</td><td>Yes</td><td>Yes</td><td class="hot">Not always</td><td>Not always</td><td>Not always</td><td>Almost never</td></tr>
+        <tr><td>How you pay</td><td>No payment</td><td>Every second separately</td><td class="hot">Every minute separately</td><td>Every second separately</td><td>Every minute separately</td><td>Every minute separately</td></tr>
       </tbody>
     </table>
   </div>
@@ -245,27 +245,27 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
 
 <section id="faq">
   <div class="c faq">
-    <div class="head"><h2>שאלות נפוצות</h2></div>
-    <details><summary>אפשר לדלג על הפרסומות?</summary><p>לא.</p></details>
-    <details><summary>למה מספר השאלות במסלול החינמי משתנה?</summary><p>כי כל יום מקבלים מספר רנדומלי של שאלות מ1-100. זה חלק מהכיף.</p></details>
-    <details><summary>אפשר לשלם על כל החודש מראש?</summary><p>לא. בפלוס ובפרימיום משלמים על כל שנייה בנפרד, ובפרו, באולטרה ובמקס על כל דקה בנפרד. לא מראש, לא בדיעבד ולא הכול בבת אחת.</p></details>
-    <details><summary>למה פרו זול יותר מפלוס?</summary><p>כי ₪144 לדקה הם ₪2.40 לשנייה, ופלוס עולה ₪12 לשנייה.</p></details>
-    <details><summary>יש מסלול בלי פרסומות?</summary><p>לא. הכי קרוב לזה הוא מקס, שבו הסיכוי לפרסומת שואף ל-100% פחות, אבל לא מגיע לשם. באולטרה הסיכוי נמוך ב-75%, בפרימיום הסיכוי נמוך ב-50% ובפרו ב-25%.</p></details>
-    <details><summary>למה פרימיום יקר יותר מפרו?</summary><p>כי ₪144 לשנייה הם פי 60 מ-₪144 לדקה. בשביל זה מקבלים פי 5 שאלות ויותר מזל מול הפרסומות.</p></details>
-    <details><summary>למה אולטרה עולה ₪1,728 לדקה?</summary><p>כי זה פי 12 מפרו. בשביל זה מקבלים פי 10 שאלות ו-75% פחות סיכוי לפרסומת.</p></details>
-    <details><summary>כמה עולה דקה במקס?</summary><p>₪1,728 לשנייה הם ₪103,680 לדקה, ומשלמים על כל דקה בנפרד. בשביל זה מקבלים שאלות ללא הגבלה.</p></details>
+    <div class="head"><h2>Frequently asked questions</h2></div>
+    <details><summary>Can I skip the ads?</summary><p>No.</p></details>
+    <details><summary>Why does the number of questions on the Free plan change?</summary><p>Because every day you get a random number of questions from 1-100. That's part of the fun.</p></details>
+    <details><summary>Can I pay for the whole month in advance?</summary><p>No. On Plus and Premium you pay for every second separately, and on Pro, Ultra and Max for every minute separately. Not in advance, not afterwards, and not everything at once.</p></details>
+    <details><summary>Why is Pro cheaper than Plus?</summary><p>Because ₪144 per minute is ₪2.40 per second, while Plus costs ₪12 per second.</p></details>
+    <details><summary>Is there a plan without ads?</summary><p>No. The closest is Max, where the chance of an ad aims at 100% lower but never gets there. On Ultra the chance is 75% lower, on Premium 50% lower and on Pro 25% lower.</p></details>
+    <details><summary>Why is Premium more expensive than Pro?</summary><p>Because ₪144 per second is 60 times ₪144 per minute. For that you get 5x the questions and better luck against the ads.</p></details>
+    <details><summary>Why does Ultra cost ₪1,728 per minute?</summary><p>Because that is 12 times Pro. For that you get 10x the questions and a 75% lower chance of an ad.</p></details>
+    <details><summary>How much is a minute of Max?</summary><p>₪1,728 per second is ₪103,680 per minute, and you pay for every minute separately. For that you get unlimited questions.</p></details>
   </div>
 </section>
 
 <div class="c" style="padding-bottom:80px">
   <div class="final">
-    <h2>מוכנים לפרסומת הראשונה שלכם?</h2>
-    <p>ההרשמה לוקחת שניות. הפרסומות מתחילות מיד.</p>
-    <a class="btn btn-p" href="#plans">התחילו בחינם</a>
+    <h2>Ready for your first ad?</h2>
+    <p>Signing up takes seconds. The ads start right away.</p>
+    <a class="btn btn-p" href="#plans">Start for free</a>
   </div>
 </div>
 
-<footer>© המנויים שלנו. כל הזכויות שמורות. הפרסומות גם.</footer>
+<footer>© Our Subscriptions. All rights reserved. The ads too.</footer>
 
 <script>
 const t=document.getElementById('t');
@@ -279,24 +279,24 @@ tick();setInterval(tick,1000);
 <div class="ov" id="ov"><div class="md" id="md"></div></div>
 <script>
 const ov=document.getElementById('ov'),md=document.getElementById('md');
-const ADS=[["מים בבקבוק","מים שגם אפשר לקבל מהברז. עכשיו ב־₪12."],["סבון מוצק","כי נוזלי זה כבר לא טרנדי."],["גרביים חכמות","הן לא חכמות, אבל הן גרביים."],["קורס: איך לא להתרגז מפרסומות","3 תשלומים של ₪499."]];
-function open(h){md.innerHTML='<button class="x" aria-label="סגור">×</button>'+h;md.querySelector('.x').onclick=close;ov.classList.add('on')}
-function close(){ov.classList.remove('on');clearInterval(window._i)}
+const ADS=[["Bottled water","Water you can also get from the tap. Now only ₪12."],["Solid soap","Because liquid is so last year."],["Smart socks","They aren't smart, but they are socks."],["Course: how not to get annoyed by ads","3 payments of ₪499."]];
+function open(h){md.innerHTML='<button class="x" aria-label="Close">×</button>'+h;md.querySelector('.x').onclick=close;ov.classList.add('on')}
+function close(){ov.classList.remove('on')}
 ov.onclick=e=>{if(e.target===ov)close()};
 function bar(sec,done){const b=md.querySelector('.pb i');b.style.transition='none';b.style.width='0';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='width '+sec+'s linear';b.style.width='100%'}));
   setTimeout(done,sec*1000)}
 function free(){
   const a=ADS[Math.floor(Math.random()*ADS.length)];
-  open('<div class="adb"><span>פרסומת</span><h4>'+a[0]+'</h4>'+a[1]+'</div><div class="pb"><i></i></div><button class="btn btn-p" disabled id="go">ההרשמה תושלם אחרי הפרסומת</button>');
-  bar(5,()=>{const g=document.getElementById('go');if(!g)return;g.disabled=false;g.textContent='סיום הרשמה';g.onclick=()=>{open('<h3>נרשמתם למנוי החינמי 🎉</h3><p>מחר תקבלו מספר רנדומלי של שאלות מ1-100. לפני כל תשובה תהיה פרסומת.</p><button class="btn btn-p">מצוין</button>');md.querySelector('.btn').onclick=close}})
+  open('<div class="adb"><span>Ad</span><h4>'+a[0]+'</h4>'+a[1]+'</div><div class="pb"><i></i></div><button class="btn btn-p" disabled id="go">Sign-up finishes after the ad</button>');
+  bar(5,()=>{const g=document.getElementById('go');if(!g)return;g.disabled=false;g.textContent='Finish sign-up';g.onclick=()=>{open('<h3>You joined the Free plan 🎉</h3><p>Tomorrow you get a random number of questions from 1-100. There will be an ad before every answer.</p><button class="btn btn-p">Great</button>');md.querySelector('.btn').onclick=close}})
 }
 function paid(name,price,unit,sec,trial){
   let total=0,n=0;
   const view=()=>{
-    open('<h3>מנוי '+name+'</h3><p>'+(n?'':trial)+'משלמים על כל '+unit+' בנפרד. אי אפשר לשלם כמה '+(unit==='שנייה'?'שניות':'דקות')+' יחד.</p><div class="tot">₪'+total+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="pay">שלם ₪'+price+' על '+unit+' אחת</button><p style="margin:12px 0 0;font-size:.8rem">הדגמה. אין חיוב אמיתי.</p>');
+    open('<h3>'+name+' plan</h3><p>'+(n?'':trial)+'You pay for every '+unit+' separately. You can\'t pay for several '+unit+'s at once.</p><div class="tot">₪'+total.toLocaleString('en-US')+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="pay">Pay ₪'+price.toLocaleString('en-US')+' for one '+unit+'</button><p style="margin:12px 0 0;font-size:.8rem">Demo. No real charge.</p>');
     const pay=document.getElementById('pay');
-    if(n){pay.disabled=true;pay.textContent='המנוי פעיל...';bar(Math.min(sec,3),()=>{if(!document.getElementById('pay'))return;const q=document.getElementById('pay');q.disabled=false;q.textContent='ה'+unit+' נגמרה. שלם ₪'+price+' על הבאה'});}
+    if(n){pay.disabled=true;pay.textContent='Plan active...';bar(Math.min(sec,3),()=>{const q=document.getElementById('pay');if(!q)return;q.disabled=false;q.textContent='The '+unit+' is over. Pay ₪'+price.toLocaleString('en-US')+' for the next one'});}
     pay.onclick=()=>{total+=price;n++;view()};
   };
   view();
@@ -304,11 +304,11 @@ function paid(name,price,unit,sec,trial){
 document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
   const k=b.dataset.plan;
   if(k==='free')free();
-  else if(k==='plus')paid('פלוס',12,'שנייה',1,'הניסיון החינמי (מיליארדית שנייה) הסתיים. ');
-  else if(k==='prm')paid('פרימיום',144,'שנייה',1,'');
-  else if(k==='max')paid('מקס',103680,'דקה',60,'');
-  else if(k==='ultra')paid('אולטרה',1728,'דקה',60,'');
-  else paid('פרו',144,'דקה',60,'');
+  else if(k==='plus')paid('Plus',12,'second',1,'The free trial (one billionth of a second) is over. ');
+  else if(k==='prm')paid('Premium',144,'second',1,'');
+  else if(k==='max')paid('Max',103680,'minute',60,'');
+  else if(k==='ultra')paid('Ultra',1728,'minute',60,'');
+  else paid('Pro',144,'minute',60,'');
 });
 </script>
 </body>
