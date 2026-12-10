@@ -265,9 +265,6 @@ function free(p){
     g.onclick=()=>{main.innerHTML='<div class="ok">'+CHECK+'<div><h2>You\'re signed up</h2></div></div><p class="lead">Tomorrow you get a random number of questions from 1-100, with an ad before every answer.</p><button class="btn btn-p" id="done">Done</button>';document.getElementById('done').onclick=hide};
   });
 }
-const TESTCARDS=['4242424242424242','4000056655665556','5555555555554444','2223003122003222','378282246310005','6011111111111117','3056930009020004','4000000000000002'];
-function luhn(n){let s=0,d=false;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d){x*=2;if(x>9)x-=9}s+=x;d=!d}return s%10===0}
-function isRealLooking(n){return luhn(n)&&!TESTCARDS.includes(n)}
 function paid(p){
   const c=p.checkout,u=c.unit;let total=0,n=0,card=null;
   const review=()=>{
@@ -306,7 +303,6 @@ function paid(p){
     if(!v('cn'))return 'Enter your full name.';
     if(!v('ad'))return 'Enter your address.';
     if(!/^\d{13,19}$/.test(num))return 'Enter a card number (13-19 digits).';
-    if(isRealLooking(num))return 'That looks like a real card number. Please use a test number such as 4242 4242 4242 4242.';
     const m=v('ce').match(/^(\d\d)\/(\d\d)$/);
     if(!m||+m[1]<1||+m[1]>12)return 'Enter the expiry as MM/YY.';
     if(new Date(2000+ +m[2],+m[1],1)<=new Date())return 'This card has expired.';
@@ -428,7 +424,7 @@ function render(d){
     else paid(p);
   });
 }
-fetch('plans.json').then(r=>r.json()).then(render).catch(()=>{
+fetch('plans.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{
   document.getElementById('plans-grid').innerHTML='<p class="note">Could not load plans. Open the site through a web server (not file://).</p>';
 });
 
