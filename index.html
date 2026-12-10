@@ -240,6 +240,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
   <div class="co-grid"><div class="card" id="co-main"></div><div class="card" id="co-sum"></div></div>
 </div>
 <script>
+window.track=window.track||function(){};
 const co=document.getElementById('co'),main=document.getElementById('co-main'),sum=document.getElementById('co-sum');
 const DEBUG=new URLSearchParams(location.search).has('debug'); // add ?debug to the URL to test (99% trash chance)
 const ADS=[["Bottled water","Water you can also get from the tap. Now only ₪12."],["Solid soap","Because liquid is so last year."],["Smart socks","They aren't smart, but they are socks."],["Course: how not to get annoyed by ads","3 payments of ₪499."],["Air in a can", "Fresh air, now in a can. The old air is free, but this one is canned."],["Invisible umbrella", "Never gets lost. Never keeps you dry."],["Left-handed spoon", "Also works with the right hand."],["Cloud storage", "Real clouds. Bring a ladder."],["Pre-owned water", "Barely used. One careful owner."],["Square wheels", "Smooth ride in theory."],["Silent alarm clock", "You will not hear it ring."],["Extra Monday", "Add a 8th day to your week. Only Mondays."],["Salt-free salt", "Tastes like nothing, on purpose."],["Digital paper", "Print it and get paper. Very modern."],["Dry water", "Zero wet. Free shipping."],["Subs Insurance", "Insure your subscription against your subscription."],["Left sock only", "Sold as a single item."],["Used clouds", "Slightly rained on."],["Mystery box", "Might be empty. Always costs ₪99."],["Premium silence", "Silence, but with a logo."]];
@@ -262,7 +263,7 @@ function free(p){
   main.innerHTML='<h2>Create your free account</h2><p class="lead">Your ad plays first. Then you can finish sign-up.</p><div class="adc"><small>Ad</small><h4>'+esc(a[0])+'</h4>'+esc(a[1])+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="go" disabled>Finish sign-up</button><p class="fine">Ads can\'t be skipped.</p>';
   show();
   bar(5,()=>{const g=document.getElementById('go');if(!g)return;g.disabled=false;
-    g.onclick=()=>{main.innerHTML='<div class="ok">'+CHECK+'<div><h2>You\'re signed up</h2></div></div><p class="lead">Tomorrow you get a random number of questions from 1-100, with an ad before every answer.</p><button class="btn btn-p" id="done">Done</button>';document.getElementById('done').onclick=hide};
+    g.onclick=()=>{track('sign_up',{plan_id:p.id,plan_name:p.name});main.innerHTML='<div class="ok">'+CHECK+'<div><h2>You\'re signed up</h2></div></div><p class="lead">Tomorrow you get a random number of questions from 1-100, with an ad before every answer.</p><button class="btn btn-p" id="done">Done</button>';document.getElementById('done').onclick=hide};
   });
 }
 function paid(p){
@@ -312,6 +313,7 @@ function paid(p){
   const ledger=[],all=[];let cancelStep=0;
   const charge=()=>{
     total+=c.price;n++;
+    track('purchase',{plan_id:p.id,plan_name:p.name,value:c.price,currency:'ILS',unit:u,charge_number:n});
     const lost=!!c.trashChance&&Math.random()<(DEBUG?0.99:c.trashChance);
     const e={id:'R-'+Math.random().toString(36).slice(2,8).toUpperCase(),lost,t:new Date().toLocaleTimeString('en-GB')};
     all.push(e);ledger.unshift(e);
@@ -391,21 +393,28 @@ function renderCalc(P){
 }
 (function(){
   const box=document.getElementById('chat'),msgs=document.getElementById('msgs'),inp=document.getElementById('cmsg'),btn=document.getElementById('csend');
+  const hist=[];
   const add=(cls,txt)=>{const d=document.createElement('div');d.className='m '+cls;d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
   document.getElementById('chat-open').onclick=()=>{box.classList.add('on');inp.focus()};
   document.getElementById('chat-close').onclick=()=>box.classList.remove('on');
   document.getElementById('cform').onsubmit=e=>{
     e.preventDefault();const q=inp.value.trim();if(!q||btn.disabled)return;
     add('u',q);inp.value='';btn.disabled=true;
-    const a=ADS[Math.floor(Math.random()*ADS.length)];let n=4;
+    const a=ADS[Math.floor(Math.random()*ADS.length)];let n=4,ans=null,done=false;
     const ad=add('a','Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')');
+    hist.push({role:'user',parts:[{text:q}]});
+    (window.askSupportAI?window.askSupportAI(hist.slice(-12),window.PLANS_DATA||{}):Promise.reject(new Error('no ai')))
+      .then(t=>{hist.push({role:'model',parts:[{text:t}]});return t})
+      .catch(()=>{hist.pop();return 'Have you tried turning it off and on again?'})
+      .then(t=>{ans=t;if(done)finish()});
+    const finish=()=>{ad.remove();add('b',ans);btn.disabled=false;inp.focus()};
     const t=setInterval(()=>{n--;if(n>0)ad.textContent='Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')';
-      else{clearInterval(t);ad.remove();add('b','Have you tried turning it off and on again?');btn.disabled=false;inp.focus()}},1000);
+      else{clearInterval(t);done=true;if(ans!==null)finish();else ad.textContent='Ad: '+a[0]+'. '+a[1]+' (almost there...)'}},1000);
   };
 })();
 const CK='<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
 function render(d){
-  const P=d.plans;
+  const P=d.plans;window.PLANS_DATA={plans:P,compareRows:d.compareRows};
   document.getElementById('plan-count').textContent=P.length;
   renderCalc(P);
   document.getElementById('plans-grid').innerHTML=P.map(p=>
@@ -420,6 +429,7 @@ function render(d){
     '<tr><td>'+esc(r.label)+'</td>'+P.map(p=>'<td'+(p.hot?' class="hot"':'')+'>'+(p.compare[r.key]==='Yes'?'<svg class="yes" viewBox="0 0 24 24" aria-label="Yes"><path d="M5 13l4 4L19 7"/></svg>':esc(p.compare[r.key]))+'</td>').join('')+'</tr>').join('');
   document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
     const p=P.find(x=>x.id===b.dataset.plan),c=p.checkout;
+    track('select_plan',{plan_id:p.id,plan_name:p.name,plan_type:c.type});
     if(c.type==='free')free(p);
     else paid(p);
   });
@@ -430,5 +440,6 @@ fetch('plans.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>
 
 
 </script>
+<script type="module" src="support-ai.js"></script>
 </body>
 </html>
