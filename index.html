@@ -444,55 +444,5 @@ fetch('plans.json').then(r=>r.json()).then(render).catch(()=>{
   document.getElementById('plans-grid').innerHTML='<p class="note">Could not load plans. Open the site through a web server (not file://).</p>';
 });
 </script>
-</body></html>';
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
-  a.download='receipt-'+no+'.html';document.body.appendChild(a);a.click();a.remove();
-}
-function renderCalc(P){
-  const f=x=>'₪'+Math.round(x).toLocaleString('en-US');
-  document.getElementById('calc-body').innerHTML=P.map(p=>{
-    const c=p.checkout,ps=c.type==='free'?0:c.price/(c.unit==='minute'?60:1);
-    return '<tr><td>'+esc(p.name)+'</td><td>'+f(ps*3600)+'</td><td>'+f(ps*86400)+'</td><td>'+f(ps*86400*30)+'</td></tr>';
-  }).join('');
-}
-(function(){
-  const box=document.getElementById('chat'),msgs=document.getElementById('msgs'),inp=document.getElementById('cmsg'),btn=document.getElementById('csend');
-  const add=(cls,txt)=>{const d=document.createElement('div');d.className='m '+cls;d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
-  document.getElementById('chat-open').onclick=()=>{box.classList.add('on');inp.focus()};
-  document.getElementById('chat-close').onclick=()=>box.classList.remove('on');
-  document.getElementById('cform').onsubmit=e=>{
-    e.preventDefault();const q=inp.value.trim();if(!q||btn.disabled)return;
-    add('u',q);inp.value='';btn.disabled=true;
-    const a=ADS[Math.floor(Math.random()*ADS.length)];let n=4;
-    const ad=add('a','Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')');
-    const t=setInterval(()=>{n--;if(n>0)ad.textContent='Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')';
-      else{clearInterval(t);ad.remove();add('b','Have you tried turning it off and on again?');btn.disabled=false;inp.focus()}},1000);
-  };
-})();
-const CK='<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
-function render(d){
-  const P=d.plans;
-  document.getElementById('plan-count').textContent=P.length;
-  renderCalc(P);
-  document.getElementById('plans-grid').innerHTML=P.map(p=>
-    '<div class="plan'+(p.hot?' hot':'')+'">'+(p.badge?'<span class="tag">'+esc(p.badge)+'</span>':'')+
-    '<h3>'+esc(p.name)+'</h3><p class="sub">'+esc(p.tagline)+'</p>'+
-    '<div class="price"><b>'+esc(p.price)+'</b><span>'+esc(p.unit)+'</span></div>'+
-    (p.save?'<span class="save">'+esc(p.save)+'</span>':'<div class="nosave"></div>')+
-    '<ul>'+p.features.map(f=>'<li>'+CK+esc(f)+'</li>').join('')+'</ul>'+
-    '<button class="btn '+(p.hot?'btn-p':'btn-o')+'" data-plan="'+esc(p.id)+'">'+esc(p.button)+'</button></div>').join('');
-  document.getElementById('cmp-head').innerHTML='<tr><th></th>'+P.map(p=>'<th'+(p.hot?' class="hot"':'')+'>'+esc(p.name)+'</th>').join('')+'</tr>';
-  document.getElementById('cmp-body').innerHTML=d.compareRows.map(r=>
-    '<tr><td>'+esc(r.label)+'</td>'+P.map(p=>'<td'+(p.hot?' class="hot"':'')+'>'+esc(p.compare[r.key])+'</td>').join('')+'</tr>').join('');
-  document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
-    const p=P.find(x=>x.id===b.dataset.plan),c=p.checkout;
-    if(c.type==='free')free(p);
-    else paid(p);
-  });
-}
-fetch('plans.json').then(r=>r.json()).then(render).catch(()=>{
-  document.getElementById('plans-grid').innerHTML='<p class="note">Could not load plans. Open the site through a web server (not file://).</p>';
-});
-</script>
 </body>
 </html>
