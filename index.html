@@ -287,7 +287,6 @@ function paid(p){
     summary(p,[['Plan',p.name],['Billing','Per '+u+', paid separately'],['Price per '+u,money(c.price)]],['Total due now',money(c.price)]);
     main.innerHTML='<h2>'+(first?'Review and pay':'Renew your plan')+'</h2><p class="lead">'+(first?esc(c.trialNote||''):'Your '+u+' has ended. ')+'You pay for each '+u+' separately. Several '+u+'s can\'t be paid at once.</p>'+
       (card?'<div class="row"><span>Payment method</span><span>Test card •••• '+card.last4+'</span></div>':
-        '<div class="alert">Test mode: use fake details and a test card number, for example 4242 4242 4242 4242. Don\'t enter real card or personal details. Nothing is sent or saved.</div>'+
         '<h3 class="fh">Billing information</h3>'+
         '<label class="f">Full name<input id="cn" autocomplete="off"></label>'+
         '<label class="f">Country or region<select id="co2"><option>Israel</option><option>United States</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Canada</option><option>Australia</option></select></label>'+
