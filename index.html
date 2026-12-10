@@ -110,7 +110,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
 .wrap{position:relative;display:block}
 .wrap input{padding-right:130px}
 .brands{position:absolute;right:8px;top:50%;display:flex;gap:4px;transform:translateY(-50%)}
-.brands b{color:#fff;font-size:.55rem;font-weight:800;padding:3px 5px;border-radius:3px;min-width:26px;text-align:center;height:18px;display:grid;place-items:center}
+.brands svg{width:34px;height:22px;display:block}
 .chk{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);margin:0 0 6px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{color:#b91c1c;font-size:.88rem;margin:0 0 10px;min-height:1.2em}
@@ -145,7 +145,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
 
 <header>
   <div class="c">
-    <a class="logo" href="#">Subs<span>+</span></a>
+    <a class="logo" href="#">Subscription</a>
     <nav>
       <a href="#plans">Pricing</a>
       <a href="#calc">Cost</a>
@@ -247,13 +247,13 @@ tick();setInterval(tick,1000);
   <form class="cin" id="cform"><input id="cmsg" autocomplete="off" placeholder="Type your question"><button id="csend">Send</button></form>
 </div>
 <div class="co" id="co">
-  <div class="co-top"><div class="c"><span class="logo">Subs<span>+</span></span><button id="co-back">&larr; Back to plans</button></div></div>
+  <div class="co-top"><div class="c"><span class="logo">Subscription</span><button id="co-back">&larr; Back to plans</button></div></div>
   <div class="co-grid"><div class="card" id="co-main"></div><div class="card" id="co-sum"></div></div>
 </div>
 <script>
 const co=document.getElementById('co'),main=document.getElementById('co-main'),sum=document.getElementById('co-sum');
 const DEBUG=new URLSearchParams(location.search).has('debug'); // add ?debug to the URL to test (99% trash chance)
-const ADS=[["Bottled water","Water you can also get from the tap. Now only ₪12."],["Solid soap","Because liquid is so last year."],["Smart socks","They aren't smart, but they are socks."],["Course: how not to get annoyed by ads","3 payments of ₪499."]];
+const ADS=[["Bottled water","Water you can also get from the tap. Now only ₪12."],["Solid soap","Because liquid is so last year."],["Smart socks","They aren't smart, but they are socks."],["Course: how not to get annoyed by ads","3 payments of ₪499."],["Air in a can", "Fresh air, now in a can. The old air is free, but this one is canned."],["Invisible umbrella", "Never gets lost. Never keeps you dry."],["Left-handed spoon", "Also works with the right hand."],["Cloud storage", "Real clouds. Bring a ladder."],["Pre-owned water", "Barely used. One careful owner."],["Square wheels", "Smooth ride in theory."],["Silent alarm clock", "You will not hear it ring."],["Extra Monday", "Add a 8th day to your week. Only Mondays."],["Salt-free salt", "Tastes like nothing, on purpose."],["Digital paper", "Print it and get paper. Very modern."],["Dry water", "Zero wet. Free shipping."],["Subs Insurance", "Insure your subscription against your subscription."],["Left sock only", "Sold as a single item."],["Used clouds", "Slightly rained on."],["Mystery box", "Might be empty. Always costs ₪99."],["Premium silence", "Silence, but with a logo."]];
 const money=n=>'₪'+n.toLocaleString('en-US');
 const CHECK='<i><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></i>';
 let timer=null;
@@ -297,7 +297,7 @@ function paid(p){
         '<label class="f">Tax ID<input id="ti" autocomplete="off" placeholder="Tax ID (optional)"></label></div>'+
         '<label class="f">Use a different name on invoices (optional)<input id="iv" autocomplete="off"></label>'+
         '<h3 class="fh">Payment method</h3>'+
-        '<label class="f">Card number<span class="wrap"><input id="cc" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="1234 1234 1234 1234"><span class="brands"><b style="background:#1a1f71">VISA</b><b style="background:#eb001b">MC</b><b style="background:#2e77bc">AMEX</b><b style="background:#f58220">DISC</b></span></span></label>'+
+        '<label class="f">Card number<span class="wrap"><input id="cc" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="1234 1234 1234 1234"><span class="brands"><svg viewBox="0 0 38 24"><rect width="38" height="24" rx="3" fill="#fff" stroke="#d5dbe5"/><text x="19" y="16.5" text-anchor="middle" font-family="Arial" font-weight="900" font-style="italic" font-size="11" fill="#1a1f71">VISA</text></svg><svg viewBox="0 0 38 24"><rect width="38" height="24" rx="3" fill="#fff" stroke="#d5dbe5"/><circle cx="15" cy="12" r="7" fill="#eb001b"/><circle cx="23" cy="12" r="7" fill="#f79e1b"/><path d="M19 6.3a7 7 0 0 1 0 11.4a7 7 0 0 1 0-11.4z" fill="#ff5f00"/></svg><svg viewBox="0 0 38 24"><rect width="38" height="24" rx="3" fill="#2e77bc"/><text x="19" y="15.5" text-anchor="middle" font-family="Arial" font-weight="800" font-size="8" fill="#fff">AMEX</text></svg><svg viewBox="0 0 38 24"><rect width="38" height="24" rx="3" fill="#fff" stroke="#d5dbe5"/><text x="14" y="14.5" text-anchor="middle" font-family="Arial" font-weight="800" font-size="6" fill="#222">DISCOVER</text><circle cx="31" cy="12" r="4" fill="#f58220"/></svg></span></span></label>'+
         '<div class="f2"><label class="f">Expiration date<input id="ce" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM / YY"></label>'+
         '<label class="f">Security code<input id="cv" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="CVC"></label></div>'+
         '<div class="f"><label style="margin:0">Promo code</label><span class="pr"><input id="pc" autocomplete="off" placeholder="Enter code"><button type="button" id="pa" class="btn btn-o">Apply</button></span><p class="err" id="pm"></p></div>'+
@@ -443,6 +443,8 @@ function render(d){
 fetch('plans.json').then(r=>r.json()).then(render).catch(()=>{
   document.getElementById('plans-grid').innerHTML='<p class="note">Could not load plans. Open the site through a web server (not file://).</p>';
 });
+
+
 </script>
 </body>
 </html>
