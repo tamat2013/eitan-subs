@@ -405,7 +405,7 @@ function renderCalc(P){
     hist.push({role:'user',parts:[{text:q}]});
     (window.askSupportAI?window.askSupportAI(hist.slice(-12),window.PLANS_DATA||{}):Promise.reject(new Error('no ai')))
       .then(t=>{hist.push({role:'model',parts:[{text:t}]});return t})
-      .catch(()=>{hist.pop();return 'Have you tried turning it off and on again?'})
+      .catch(e=>{console.warn('Support AI failed:',e&&e.message||e);hist.pop();return 'Have you tried turning it off and on again?'})
       .then(t=>{ans=t;if(done)finish()});
     const finish=()=>{ad.remove();add('b',ans);btn.disabled=false;inp.focus()};
     const t=setInterval(()=>{n--;if(n>0)ad.textContent='Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')';
