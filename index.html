@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>המנויים שלנו | בחרו את המסלול שלכם</title>
-<meta name="description" content="ארבעה מנויים. פרסומות בכולם.">
+<meta name="description" content="שישה מנויים. פרסומות בכולם.">
 <style>
 :root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#4f46e5;--brand-d:#4338ca;--soft:#eef2ff;--green:#16a34a;--amber:#f59e0b}
 *{box-sizing:border-box}
@@ -39,8 +39,8 @@ section{padding:80px 0}
 .head{text-align:center;margin-bottom:48px}
 .head h2{font-size:2.2rem;margin:0 0 10px;letter-spacing:-.5px}
 .head p{color:var(--muted);margin:0;font-size:1.1rem}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
-.plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 22px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 24px}
 .plan.hot{border:2px solid var(--brand);box-shadow:0 20px 50px #4f46e526;transform:translateY(-8px)}
 .tag{position:absolute;top:-14px;right:50%;transform:translateX(50%);background:var(--brand);color:#fff;font-size:.8rem;font-weight:700;padding:5px 16px;border-radius:99px;white-space:nowrap}
 .plan h3{margin:0;font-size:1.3rem}
@@ -110,7 +110,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
   <div class="c">
     <span class="pill">חדש: פרסומות בכל מסלול</span>
     <h1>שאלות ותשובות. <em>עם פרסומת</em> לפני כל תשובה.</h1>
-    <p>ארבעה מנויים שמתאימים לכל אחד. בחרו את המסלול, ותקבלו את הפרסומות שלכם.</p>
+    <p>שישה מנויים שמתאימים לכל אחד. בחרו את המסלול, ותקבלו את הפרסומות שלכם.</p>
     <div class="btns">
       <a class="btn btn-p" href="#plans">התחילו בחינם</a>
       <a class="btn btn-o" href="#compare">השוו מנויים</a>
@@ -122,7 +122,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
 <div class="trust">
   <div class="c">
     <div><b>100%</b><span>פרסומות</span></div>
-    <div><b>4</b><span>מסלולים</span></div>
+    <div><b>6</b><span>מסלולים</span></div>
     <div><b>1-100</b><span>שאלות ביום, מגיע בהפתעה</span></div>
     <div><b>0</b><span>דרכים לדלג</span></div>
   </div>
@@ -181,7 +181,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
 
       <div class="plan">
         <h3>פרימיום</h3>
-        <p class="sub">הכי הרבה שאלות, והכי פחות סיכוי לפרסומת.</p>
+        <p class="sub">פי 5 שאלות ופחות סיכוי לפרסומת.</p>
         <div class="price"><b>₪144</b><span>לשנייה</span></div>
         <div class="nosave"></div>
         <ul>
@@ -193,6 +193,34 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
         <button class="btn btn-o" data-plan="prm">שדרגו לפרימיום</button>
       </div>
 
+      <div class="plan">
+        <h3>אולטרה</h3>
+        <p class="sub">הכי הרבה שאלות, והכי פחות סיכוי לפרסומת.</p>
+        <div class="price"><b>₪1,728</b><span>לדקה</span></div>
+        <div class="nosave"></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>אין ניסיון חינמי</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל דקה בנפרד. אי אפשר לשלם הכול בבת אחת</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>כפול 10 שאלות מהמנוי החינמי</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>בכל תשובה יש לך 75% פחות סיכוי לקבל פרסומת</li>
+        </ul>
+        <button class="btn btn-o" data-plan="ultra">שדרגו לאולטרה</button>
+      </div>
+
+      <div class="plan">
+        <h3>מקס</h3>
+        <p class="sub">בלי הגבלה, ובלי (כמעט) פרסומות.</p>
+        <div class="price"><b>₪1,728</b><span>לשנייה</span></div>
+        <div class="nosave"></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>אין ניסיון חינמי</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל דקה בנפרד. אי אפשר לשלם הכול בבת אחת</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>שאלות ללא הגבלה</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>בכל תשובה הסיכוי לפרסומת שואף ל-100% פחות</li>
+        </ul>
+        <button class="btn btn-o" data-plan="max">שדרגו למקס</button>
+      </div>
+
     </div>
     <p class="note">ביטול בכל רגע. התשלום הוא על הזמן שבו אתם מנויים.</p>
   </div>
@@ -202,14 +230,14 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
   <div class="c">
     <div class="head"><h2>השוואה מלאה</h2><p>כל מה שצריך לדעת, בטבלה אחת.</p></div>
     <table>
-      <thead><tr><th></th><th>חינמי</th><th>פלוס</th><th class="hot">פרו</th><th>פרימיום</th></tr></thead>
+      <thead><tr><th></th><th>חינמי</th><th>פלוס</th><th class="hot">פרו</th><th>פרימיום</th><th>אולטרה</th><th>מקס</th></tr></thead>
       <tbody>
-        <tr><td>מחיר</td><td>₪0</td><td>₪12 לשנייה</td><td class="hot">₪144 לדקה</td><td>₪144 לשנייה</td></tr>
-        <tr><td>ניסיון חינמי</td><td>לא רלוונטי</td><td>מיליארדית שנייה</td><td class="hot">אין</td><td>אין</td></tr>
-        <tr><td>שאלות ליום</td><td>מספר רנדומלי מ1-100</td><td>פי 2 מהחינמי</td><td class="hot">פי 3 מהחינמי</td><td>פי 5 מהחינמי</td></tr>
-        <tr><td>פרסומות</td><td>100%</td><td>100%</td><td class="hot">25% פחות סיכוי בכל תשובה</td><td>50% פחות סיכוי בכל תשובה</td></tr>
-        <tr><td>פרסומת לפני כל תשובה</td><td>כן</td><td>כן</td><td class="hot">לא תמיד</td><td>לא תמיד</td></tr>
-        <tr><td>אופן תשלום</td><td>אין תשלום</td><td>כל שנייה בנפרד</td><td class="hot">כל דקה בנפרד</td><td>כל שנייה בנפרד</td></tr>
+        <tr><td>מחיר</td><td>₪0</td><td>₪12 לשנייה</td><td class="hot">₪144 לדקה</td><td>₪144 לשנייה</td><td>₪1,728 לדקה</td><td>₪1,728 לשנייה</td></tr>
+        <tr><td>ניסיון חינמי</td><td>לא רלוונטי</td><td>מיליארדית שנייה</td><td class="hot">אין</td><td>אין</td><td>אין</td><td>אין</td></tr>
+        <tr><td>שאלות ליום</td><td>מספר רנדומלי מ1-100</td><td>פי 2 מהחינמי</td><td class="hot">פי 3 מהחינמי</td><td>פי 5 מהחינמי</td><td>פי 10 מהחינמי</td><td>ללא הגבלה</td></tr>
+        <tr><td>פרסומות</td><td>100%</td><td>100%</td><td class="hot">25% פחות סיכוי בכל תשובה</td><td>50% פחות סיכוי בכל תשובה</td><td>75% פחות סיכוי בכל תשובה</td><td>שואף ל-100% פחות סיכוי</td></tr>
+        <tr><td>פרסומת לפני כל תשובה</td><td>כן</td><td>כן</td><td class="hot">לא תמיד</td><td>לא תמיד</td><td>לא תמיד</td><td>כמעט אף פעם</td></tr>
+        <tr><td>אופן תשלום</td><td>אין תשלום</td><td>כל שנייה בנפרד</td><td class="hot">כל דקה בנפרד</td><td>כל שנייה בנפרד</td><td>כל דקה בנפרד</td><td>כל דקה בנפרד</td></tr>
       </tbody>
     </table>
   </div>
@@ -220,10 +248,12 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
     <div class="head"><h2>שאלות נפוצות</h2></div>
     <details><summary>אפשר לדלג על הפרסומות?</summary><p>לא.</p></details>
     <details><summary>למה מספר השאלות במסלול החינמי משתנה?</summary><p>כי כל יום מקבלים מספר רנדומלי של שאלות מ1-100. זה חלק מהכיף.</p></details>
-    <details><summary>אפשר לשלם על כל החודש מראש?</summary><p>לא. בפלוס ובפרימיום משלמים על כל שנייה בנפרד, ובפרו על כל דקה בנפרד. לא מראש, לא בדיעבד ולא הכול בבת אחת.</p></details>
+    <details><summary>אפשר לשלם על כל החודש מראש?</summary><p>לא. בפלוס ובפרימיום משלמים על כל שנייה בנפרד, ובפרו, באולטרה ובמקס על כל דקה בנפרד. לא מראש, לא בדיעבד ולא הכול בבת אחת.</p></details>
     <details><summary>למה פרו זול יותר מפלוס?</summary><p>כי ₪144 לדקה הם ₪2.40 לשנייה, ופלוס עולה ₪12 לשנייה.</p></details>
-    <details><summary>יש מסלול בלי פרסומות?</summary><p>לא. הכי קרוב לזה הוא פרימיום, עם 50% פחות סיכוי לקבל פרסומת בכל תשובה. בפרו הסיכוי נמוך ב-25%.</p></details>
+    <details><summary>יש מסלול בלי פרסומות?</summary><p>לא. הכי קרוב לזה הוא מקס, שבו הסיכוי לפרסומת שואף ל-100% פחות, אבל לא מגיע לשם. באולטרה הסיכוי נמוך ב-75%, בפרימיום הסיכוי נמוך ב-50% ובפרו ב-25%.</p></details>
     <details><summary>למה פרימיום יקר יותר מפרו?</summary><p>כי ₪144 לשנייה הם פי 60 מ-₪144 לדקה. בשביל זה מקבלים פי 5 שאלות ויותר מזל מול הפרסומות.</p></details>
+    <details><summary>למה אולטרה עולה ₪1,728 לדקה?</summary><p>כי זה פי 12 מפרו. בשביל זה מקבלים פי 10 שאלות ו-75% פחות סיכוי לפרסומת.</p></details>
+    <details><summary>כמה עולה דקה במקס?</summary><p>₪1,728 לשנייה הם ₪103,680 לדקה, ומשלמים על כל דקה בנפרד. בשביל זה מקבלים שאלות ללא הגבלה.</p></details>
   </div>
 </section>
 
@@ -276,6 +306,8 @@ document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
   if(k==='free')free();
   else if(k==='plus')paid('פלוס',12,'שנייה',1,'הניסיון החינמי (מיליארדית שנייה) הסתיים. ');
   else if(k==='prm')paid('פרימיום',144,'שנייה',1,'');
+  else if(k==='max')paid('מקס',103680,'דקה',60,'');
+  else if(k==='ultra')paid('אולטרה',1728,'דקה',60,'');
   else paid('פרו',144,'דקה',60,'');
 });
 </script>
