@@ -1,1 +1,95 @@
-
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המנויים שלנו</title>
+<style>
+:root{--ink:#14213d;--muted:#5b6475;--line:#e3e6ec;--brand:#1f4fd8;--bg:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+nav{background:#fff;border-bottom:1px solid var(--line)}
+nav div{max-width:960px;margin:auto;padding:16px 24px;font-weight:700;font-size:1.1rem}
+.hero{text-align:center;padding:64px 24px 32px}
+.hero h1{font-size:2.4rem;margin:0 0 12px;letter-spacing:-.5px}
+.hero p{margin:0;color:var(--muted);font-size:1.1rem}
+.wrap{max-width:960px;margin:auto;padding:16px 24px 80px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap;align-items:stretch}
+.plan{flex:1 1 320px;max-width:420px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:32px;box-shadow:0 2px 12px rgba(20,33,61,.06)}
+.plan{display:flex;flex-direction:column}
+.plan h2{margin:0;font-size:1.2rem;color:var(--muted);font-weight:600}
+.price{display:flex;align-items:baseline;gap:8px;margin:8px 0 24px}
+.price b{font-size:3rem;line-height:1}
+.price span{color:var(--muted)}
+ul{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--line)}
+li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+li svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--brand);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+button{margin-top:auto;width:100%;font:inherit;font-weight:600;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:14px;cursor:pointer;transition:background .15s}
+button:hover{background:#173db0}
+.cmp{max-width:960px;margin:0 auto;padding:0 24px 80px}
+.cmp h2{text-align:center;font-size:1.6rem;margin:0 0 24px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(20,33,61,.06)}
+th,td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:#fff;font-weight:600}
+td:first-child,th:first-child{text-align:right;font-weight:600}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--bg)}
+@media(max-width:600px){th,td{padding:10px 8px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<nav><div>המנויים שלנו</div></nav>
+<section class="hero">
+  <h1>המנויים שלנו</h1>
+  <p>המסלול שלנו, בפשטות.</p>
+</section>
+<div class="wrap">
+  <div class="plan">
+    <h2>מנוי חינמי</h2>
+    <div class="price"><b>₪0</b><span>לחודש</span></div>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>כל יום מספר רנדומלי של שאלות מ1-100</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>100% פרסומות</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>פרסומת לפני כל תשובה על שאלה</li>
+    </ul>
+    <button>בחר מנוי</button>
+  </div>
+  <div class="plan">
+    <h2>מנוי פלוס</h2>
+    <div class="price"><b>₪12</b><span>לשנייה</span></div>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>ניסיון חינמי: מיליארדית שנייה, בלי תשלום</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל שנייה בנפרד. אי אפשר לשלם מראש או בדיעבד על הכול בבת אחת</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>צריך לשלם על יותר מהניסיון כדי לקבל משהו</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>פי 2 שאלות מהמנוי החינמי</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>עדיין 100% פרסומות</li>
+    </ul>
+    <button>בחר מנוי</button>
+  </div>
+  <div class="plan">
+    <h2>מנוי פרימיום</h2>
+    <div class="price"><b>₪144</b><span>לדקה</span></div>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>אין ניסיון חינמי</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל דקה בנפרד. אי אפשר לשלם הכול בבת אחת</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>כפול 3 שאלות ביום מהמנוי החינמי</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>25% פחות פרסומות בממוצע</li>
+    </ul>
+    <button>בחר מנוי</button>
+  </div>
+</div>
+<section class="cmp">
+  <h2>השוואת מנויים</h2>
+  <table>
+    <thead><tr><th>תכונה</th><th>חינמי</th><th>פלוס</th><th>פרימיום</th></tr></thead>
+    <tbody>
+      <tr><td>מחיר</td><td>₪0</td><td>₪12 לשנייה</td><td>₪144 לדקה</td></tr>
+      <tr><td>ניסיון חינמי</td><td>לא רלוונטי</td><td>מיליארדית שנייה</td><td>אין</td></tr>
+      <tr><td>שאלות ליום</td><td>מספר רנדומלי מ1-100</td><td>פי 2 מהחינמי</td><td>פי 3 מהחינמי</td></tr>
+      <tr><td>פרסומות</td><td>100%</td><td>100%</td><td>25% פחות בממוצע</td></tr>
+      <tr><td>פרסומת לפני כל תשובה</td><td>כן</td><td>כן</td><td>כן, בדרך כלל</td></tr>
+      <tr><td>אופן תשלום</td><td>אין תשלום</td><td>כל שנייה בנפרד</td><td>כל דקה בנפרד</td></tr>
+    </tbody>
+  </table>
+</section>
+</body>
+</html>
