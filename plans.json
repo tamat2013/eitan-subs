@@ -1,0 +1,161 @@
+{
+  "compareRows": [
+    { "key": "price", "label": "Price" },
+    { "key": "trial", "label": "Free trial" },
+    { "key": "questions", "label": "Questions per day" },
+    { "key": "ads", "label": "Ads" },
+    { "key": "adEveryAnswer", "label": "Ad before every answer" },
+    { "key": "trash", "label": "Chance your payment goes in the trash" },
+    { "key": "payment", "label": "How you pay" }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "tagline": "To get started and see how it feels.",
+      "price": "₪0",
+      "unit": "forever",
+      "button": "Choose Free",
+      "features": [
+        "Every day a random number of questions from 1-100",
+        "100% ads",
+        "An ad before every answer to a question"
+      ],
+      "compare": {
+        "price": "₪0",
+        "trial": "N/A",
+        "questions": "Random number from 1-100",
+        "ads": "100%",
+        "adEveryAnswer": "Yes",
+        "trash": "0%",
+        "payment": "No payment"
+      },
+      "checkout": { "type": "free" }
+    },
+    {
+      "id": "plus",
+      "name": "Plus",
+      "tagline": "Double the questions, with a free trial.",
+      "price": "₪12",
+      "unit": "per second",
+      "button": "Start trial",
+      "features": [
+        "Free trial: one billionth of a second, no charge",
+        "Pay for every second separately. You can't pay in advance or afterwards for everything at once",
+        "You have to pay for more than the trial to get anything",
+        "2x the questions of the Free plan",
+        "Still 100% ads"
+      ],
+      "compare": {
+        "price": "₪12 per second",
+        "trial": "One billionth of a second",
+        "questions": "2x Free",
+        "ads": "100%",
+        "adEveryAnswer": "Yes",
+        "trash": "0%",
+        "payment": "Every second separately"
+      },
+      "checkout": { "type": "paid", "price": 12, "unit": "second", "seconds": 1, "trialNote": "The free trial (one billionth of a second) is over. " }
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "tagline": "More questions and fewer ads.",
+      "price": "₪144",
+      "unit": "per minute",
+      "hot": true,
+      "badge": "Best value",
+      "save": "Save 80% vs. Plus",
+      "button": "Upgrade to Pro",
+      "features": [
+        "No free trial",
+        "Pay for every minute separately. You can't pay for everything at once",
+        "3x the questions per day of the Free plan",
+        "Each answer has a 25% lower chance of showing you an ad"
+      ],
+      "compare": {
+        "price": "₪144 per minute",
+        "trial": "None",
+        "questions": "3x Free",
+        "ads": "25% lower chance per answer",
+        "adEveryAnswer": "Not always",
+        "trash": "0%",
+        "payment": "Every minute separately"
+      },
+      "checkout": { "type": "paid", "price": 144, "unit": "minute", "seconds": 60 }
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "tagline": "5x the questions and a lower chance of ads.",
+      "price": "₪144",
+      "unit": "per second",
+      "button": "Upgrade to Premium",
+      "features": [
+        "No free trial",
+        "Pay for every second separately. You can't pay in advance or afterwards for everything at once",
+        "5x the questions of the Free plan",
+        "Each answer has a 50% lower chance of showing you an ad"
+      ],
+      "compare": {
+        "price": "₪144 per second",
+        "trial": "None",
+        "questions": "5x Free",
+        "ads": "50% lower chance per answer",
+        "adEveryAnswer": "Not always",
+        "trash": "0%",
+        "payment": "Every second separately"
+      },
+      "checkout": { "type": "paid", "price": 144, "unit": "second", "seconds": 1 }
+    },
+    {
+      "id": "ultra",
+      "name": "Ultra",
+      "tagline": "The most questions, and the lowest chance of ads.",
+      "price": "₪1,728",
+      "unit": "per minute",
+      "button": "Upgrade to Ultra",
+      "features": [
+        "No free trial",
+        "Pay for every minute separately. You can't pay for everything at once",
+        "10x the questions of the Free plan",
+        "Each answer has a 75% lower chance of showing you an ad"
+      ],
+      "compare": {
+        "price": "₪1,728 per minute",
+        "trial": "None",
+        "questions": "10x Free",
+        "ads": "75% lower chance per answer",
+        "adEveryAnswer": "Not always",
+        "trash": "0%",
+        "payment": "Every minute separately"
+      },
+      "checkout": { "type": "paid", "price": 1728, "unit": "minute", "seconds": 60 }
+    },
+    {
+      "id": "max",
+      "name": "Max",
+      "tagline": "No limits, and (almost) no ads.",
+      "price": "₪1,728",
+      "unit": "per second",
+      "button": "Upgrade to Max",
+      "features": [
+        "No free trial",
+        "Pay for every minute separately. You can't pay for everything at once",
+        "Unlimited questions",
+        "The chance of an ad per answer aims at 100% lower",
+        "Each payment has a 0.1% chance of going in the trash"
+      ],
+      "compare": {
+        "price": "₪1,728 per second",
+        "trial": "None",
+        "questions": "Unlimited",
+        "ads": "Aims at 100% lower chance",
+        "adEveryAnswer": "Almost never",
+        "trash": "0.1%",
+        "payment": "Every minute separately"
+      },
+      "checkout": { "type": "paid", "price": 103680, "unit": "minute", "seconds": 60, "trashChance": 0.001 }
+    }
+  ]
+}
