@@ -3,93 +3,264 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>המנויים שלנו</title>
+<title>המנויים שלנו | בחרו את המסלול שלכם</title>
+<meta name="description" content="שלושה מנויים. פרסומות בכולם.">
 <style>
-:root{--ink:#14213d;--muted:#5b6475;--line:#e3e6ec;--brand:#1f4fd8;--bg:#f6f7f9}
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#4f46e5;--brand-d:#4338ca;--soft:#eef2ff;--green:#16a34a;--amber:#f59e0b}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-nav{background:#fff;border-bottom:1px solid var(--line)}
-nav div{max-width:960px;margin:auto;padding:16px 24px;font-weight:700;font-size:1.1rem}
-.hero{text-align:center;padding:64px 24px 32px}
-.hero h1{font-size:2.4rem;margin:0 0 12px;letter-spacing:-.5px}
-.hero p{margin:0;color:var(--muted);font-size:1.1rem}
-.wrap{max-width:960px;margin:auto;padding:16px 24px 80px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap;align-items:stretch}
-.plan{flex:1 1 320px;max-width:420px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:32px;box-shadow:0 2px 12px rgba(20,33,61,.06)}
-.plan{display:flex;flex-direction:column}
-.plan h2{margin:0;font-size:1.2rem;color:var(--muted);font-weight:600}
-.price{display:flex;align-items:baseline;gap:8px;margin:8px 0 24px}
-.price b{font-size:3rem;line-height:1}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.c{max-width:1080px;margin:auto;padding:0 24px}
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:.9rem;padding:9px 16px}
+.bar b{color:var(--amber);font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:5;background:#fffd;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .c{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.2rem}
+.logo span{color:var(--brand)}
+nav{display:flex;gap:24px;align-items:center;font-size:.95rem;color:var(--muted)}
+.btn{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 22px;cursor:pointer;transition:.15s;text-align:center}
+.btn-p{background:var(--brand);color:#fff;box-shadow:0 4px 14px #4f46e540}
+.btn-p:hover{background:var(--brand-d);transform:translateY(-1px)}
+.btn-o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-o:hover{border-color:var(--ink)}
+.hero{text-align:center;padding:80px 0 56px;background:linear-gradient(#fff,var(--bg))}
+.pill{display:inline-block;background:var(--soft);color:var(--brand);font-weight:600;font-size:.85rem;padding:6px 14px;border-radius:99px;margin-bottom:20px}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.15;margin:0 auto 18px;max-width:760px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:560px;margin:0 auto 28px}
+.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero small{display:block;margin-top:16px;color:var(--muted)}
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.trust .c{display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;padding:22px 24px;text-align:center}
+.trust b{display:block;font-size:1.6rem}
+.trust span{color:var(--muted);font-size:.9rem}
+section{padding:80px 0}
+.head{text-align:center;margin-bottom:48px}
+.head h2{font-size:2.2rem;margin:0 0 10px;letter-spacing:-.5px}
+.head p{color:var(--muted);margin:0;font-size:1.1rem}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 28px}
+.plan.hot{border:2px solid var(--brand);box-shadow:0 20px 50px #4f46e526;transform:translateY(-8px)}
+.tag{position:absolute;top:-14px;right:50%;transform:translateX(50%);background:var(--brand);color:#fff;font-size:.8rem;font-weight:700;padding:5px 16px;border-radius:99px;white-space:nowrap}
+.plan h3{margin:0;font-size:1.3rem}
+.plan .sub{color:var(--muted);font-size:.95rem;margin:2px 0 18px;min-height:3em}
+.price{display:flex;align-items:baseline;gap:6px}
+.price b{font-size:3.2rem;line-height:1;letter-spacing:-1px}
 .price span{color:var(--muted)}
-ul{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--line)}
-li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
-li svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--brand);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-button{margin-top:auto;width:100%;font:inherit;font-weight:600;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:14px;cursor:pointer;transition:background .15s}
-button:hover{background:#173db0}
-.cmp{max-width:960px;margin:0 auto;padding:0 24px 80px}
-.cmp h2{text-align:center;font-size:1.6rem;margin:0 0 24px}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(20,33,61,.06)}
-th,td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--line)}
-th{background:var(--ink);color:#fff;font-weight:600}
+.save{display:inline-block;background:#dcfce7;color:var(--green);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:99px;margin:10px 0 0}
+.nosave{height:26px}
+.plan ul{list-style:none;margin:22px 0 28px;padding:20px 0 0;border-top:1px solid var(--line);flex:1}
+.plan li{display:flex;gap:10px;padding:7px 0;font-size:.97rem}
+.plan li svg{flex:none;width:19px;height:19px;margin-top:3px;stroke:var(--green);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.plan .btn{width:100%}
+.note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px}
+.alt{background:var(--bg)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:16px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-size:1.05rem}
+th.hot,td.hot{background:var(--soft)}
 td:first-child,th:first-child{text-align:right;font-weight:600}
 tr:last-child td{border-bottom:0}
-tbody tr:nth-child(even){background:var(--bg)}
-@media(max-width:600px){th,td{padding:10px 8px;font-size:.9rem}}
+.faq{max-width:720px;margin:auto}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:1.4rem;color:var(--brand)}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:10px 0 0}
+.final{background:var(--ink);color:#fff;text-align:center;border-radius:24px;padding:64px 24px}
+.final h2{font-size:2.2rem;margin:0 0 12px}
+.final p{color:#cbd5e1;margin:0 0 26px}
+footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
+.ov{position:fixed;inset:0;background:#0f172a99;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov.on{display:flex}
+.md{background:#fff;border-radius:20px;padding:32px;width:min(440px,100%);text-align:center;position:relative}
+.md h3{margin:0 0 8px;font-size:1.5rem}
+.md p{color:var(--muted);margin:0 0 20px}
+.md .btn{width:100%}
+.md .btn:disabled{opacity:.45;cursor:not-allowed}
+.x{position:absolute;top:12px;left:14px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted)}
+.adb{background:linear-gradient(135deg,#fde68a,#fdba74);border-radius:14px;padding:24px;margin-bottom:16px}
+.adb span{font-size:.75rem;background:#0002;border-radius:99px;padding:2px 10px}
+.adb h4{margin:10px 0 4px;font-size:1.4rem}
+.pb{height:8px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:0 0 16px}
+.pb i{display:block;height:100%;width:0;background:var(--brand)}
+.tot{font-size:2rem;font-weight:800;margin:4px 0 14px}
+@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:440px;margin:auto}.plan.hot{transform:none}nav a:not(.btn){display:none}th,td{padding:10px 6px;font-size:.85rem}}
 </style>
 </head>
 <body>
-<nav><div>המנויים שלנו</div></nav>
-<section class="hero">
-  <h1>המנויים שלנו</h1>
-  <p>המסלול שלנו, בפשטות.</p>
-</section>
-<div class="wrap">
-  <div class="plan">
-    <h2>מנוי חינמי</h2>
-    <div class="price"><b>₪0</b><span>לחודש</span></div>
-    <ul>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>כל יום מספר רנדומלי של שאלות מ1-100</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>100% פרסומות</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>פרסומת לפני כל תשובה על שאלה</li>
-    </ul>
-    <button>בחר מנוי</button>
+
+<div class="bar">מחירי ההשקה נגמרים בעוד <b id="t">00:00:00</b>. אחר כך הם נשארים אותו דבר.</div>
+
+<header>
+  <div class="c">
+    <a class="logo" href="#">מנויים<span>+</span></a>
+    <nav>
+      <a href="#plans">מחירים</a>
+      <a href="#compare">השוואה</a>
+      <a href="#faq">שאלות נפוצות</a>
+      <a class="btn btn-p" href="#plans">התחילו בחינם</a>
+    </nav>
   </div>
-  <div class="plan">
-    <h2>מנוי פלוס</h2>
-    <div class="price"><b>₪12</b><span>לשנייה</span></div>
-    <ul>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>ניסיון חינמי: מיליארדית שנייה, בלי תשלום</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל שנייה בנפרד. אי אפשר לשלם מראש או בדיעבד על הכול בבת אחת</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>צריך לשלם על יותר מהניסיון כדי לקבל משהו</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>פי 2 שאלות מהמנוי החינמי</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>עדיין 100% פרסומות</li>
-    </ul>
-    <button>בחר מנוי</button>
-  </div>
-  <div class="plan">
-    <h2>מנוי פרימיום</h2>
-    <div class="price"><b>₪144</b><span>לדקה</span></div>
-    <ul>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>אין ניסיון חינמי</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל דקה בנפרד. אי אפשר לשלם הכול בבת אחת</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>כפול 3 שאלות ביום מהמנוי החינמי</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>25% פחות פרסומות בממוצע</li>
-    </ul>
-    <button>בחר מנוי</button>
+</header>
+
+<div class="hero">
+  <div class="c">
+    <span class="pill">חדש: פרסומות בכל מסלול</span>
+    <h1>שאלות ותשובות. <em>עם פרסומת</em> לפני כל תשובה.</h1>
+    <p>שלושה מנויים שמתאימים לכל אחד. בחרו את המסלול, ותקבלו את הפרסומות שלכם.</p>
+    <div class="btns">
+      <a class="btn btn-p" href="#plans">התחילו בחינם</a>
+      <a class="btn btn-o" href="#compare">השוו מנויים</a>
+    </div>
+    <small>בלי כרטיס אשראי במסלול החינמי</small>
   </div>
 </div>
-<section class="cmp">
-  <h2>השוואת מנויים</h2>
-  <table>
-    <thead><tr><th>תכונה</th><th>חינמי</th><th>פלוס</th><th>פרימיום</th></tr></thead>
-    <tbody>
-      <tr><td>מחיר</td><td>₪0</td><td>₪12 לשנייה</td><td>₪144 לדקה</td></tr>
-      <tr><td>ניסיון חינמי</td><td>לא רלוונטי</td><td>מיליארדית שנייה</td><td>אין</td></tr>
-      <tr><td>שאלות ליום</td><td>מספר רנדומלי מ1-100</td><td>פי 2 מהחינמי</td><td>פי 3 מהחינמי</td></tr>
-      <tr><td>פרסומות</td><td>100%</td><td>100%</td><td>25% פחות בממוצע</td></tr>
-      <tr><td>פרסומת לפני כל תשובה</td><td>כן</td><td>כן</td><td>כן, בדרך כלל</td></tr>
-      <tr><td>אופן תשלום</td><td>אין תשלום</td><td>כל שנייה בנפרד</td><td>כל דקה בנפרד</td></tr>
-    </tbody>
-  </table>
+
+<div class="trust">
+  <div class="c">
+    <div><b>100%</b><span>פרסומות</span></div>
+    <div><b>3</b><span>מסלולים</span></div>
+    <div><b>1-100</b><span>שאלות ביום, מגיע בהפתעה</span></div>
+    <div><b>0</b><span>דרכים לדלג</span></div>
+  </div>
+</div>
+
+<section id="plans">
+  <div class="c">
+    <div class="head">
+      <h2>בחרו את המסלול שלכם</h2>
+      <p>מחירים פשוטים. תשלום על כל יחידת זמן בנפרד.</p>
+    </div>
+    <div class="plans">
+
+      <div class="plan">
+        <h3>חינמי</h3>
+        <p class="sub">בשביל להתחיל, ולראות איך זה מרגיש.</p>
+        <div class="price"><b>₪0</b><span>לתמיד</span></div>
+        <div class="nosave"></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>כל יום מספר רנדומלי של שאלות מ1-100</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>100% פרסומות</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>פרסומת לפני כל תשובה על שאלה</li>
+        </ul>
+        <button class="btn btn-o" data-plan="free">בחרו חינמי</button>
+      </div>
+
+      <div class="plan">
+        <h3>פלוס</h3>
+        <p class="sub">כפול שאלות, עם ניסיון חינמי.</p>
+        <div class="price"><b>₪12</b><span>לשנייה</span></div>
+        <div class="nosave"></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>ניסיון חינמי: מיליארדית שנייה, בלי תשלום</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל שנייה בנפרד. אי אפשר לשלם מראש או בדיעבד על הכול בבת אחת</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>צריך לשלם על יותר מהניסיון כדי לקבל משהו</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>פי 2 שאלות מהמנוי החינמי</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>עדיין 100% פרסומות</li>
+        </ul>
+        <button class="btn btn-o" data-plan="plus">התחילו ניסיון</button>
+      </div>
+
+      <div class="plan hot">
+        <span class="tag">הכי משתלם</span>
+        <h3>פרו</h3>
+        <p class="sub">הכי הרבה שאלות, והכי מעט פרסומות.</p>
+        <div class="price"><b>₪144</b><span>לדקה</span></div>
+        <span class="save">חסכו 80% לעומת פלוס</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>אין ניסיון חינמי</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>תשלום על כל דקה בנפרד. אי אפשר לשלם הכול בבת אחת</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>כפול 3 שאלות ביום מהמנוי החינמי</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>בכל תשובה יש לך 25% פחות סיכוי לקבל פרסומת</li>
+        </ul>
+        <button class="btn btn-p" data-plan="prem">שדרגו לפרו</button>
+      </div>
+
+    </div>
+    <p class="note">ביטול בכל רגע. התשלום הוא על הזמן שבו אתם מנויים.</p>
+  </div>
 </section>
+
+<section class="alt" id="compare">
+  <div class="c">
+    <div class="head"><h2>השוואה מלאה</h2><p>כל מה שצריך לדעת, בטבלה אחת.</p></div>
+    <table>
+      <thead><tr><th></th><th>חינמי</th><th>פלוס</th><th class="hot">פרו</th></tr></thead>
+      <tbody>
+        <tr><td>מחיר</td><td>₪0</td><td>₪12 לשנייה</td><td class="hot">₪144 לדקה</td></tr>
+        <tr><td>ניסיון חינמי</td><td>לא רלוונטי</td><td>מיליארדית שנייה</td><td class="hot">אין</td></tr>
+        <tr><td>שאלות ליום</td><td>מספר רנדומלי מ1-100</td><td>פי 2 מהחינמי</td><td class="hot">פי 3 מהחינמי</td></tr>
+        <tr><td>פרסומות</td><td>100%</td><td>100%</td><td class="hot">25% פחות סיכוי בכל תשובה</td></tr>
+        <tr><td>פרסומת לפני כל תשובה</td><td>כן</td><td>כן</td><td class="hot">לא תמיד</td></tr>
+        <tr><td>אופן תשלום</td><td>אין תשלום</td><td>כל שנייה בנפרד</td><td class="hot">כל דקה בנפרד</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="c faq">
+    <div class="head"><h2>שאלות נפוצות</h2></div>
+    <details><summary>אפשר לדלג על הפרסומות?</summary><p>לא.</p></details>
+    <details><summary>למה מספר השאלות במסלול החינמי משתנה?</summary><p>כי כל יום מקבלים מספר רנדומלי של שאלות מ1-100. זה חלק מהכיף.</p></details>
+    <details><summary>אפשר לשלם על כל החודש מראש?</summary><p>לא. בפלוס משלמים על כל שנייה בנפרד ובפרו על כל דקה בנפרד, לא הכול בבת אחת.</p></details>
+    <details><summary>למה פרו זול יותר מפלוס?</summary><p>כי ₪144 לדקה הם ₪2.40 לשנייה, ופלוס עולה ₪12 לשנייה.</p></details>
+    <details><summary>יש מסלול בלי פרסומות?</summary><p>לא. הכי קרוב לזה הוא פרו, עם 25% פחות סיכוי לקבל פרסומת בכל תשובה.</p></details>
+  </div>
+</section>
+
+<div class="c" style="padding-bottom:80px">
+  <div class="final">
+    <h2>מוכנים לפרסומת הראשונה שלכם?</h2>
+    <p>ההרשמה לוקחת שניות. הפרסומות מתחילות מיד.</p>
+    <a class="btn btn-p" href="#plans">התחילו בחינם</a>
+  </div>
+</div>
+
+<footer>© המנויים שלנו. כל הזכויות שמורות. הפרסומות גם.</footer>
+
+<script>
+const t=document.getElementById('t');
+function tick(){
+  const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);
+  const s=Math.floor((e-n)/1000),p=x=>String(x).padStart(2,'0');
+  t.textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);
+}
+tick();setInterval(tick,1000);
+</script>
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<script>
+const ov=document.getElementById('ov'),md=document.getElementById('md');
+const ADS=[["מים בבקבוק","מים שגם אפשר לקבל מהברז. עכשיו ב־₪12."],["סבון מוצק","כי נוזלי זה כבר לא טרנדי."],["גרביים חכמות","הן לא חכמות, אבל הן גרביים."],["קורס: איך לא להתרגז מפרסומות","3 תשלומים של ₪499."]];
+function open(h){md.innerHTML='<button class="x" aria-label="סגור">×</button>'+h;md.querySelector('.x').onclick=close;ov.classList.add('on')}
+function close(){ov.classList.remove('on');clearInterval(window._i)}
+ov.onclick=e=>{if(e.target===ov)close()};
+function bar(sec,done){const b=md.querySelector('.pb i');b.style.transition='none';b.style.width='0';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='width '+sec+'s linear';b.style.width='100%'}));
+  setTimeout(done,sec*1000)}
+function free(){
+  const a=ADS[Math.floor(Math.random()*ADS.length)];
+  open('<div class="adb"><span>פרסומת</span><h4>'+a[0]+'</h4>'+a[1]+'</div><div class="pb"><i></i></div><button class="btn btn-p" disabled id="go">ההרשמה תושלם אחרי הפרסומת</button>');
+  bar(5,()=>{const g=document.getElementById('go');if(!g)return;g.disabled=false;g.textContent='סיום הרשמה';g.onclick=()=>{open('<h3>נרשמתם למנוי החינמי 🎉</h3><p>מחר תקבלו מספר רנדומלי של שאלות מ1-100. לפני כל תשובה תהיה פרסומת.</p><button class="btn btn-p">מצוין</button>');md.querySelector('.btn').onclick=close}})
+}
+function paid(name,price,unit,sec,trial){
+  let total=0,n=0;
+  const view=()=>{
+    open('<h3>מנוי '+name+'</h3><p>'+(n?'':trial)+'משלמים על כל '+unit+' בנפרד. אי אפשר לשלם כמה '+(unit==='שנייה'?'שניות':'דקות')+' יחד.</p><div class="tot">₪'+total+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="pay">שלם ₪'+price+' על '+unit+' אחת</button><p style="margin:12px 0 0;font-size:.8rem">הדגמה. אין חיוב אמיתי.</p>');
+    const pay=document.getElementById('pay');
+    if(n){pay.disabled=true;pay.textContent='המנוי פעיל...';bar(Math.min(sec,3),()=>{if(!document.getElementById('pay'))return;const q=document.getElementById('pay');q.disabled=false;q.textContent='ה'+unit+' נגמרה. שלם ₪'+price+' על הבאה'});}
+    pay.onclick=()=>{total+=price;n++;view()};
+  };
+  view();
+}
+document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.plan;
+  if(k==='free')free();
+  else if(k==='plus')paid('פלוס',12,'שנייה',1,'הניסיון החינמי (מיליארדית שנייה) הסתיים. ');
+  else paid('פרו',144,'דקה',60,'');
+});
+</script>
 </body>
 </html>
