@@ -72,30 +72,51 @@ details p{color:var(--muted);margin:10px 0 0}
 .final h2{font-size:2.2rem;margin:0 0 12px}
 .final p{color:#cbd5e1;margin:0 0 26px}
 footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
-.ov{position:fixed;inset:0;background:#0f172a99;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-.ov.on{display:flex}
-.md{background:#fff;border-radius:20px;padding:32px;width:min(440px,100%);text-align:center;position:relative}
-.md h3{margin:0 0 8px;font-size:1.5rem}
-.md p{color:var(--muted);margin:0 0 20px}
-.md .btn{width:100%}
-.md .btn:disabled{opacity:.45;cursor:not-allowed}
-.x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted)}
-.adb{background:linear-gradient(135deg,#fde68a,#fdba74);border-radius:14px;padding:24px;margin-bottom:16px}
-.adb span{font-size:.75rem;background:#0002;border-radius:99px;padding:2px 10px}
-.adb h4{margin:10px 0 4px;font-size:1.4rem}
-.pb{height:8px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:0 0 16px}
+.co{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;display:none}
+.co.on{display:block}
+.co-top{background:#fff;border-bottom:1px solid var(--line)}
+.co-top .c{display:flex;align-items:center;justify-content:space-between;height:64px}
+.co-top button{background:none;border:0;font:inherit;color:var(--muted);cursor:pointer}
+.co-top button:hover{color:var(--ink)}
+.co-grid{max-width:960px;margin:32px auto;padding:0 24px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.card h2{margin:0 0 4px;font-size:1.4rem}
+.card .lead{color:var(--muted);margin:0 0 20px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.97rem}
+.row:last-of-type{border-bottom:0}
+.row span:first-child{color:var(--muted)}
+.row.total{font-weight:700;font-size:1.1rem}
+.row.total span:first-child{color:var(--ink)}
+.co .btn{width:100%;margin-top:18px}
+.co .btn:disabled{opacity:.5;cursor:not-allowed}
+.fine{color:var(--muted);font-size:.82rem;margin:14px 0 0}
+.alert{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:.95rem}
+.ok{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.ok i{flex:none;width:40px;height:40px;border-radius:50%;background:#dcfce7;display:grid;place-items:center}
+.ok i svg{width:22px;height:22px;stroke:var(--green);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ok h2{margin:0}
+.pb{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
 .pb i{display:block;height:100%;width:0;background:var(--brand)}
-.tot{font-size:2rem;font-weight:800;margin:4px 0 14px}
-.trashbox{position:relative;height:130px;margin:6px 0 4px;overflow:hidden;background:#fef2f2;border-radius:14px}
-.trashbox svg{position:absolute;bottom:6px;left:50%;width:64px;height:76px;margin-left:-32px;stroke:#b91c1c;fill:#fee2e2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.trashbox .lid{transform-origin:6px 6px;animation:lid 1.6s ease-in-out 1}
-.coin{position:absolute;top:-30px;font-size:1.6rem;animation:drop .9s ease-in forwards}
-.coin:nth-child(1){left:38%;animation-delay:.05s}.coin:nth-child(2){left:48%;animation-delay:.25s}.coin:nth-child(3){left:58%;animation-delay:.45s}.coin:nth-child(4){left:43%;animation-delay:.65s}
-@keyframes drop{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(98px) rotate(360deg);opacity:0}}
-@keyframes lid{0%,100%{transform:rotate(0)}15%,75%{transform:rotate(-28deg)}}
-.trashmsg{color:#b91c1c;font-weight:700;margin:0 0 4px;animation:pop .4s ease-out 1s both}
-.trashmsg small{display:block;color:var(--muted);font-weight:400}
-@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.adc{border:1px dashed var(--line);border-radius:10px;padding:20px;background:var(--bg);margin-bottom:6px}
+.adc small{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
+.adc h4{margin:6px 0 2px;font-size:1.15rem}
+.f{display:block;margin:0 0 14px;font-size:.85rem;font-weight:600}
+.f input{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-weight:400;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink)}
+.fh{font-size:1.05rem;margin:22px 0 12px}
+.fh:first-of-type{margin-top:6px}
+.f input,.f select{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-weight:400;border:1px solid transparent;border-radius:8px;background:#f1f3f6;color:var(--ink)}
+.f select{appearance:auto}
+.f input:focus,.f select:focus{outline:2px solid var(--brand);background:#fff}
+.wrap{position:relative;display:block}
+.wrap input{padding-right:130px}
+.brands{position:absolute;right:8px;top:50%;display:flex;gap:4px;transform:translateY(-50%)}
+.brands b{color:#fff;font-size:.55rem;font-weight:800;padding:3px 5px;border-radius:3px;min-width:26px;text-align:center;height:18px;display:grid;place-items:center}
+.chk{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#b91c1c;font-size:.88rem;margin:0 0 10px;min-height:1.2em}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;margin:40px auto;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:800px){.co-grid{grid-template-columns:1fr}}
 @media(max-width:1000px){.plans{grid-template-columns:repeat(2,1fr)}.plan.hot{transform:none}}
 @media(max-width:700px){.plans{grid-template-columns:1fr;max-width:440px;margin:auto}.plan.hot{transform:none}nav a:not(.btn){display:none}th,td{padding:10px 6px;font-size:.85rem}}
 </style>
@@ -193,31 +214,117 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 </script>
-<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<div class="co" id="co">
+  <div class="co-top"><div class="c"><span class="logo">Subs<span>+</span></span><button id="co-back">&larr; Back to plans</button></div></div>
+  <div class="co-grid"><div class="card" id="co-main"></div><div class="card" id="co-sum"></div></div>
+</div>
 <script>
-const ov=document.getElementById('ov'),md=document.getElementById('md');
-const ADS=[["Bottled water","Water you can also get from the tap. Now only ₪12."],["Solid soap","Because liquid is so last year."],["Smart socks","They aren't smart, but they are socks."],["Course: how not to get annoyed by ads","3 payments of ₪499."]];
-function open(h){md.innerHTML='<button class="x" aria-label="Close">×</button>'+h;md.querySelector('.x').onclick=close;ov.classList.add('on')}
-function close(){ov.classList.remove('on')}
-ov.onclick=e=>{if(e.target===ov)close()};
-function bar(sec,done){const b=md.querySelector('.pb i');b.style.transition='none';b.style.width='0';
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='width '+sec+'s linear';b.style.width='100%'}));
-  setTimeout(done,sec*1000)}
-function free(){
-  const a=ADS[Math.floor(Math.random()*ADS.length)];
-  open('<div class="adb"><span>Ad</span><h4>'+a[0]+'</h4>'+a[1]+'</div><div class="pb"><i></i></div><button class="btn btn-p" disabled id="go">Sign-up finishes after the ad</button>');
-  bar(5,()=>{const g=document.getElementById('go');if(!g)return;g.disabled=false;g.textContent='Finish sign-up';g.onclick=()=>{open('<h3>You joined the Free plan 🎉</h3><p>Tomorrow you get a random number of questions from 1-100. There will be an ad before every answer.</p><button class="btn btn-p">Great</button>');md.querySelector('.btn').onclick=close}})
-}
+const co=document.getElementById('co'),main=document.getElementById('co-main'),sum=document.getElementById('co-sum');
 const DEBUG=new URLSearchParams(location.search).has('debug'); // add ?debug to the URL to test (99% trash chance)
-function paid(name,price,unit,sec,trial,trash){
-  let total=0,n=0,bin=false;
-  const view=()=>{
-    open('<h3>'+name+' plan</h3><p>'+(n?'':trial)+'You pay for every '+unit+' separately. You can\'t pay for several '+unit+'s at once.</p><div class="tot">₪'+total.toLocaleString('en-US')+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="pay">Pay ₪'+price.toLocaleString('en-US')+' for one '+unit+'</button>'+(bin?'<div class="trashbox"><span class="coin">🪙</span><span class="coin">💸</span><span class="coin">🪙</span><span class="coin">💸</span><svg viewBox="0 0 64 76"><g class="lid"><path d="M6 14h52M24 14V8h16v6"/></g><path d="M12 20l4 50h32l4-50zM26 30v30M38 30v30"/></svg></div><p class="trashmsg">That payment went in the trash 🗑️<small>Rare! You still got the '+unit+'.</small></p>':'')+'<p style="margin:12px 0 0;font-size:.8rem">Demo. No real charge.</p>');
-    const pay=document.getElementById('pay');
-    if(n){pay.disabled=true;pay.textContent='Plan active...';bar(Math.min(sec,3),()=>{const q=document.getElementById('pay');if(!q)return;q.disabled=false;q.textContent='The '+unit+' is over. Pay ₪'+price.toLocaleString('en-US')+' for the next one'});}
-    pay.onclick=()=>{total+=price;n++;bin=!!trash&&Math.random()<(DEBUG?0.99:trash);view()};
+const ADS=[["Bottled water","Water you can also get from the tap. Now only ₪12."],["Solid soap","Because liquid is so last year."],["Smart socks","They aren't smart, but they are socks."],["Course: how not to get annoyed by ads","3 payments of ₪499."]];
+const money=n=>'₪'+n.toLocaleString('en-US');
+const CHECK='<i><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></i>';
+let timer=null;
+function show(){co.classList.add('on');co.scrollTop=0;document.body.style.overflow='hidden'}
+function hide(){co.classList.remove('on');clearTimeout(timer);clearInterval(timer);clearInterval(window._cd);document.body.style.overflow=''}
+document.getElementById('co-back').onclick=hide;
+function bar(sec,done){const b=main.querySelector('.pb i');if(!b)return;b.style.transition='none';b.style.width='0';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='width '+sec+'s linear';b.style.width='100%'}));
+  timer=setTimeout(done,sec*1000)}
+function summary(p,rows,total){
+  sum.innerHTML='<h2>Order summary</h2><p class="lead">'+esc(p.name)+' plan</p>'+rows.map(r=>'<div class="row"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('')+
+  (total?'<div class="row total"><span>'+esc(total[0])+'</span><span>'+esc(total[1])+'</span></div>':'');
+}
+function free(p){
+  const a=ADS[Math.floor(Math.random()*ADS.length)];
+  summary(p,[['Plan','Free'],['Questions per day','Random, 1-100'],['Ads','100%']],['Due today','₪0']);
+  main.innerHTML='<h2>Create your free account</h2><p class="lead">Your ad plays first. Then you can finish sign-up.</p><div class="adc"><small>Ad</small><h4>'+esc(a[0])+'</h4>'+esc(a[1])+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="go" disabled>Finish sign-up</button><p class="fine">Ads can\'t be skipped.</p>';
+  show();
+  bar(5,()=>{const g=document.getElementById('go');if(!g)return;g.disabled=false;
+    g.onclick=()=>{main.innerHTML='<div class="ok">'+CHECK+'<div><h2>You\'re signed up</h2></div></div><p class="lead">Tomorrow you get a random number of questions from 1-100, with an ad before every answer.</p><button class="btn btn-p" id="done">Done</button>';document.getElementById('done').onclick=hide};
+  });
+}
+const TESTCARDS=['4242424242424242','4000056655665556','5555555555554444','2223003122003222','378282246310005','6011111111111117','3056930009020004','4000000000000002'];
+function luhn(n){let s=0,d=false;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d){x*=2;if(x>9)x-=9}s+=x;d=!d}return s%10===0}
+function isRealLooking(n){return luhn(n)&&!TESTCARDS.includes(n)}
+function paid(p){
+  const c=p.checkout,u=c.unit;let total=0,n=0,card=null;
+  const review=()=>{
+    clearTimeout(timer);
+    const first=n===0;
+    summary(p,[['Plan',p.name],['Billing','Per '+u+', paid separately'],['Price per '+u,money(c.price)]],['Total due now',money(c.price)]);
+    main.innerHTML='<h2>'+(first?'Review and pay':'Renew your plan')+'</h2><p class="lead">'+(first?esc(c.trialNote||''):'Your '+u+' has ended. ')+'You pay for each '+u+' separately. Several '+u+'s can\'t be paid at once.</p>'+
+      (card?'<div class="row"><span>Payment method</span><span>Test card •••• '+card.last4+'</span></div>':
+        '<div class="alert">Test mode: use fake details and a test card number, for example 4242 4242 4242 4242. Don\'t enter real card or personal details. Nothing is sent or saved.</div>'+
+        '<h3 class="fh">Billing information</h3>'+
+        '<label class="f">Full name<input id="cn" autocomplete="off"></label>'+
+        '<label class="f">Country or region<select id="co2"><option>Israel</option><option>United States</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Canada</option><option>Australia</option></select></label>'+
+        '<label class="f">Address line 1<input id="ad" autocomplete="off"></label>'+
+        '<label class="f">Business name<input id="bn" autocomplete="off" placeholder="Company (optional)"></label>'+
+        '<div class="f2"><label class="f">Tax ID type<select id="tt"><option value="">Select</option><option>EU VAT</option><option>Israel VAT</option><option>US EIN</option><option>UK VAT</option></select></label>'+
+        '<label class="f">Tax ID<input id="ti" autocomplete="off" placeholder="Tax ID (optional)"></label></div>'+
+        '<label class="f">Use a different name on invoices (optional)<input id="iv" autocomplete="off"></label>'+
+        '<h3 class="fh">Payment method</h3>'+
+        '<label class="f">Card number<span class="wrap"><input id="cc" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="1234 1234 1234 1234"><span class="brands"><b style="background:#1a1f71">VISA</b><b style="background:#eb001b">MC</b><b style="background:#2e77bc">AMEX</b><b style="background:#f58220">DISC</b></span></span></label>'+
+        '<div class="f2"><label class="f">Expiration date<input id="ce" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM / YY"></label>'+
+        '<label class="f">Security code<input id="cv" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="CVC"></label></div>'+
+        '<label class="chk"><input type="checkbox" id="sv"> Save payment details for future purchases</label>')+
+      '<div class="row"><span>Paid so far</span><span>'+money(total)+'</span></div><p class="err" id="err"></p>'+
+      '<button class="btn btn-p" id="pay">Pay '+money(c.price)+'</button><p class="fine">This is a demo. Nothing is charged, and card details never leave this page.</p>';
+    if(!card){
+      document.getElementById('cc').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,19).replace(/(.{4})/g,'$1 ').trim()};
+      document.getElementById('cv').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)};
+      document.getElementById('ce').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v};
+    }
+    document.getElementById('pay').onclick=()=>{if(card)return process();const k=checkCard();if(typeof k==='string')return document.getElementById('err').textContent=k;card=k;process()};
+    show();
   };
-  view();
+  const checkCard=()=>{
+    const v=id=>document.getElementById(id).value.trim(),num=v('cc').replace(/\s/g,'');
+    if(!v('cn'))return 'Enter your full name.';
+    if(!v('ad'))return 'Enter your address.';
+    if(!/^\d{13,19}$/.test(num))return 'Enter a card number (13-19 digits).';
+    if(isRealLooking(num))return 'That looks like a real card number. Please use a test number such as 4242 4242 4242 4242.';
+    const m=v('ce').match(/^(\d\d)\/(\d\d)$/);
+    if(!m||+m[1]<1||+m[1]>12)return 'Enter the expiry as MM/YY.';
+    if(new Date(2000+ +m[2],+m[1],1)<=new Date())return 'This card has expired.';
+    if(!/^\d{3,4}$/.test(v('cv')))return 'Enter the CVC: 3 or 4 digits, numbers only.';
+    return {last4:num.slice(-4)};
+  };
+  const ledger=[];
+  const charge=()=>{
+    total+=c.price;n++;
+    const lost=!!c.trashChance&&Math.random()<(DEBUG?0.99:c.trashChance);
+    ledger.unshift({id:'R-'+Math.random().toString(36).slice(2,8).toUpperCase(),lost,t:new Date().toLocaleTimeString('en-GB')});
+    if(ledger.length>6)ledger.pop();
+    return lost;
+  };
+  const live=()=>{
+    summary(p,[['Plan',p.name],['Billing','Every '+u+', automatic'],['Charges',String(n)]],['Paid so far',money(total)]);
+    const lostNow=ledger[0]&&ledger[0].lost;
+    document.getElementById('co-main').innerHTML=(lostNow?'<div class="alert"><b>Your last payment was lost.</b> It went in the trash (a 0.1% chance on every Max payment). We are sorry. There is no refund, but your '+u+' is still active.</div>':'')+
+      '<div class="ok">'+CHECK+'<div><h2>Plan active</h2></div></div>'+
+      '<p class="lead">Each '+u+' is paid separately and automatically.'+(u==='minute'?' Next charge in <b id="cd"></b>.':'')+'</p>'+
+      '<div class="pb"><i></i></div>'+
+      ledger.map(l=>'<div class="row"><span>'+esc(l.t)+' · '+esc(l.id)+(l.lost?' · lost':'')+'</span><span>'+money(c.price)+'</span></div>').join('')+
+      '<button class="btn btn-o" id="end">Cancel plan</button>';
+    document.getElementById('end').onclick=()=>{clearInterval(timer);summary(p,[['Plan',p.name],['Charges',String(n)]],['Paid in total',money(total)]);
+      document.getElementById('co-main').innerHTML='<div class="ok">'+CHECK+'<div><h2>Plan canceled</h2></div></div><p class="lead">You were charged '+n+' time'+(n===1?'':'s')+' ('+money(total)+' in total).</p><button class="btn btn-p" id="done">Back to plans</button>';
+      document.getElementById('done').onclick=hide};
+    const bi=document.querySelector('#co-main .pb i');
+    bi.style.transition='none';bi.style.width='0';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{bi.style.transition='width '+c.seconds+'s linear';bi.style.width='100%'}));
+    let left=c.seconds;const cd=document.getElementById('cd');
+    if(cd){cd.textContent=left+'s';window._cd=setInterval(()=>{left--;const e=document.getElementById('cd');if(e)e.textContent=Math.max(left,0)+'s'},1000)}
+  };
+  const process=()=>{
+    main.innerHTML='<div class="spin"></div><p class="lead" style="text-align:center">Processing payment...</p>';
+    timer=setTimeout(()=>{
+      charge();live();
+      timer=setInterval(()=>{clearInterval(window._cd);charge();live()},c.seconds*1000);
+    },1200);
+  };
+  review();
 }
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CK='<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
@@ -236,8 +343,8 @@ function render(d){
     '<tr><td>'+esc(r.label)+'</td>'+P.map(p=>'<td'+(p.hot?' class="hot"':'')+'>'+esc(p.compare[r.key])+'</td>').join('')+'</tr>').join('');
   document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
     const p=P.find(x=>x.id===b.dataset.plan),c=p.checkout;
-    if(c.type==='free')free();
-    else paid(p.name,c.price,c.unit,c.seconds,c.trialNote||'',c.trashChance||0);
+    if(c.type==='free')free(p);
+    else paid(p);
   });
 }
 fetch('plans.json').then(r=>r.json()).then(render).catch(()=>{
