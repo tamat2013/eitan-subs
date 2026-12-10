@@ -394,7 +394,7 @@ function downloadReceipt(p,c,card,all,total){
     '<h1>Receipt</h1><p><b>Our Subscriptions</b><br>Receipt no. '+no+'<br>Date: '+new Date().toLocaleDateString('en-GB')+'</p>'+
     '<h3>Billed to</h3><p>'+bill+'<br>Test card ending in '+esc(card.last4)+'</p>'+
     '<table><thead><tr><th>Time</th><th>Reference</th><th>Description</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    '<p class="t">Total: '+money(total)+'</p><p><small>Demo receipt. This is not a real invoice or tax document, and nothing was charged.</small></p></body></html>';
+    '<p class="t">Total: '+money(total)+'</p><p><small>Demo receipt. This is not a real invoice or tax document, and nothing was charged.</small></p></bo'+'dy></html>';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
   a.download='receipt-'+no+'.html';document.body.appendChild(a);a.click();a.remove();
 }
