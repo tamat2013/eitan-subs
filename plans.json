@@ -141,7 +141,7 @@
       "button": "Upgrade to Max",
       "features": [
         "No free trial",
-        "Pay for every minute separately. You can't pay for everything at once",
+        "Pay for every second separately. You can't pay in advance or afterwards for everything at once",
         "Unlimited questions",
         "The chance of an ad per answer aims at 100% lower",
         "Each payment has a 0.1% chance of going in the trash"
@@ -153,9 +153,9 @@
         "ads": "Aims at 100% lower chance",
         "adEveryAnswer": "Almost never",
         "trash": "0.1%",
-        "payment": "Every minute separately"
+        "payment": "Every second separately"
       },
-      "checkout": { "type": "paid", "price": 103680, "unit": "minute", "seconds": 60, "trashChance": 0.001 }
+      "checkout": { "type": "paid", "price": 1728, "unit": "second", "seconds": 1, "trashChance": 0.001 }
     }
   ]
 }
