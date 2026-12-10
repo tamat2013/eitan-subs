@@ -116,6 +116,24 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
 .err{color:#b91c1c;font-size:.88rem;margin:0 0 10px;min-height:1.2em}
 .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;margin:40px auto;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+.pr{display:flex;gap:8px;margin-top:6px}
+.pr input{margin:0!important}
+.pr .btn{width:auto!important;margin:0!important;padding:0 18px}
+.calc td:first-child{font-weight:600}
+.chatbtn{position:fixed;right:20px;bottom:20px;z-index:30;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:14px 22px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 8px 24px #4f46e540}
+.chat{position:fixed;right:20px;bottom:20px;z-index:31;width:340px;max-width:calc(100vw - 40px);height:460px;max-height:calc(100vh - 40px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0f172a33;display:none;flex-direction:column;overflow:hidden}
+.chat.on{display:flex}
+.chat header{position:static;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--ink);color:#fff;font-weight:600;border:0}
+.chat header button{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:.93rem;line-height:1.4}
+.m.u{align-self:flex-end;background:var(--brand);color:#fff}
+.m.b{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.m.a{align-self:stretch;max-width:100%;background:#fffbeb;border:1px dashed #fcd34d;color:#92400e;text-align:center}
+.cin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+.cin input{flex:1;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.cin button{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
+.cin button:disabled{opacity:.5}
 @media(max-width:800px){.co-grid{grid-template-columns:1fr}}
 @media(max-width:1000px){.plans{grid-template-columns:repeat(2,1fr)}.plan.hot{transform:none}}
 @media(max-width:700px){.plans{grid-template-columns:1fr;max-width:440px;margin:auto}.plan.hot{transform:none}nav a:not(.btn){display:none}th,td{padding:10px 6px;font-size:.85rem}}
@@ -130,6 +148,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
     <a class="logo" href="#">Subs<span>+</span></a>
     <nav>
       <a href="#plans">Pricing</a>
+      <a href="#calc">Cost</a>
       <a href="#compare">Compare</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-p" href="#plans">Start for free</a>
@@ -167,6 +186,13 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
     </div>
     <div class="plans" id="plans-grid"></div>
     <p class="note">Cancel anytime. You pay for the time you are subscribed.</p>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="c">
+    <div class="head"><h2>How much will it cost me?</h2><p>If you stay subscribed the whole time. A month is 30 days.</p></div>
+    <table class="calc"><thead><tr><th>Plan</th><th>Per hour</th><th>Per day</th><th>Per month</th></tr></thead><tbody id="calc-body"></tbody></table>
   </div>
 </section>
 
@@ -214,6 +240,12 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 </script>
+<button class="chatbtn" id="chat-open">Support</button>
+<div class="chat" id="chat">
+  <header><span>Support</span><button id="chat-close" aria-label="Close">&times;</button></header>
+  <div class="msgs" id="msgs"><div class="m b">Hi! How can we help? (There will be an ad before every answer.)</div></div>
+  <form class="cin" id="cform"><input id="cmsg" autocomplete="off" placeholder="Type your question"><button id="csend">Send</button></form>
+</div>
 <div class="co" id="co">
   <div class="co-top"><div class="c"><span class="logo">Subs<span>+</span></span><button id="co-back">&larr; Back to plans</button></div></div>
   <div class="co-grid"><div class="card" id="co-main"></div><div class="card" id="co-sum"></div></div>
@@ -268,10 +300,12 @@ function paid(p){
         '<label class="f">Card number<span class="wrap"><input id="cc" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="1234 1234 1234 1234"><span class="brands"><b style="background:#1a1f71">VISA</b><b style="background:#eb001b">MC</b><b style="background:#2e77bc">AMEX</b><b style="background:#f58220">DISC</b></span></span></label>'+
         '<div class="f2"><label class="f">Expiration date<input id="ce" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM / YY"></label>'+
         '<label class="f">Security code<input id="cv" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="CVC"></label></div>'+
+        '<div class="f"><label style="margin:0">Promo code</label><span class="pr"><input id="pc" autocomplete="off" placeholder="Enter code"><button type="button" id="pa" class="btn btn-o">Apply</button></span><p class="err" id="pm"></p></div>'+
         '<label class="chk"><input type="checkbox" id="sv"> Save payment details for future purchases</label>')+
       '<div class="row"><span>Paid so far</span><span>'+money(total)+'</span></div><p class="err" id="err"></p>'+
       '<button class="btn btn-p" id="pay">Pay '+money(c.price)+'</button><p class="fine">This is a demo. Nothing is charged, and card details never leave this page.</p>';
     if(!card){
+      document.getElementById('pa').onclick=()=>{document.getElementById('pm').textContent='Invalid code'};
       document.getElementById('cc').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,19).replace(/(.{4})/g,'$1 ').trim()};
       document.getElementById('cv').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)};
       document.getElementById('ce').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v};
@@ -289,48 +323,157 @@ function paid(p){
     if(!m||+m[1]<1||+m[1]>12)return 'Enter the expiry as MM/YY.';
     if(new Date(2000+ +m[2],+m[1],1)<=new Date())return 'This card has expired.';
     if(!/^\d{3,4}$/.test(v('cv')))return 'Enter the CVC: 3 or 4 digits, numbers only.';
-    return {last4:num.slice(-4)};
+    return {last4:num.slice(-4),name:v('cn'),country:document.getElementById('co2').value,address:v('ad'),biz:v('bn'),taxType:document.getElementById('tt').value,taxId:v('ti'),invName:v('iv')};
   };
-  const ledger=[];
+  const ledger=[],all=[];let cancelStep=0;
   const charge=()=>{
     total+=c.price;n++;
     const lost=!!c.trashChance&&Math.random()<(DEBUG?0.99:c.trashChance);
-    ledger.unshift({id:'R-'+Math.random().toString(36).slice(2,8).toUpperCase(),lost,t:new Date().toLocaleTimeString('en-GB')});
+    const e={id:'R-'+Math.random().toString(36).slice(2,8).toUpperCase(),lost,t:new Date().toLocaleTimeString('en-GB')};
+    all.push(e);ledger.unshift(e);
     if(ledger.length>6)ledger.pop();
     return lost;
   };
+  const CANCEL=[
+    ['Are you sure?','Are you sure you want to cancel? The ads will miss you.'],
+    ['Really sure?','Think of all the ads you will never see.'],
+    ['Think of the questions','Your questions will be so lonely without you.'],
+    ['We told the ads','They are crying. Please do not do this.'],
+    ['Final question','This is your last chance. Cancel for real?']
+  ];
+  const finish=()=>{
+    clearInterval(timer);clearInterval(window._cd);
+    summary(p,[['Plan',p.name],['Charges',String(n)]],['Paid in total',money(total)]);
+    main.innerHTML='<div class="ok">'+CHECK+'<div><h2>Plan canceled</h2></div></div><p class="lead">You were charged '+n+' time'+(n===1?'':'s')+' ('+money(total)+' in total). The ads are sad, but they understand.</p>'+
+      '<button class="btn btn-p" id="rc">Download receipt</button><button class="btn btn-o" id="done">Back to plans</button>';
+    document.getElementById('rc').onclick=()=>downloadReceipt(p,c,card,all,total);
+    document.getElementById('done').onclick=hide;
+  };
   const live=()=>{
     summary(p,[['Plan',p.name],['Billing','Every '+u+', automatic'],['Charges',String(n)]],['Paid so far',money(total)]);
+    if(cancelStep>0){
+      const st=CANCEL[cancelStep-1];
+      main.innerHTML='<h2>'+esc(st[0])+' ('+cancelStep+'/5)</h2><p class="lead">'+esc(st[1])+' Payments continue until you finish canceling.</p>'+
+        '<button class="btn btn-p" id="keep">Keep my plan</button><button class="btn btn-o" id="yes">'+(cancelStep===5?'Yes, cancel my plan':'Yes, continue')+'</button>';
+      document.getElementById('keep').onclick=()=>{cancelStep=0;live()};
+      document.getElementById('yes').onclick=()=>{if(cancelStep===5)finish();else{cancelStep++;live()}};
+      return;
+    }
     const lostNow=ledger[0]&&ledger[0].lost;
-    document.getElementById('co-main').innerHTML=(lostNow?'<div class="alert"><b>Your last payment was lost.</b> It went in the trash (a 0.1% chance on every Max payment). We are sorry. There is no refund, but your '+u+' is still active.</div>':'')+
+    main.innerHTML=(lostNow?'<div class="alert"><b>Your last payment was lost.</b> It went in the trash (a 0.1% chance on every Max payment). We are sorry. There is no refund, but your '+u+' is still active.</div>':'')+
       '<div class="ok">'+CHECK+'<div><h2>Plan active</h2></div></div>'+
       '<p class="lead">Each '+u+' is paid separately and automatically.'+(u==='minute'?' Next charge in <b id="cd"></b>.':'')+'</p>'+
       '<div class="pb"><i></i></div>'+
       ledger.map(l=>'<div class="row"><span>'+esc(l.t)+' · '+esc(l.id)+(l.lost?' · lost':'')+'</span><span>'+money(c.price)+'</span></div>').join('')+
-      '<button class="btn btn-o" id="end">Cancel plan</button>';
-    document.getElementById('end').onclick=()=>{clearInterval(timer);summary(p,[['Plan',p.name],['Charges',String(n)]],['Paid in total',money(total)]);
-      document.getElementById('co-main').innerHTML='<div class="ok">'+CHECK+'<div><h2>Plan canceled</h2></div></div><p class="lead">You were charged '+n+' time'+(n===1?'':'s')+' ('+money(total)+' in total).</p><button class="btn btn-p" id="done">Back to plans</button>';
-      document.getElementById('done').onclick=hide};
-    const bi=document.querySelector('#co-main .pb i');
+      '<button class="btn btn-p" id="rc">Download receipt</button><button class="btn btn-o" id="end">Cancel plan</button>';
+    document.getElementById('rc').onclick=()=>downloadReceipt(p,c,card,all,total);
+    document.getElementById('end').onclick=()=>{cancelStep=1;live()};
+    const bi=main.querySelector('.pb i');
     bi.style.transition='none';bi.style.width='0';
     requestAnimationFrame(()=>requestAnimationFrame(()=>{bi.style.transition='width '+c.seconds+'s linear';bi.style.width='100%'}));
     let left=c.seconds;const cd=document.getElementById('cd');
+    clearInterval(window._cd);
     if(cd){cd.textContent=left+'s';window._cd=setInterval(()=>{left--;const e=document.getElementById('cd');if(e)e.textContent=Math.max(left,0)+'s'},1000)}
   };
   const process=()=>{
     main.innerHTML='<div class="spin"></div><p class="lead" style="text-align:center">Processing payment...</p>';
     timer=setTimeout(()=>{
       charge();live();
-      timer=setInterval(()=>{clearInterval(window._cd);charge();live()},c.seconds*1000);
+      timer=setInterval(()=>{charge();live()},c.seconds*1000);
     },1200);
   };
   review();
 }
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function downloadReceipt(p,c,card,all,total){
+  const no='INV-'+Math.random().toString(36).slice(2,9).toUpperCase();
+  const bill=[card.invName||card.name,card.biz,card.address,card.country,card.taxId?(card.taxType||'Tax ID')+': '+card.taxId:''].filter(Boolean).map(esc).join('<br>');
+  const rows=all.map(e=>'<tr><td>'+esc(e.t)+'</td><td>'+esc(e.id)+'</td><td>'+esc(p.name)+' - 1 '+esc(c.unit)+(e.lost?' (lost in the trash)':'')+'</td><td style="text-align:right">'+money(c.price)+'</td></tr>').join('');
+  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Receipt '+no+'</title><style>body{font-family:Arial,sans-serif;max-width:720px;margin:40px auto;color:#0f172a}table{width:100%;border-collapse:collapse;margin:24px 0}th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px}.t{font-size:20px;font-weight:700;text-align:right}small{color:#64748b}</style></head><body>'+
+    '<h1>Receipt</h1><p><b>Our Subscriptions</b><br>Receipt no. '+no+'<br>Date: '+new Date().toLocaleDateString('en-GB')+'</p>'+
+    '<h3>Billed to</h3><p>'+bill+'<br>Test card ending in '+esc(card.last4)+'</p>'+
+    '<table><thead><tr><th>Time</th><th>Reference</th><th>Description</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<p class="t">Total: '+money(total)+'</p><p><small>Demo receipt. This is not a real invoice or tax document, and nothing was charged.</small></p></body></html>';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='receipt-'+no+'.html';document.body.appendChild(a);a.click();a.remove();
+}
+function renderCalc(P){
+  const f=x=>'₪'+Math.round(x).toLocaleString('en-US');
+  document.getElementById('calc-body').innerHTML=P.map(p=>{
+    const c=p.checkout,ps=c.type==='free'?0:c.price/(c.unit==='minute'?60:1);
+    return '<tr><td>'+esc(p.name)+'</td><td>'+f(ps*3600)+'</td><td>'+f(ps*86400)+'</td><td>'+f(ps*86400*30)+'</td></tr>';
+  }).join('');
+}
+(function(){
+  const box=document.getElementById('chat'),msgs=document.getElementById('msgs'),inp=document.getElementById('cmsg'),btn=document.getElementById('csend');
+  const add=(cls,txt)=>{const d=document.createElement('div');d.className='m '+cls;d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+  document.getElementById('chat-open').onclick=()=>{box.classList.add('on');inp.focus()};
+  document.getElementById('chat-close').onclick=()=>box.classList.remove('on');
+  document.getElementById('cform').onsubmit=e=>{
+    e.preventDefault();const q=inp.value.trim();if(!q||btn.disabled)return;
+    add('u',q);inp.value='';btn.disabled=true;
+    const a=ADS[Math.floor(Math.random()*ADS.length)];let n=4;
+    const ad=add('a','Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')');
+    const t=setInterval(()=>{n--;if(n>0)ad.textContent='Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')';
+      else{clearInterval(t);ad.remove();add('b','Have you tried turning it off and on again?');btn.disabled=false;inp.focus()}},1000);
+  };
+})();
 const CK='<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
 function render(d){
   const P=d.plans;
   document.getElementById('plan-count').textContent=P.length;
+  renderCalc(P);
+  document.getElementById('plans-grid').innerHTML=P.map(p=>
+    '<div class="plan'+(p.hot?' hot':'')+'">'+(p.badge?'<span class="tag">'+esc(p.badge)+'</span>':'')+
+    '<h3>'+esc(p.name)+'</h3><p class="sub">'+esc(p.tagline)+'</p>'+
+    '<div class="price"><b>'+esc(p.price)+'</b><span>'+esc(p.unit)+'</span></div>'+
+    (p.save?'<span class="save">'+esc(p.save)+'</span>':'<div class="nosave"></div>')+
+    '<ul>'+p.features.map(f=>'<li>'+CK+esc(f)+'</li>').join('')+'</ul>'+
+    '<button class="btn '+(p.hot?'btn-p':'btn-o')+'" data-plan="'+esc(p.id)+'">'+esc(p.button)+'</button></div>').join('');
+  document.getElementById('cmp-head').innerHTML='<tr><th></th>'+P.map(p=>'<th'+(p.hot?' class="hot"':'')+'>'+esc(p.name)+'</th>').join('')+'</tr>';
+  document.getElementById('cmp-body').innerHTML=d.compareRows.map(r=>
+    '<tr><td>'+esc(r.label)+'</td>'+P.map(p=>'<td'+(p.hot?' class="hot"':'')+'>'+esc(p.compare[r.key])+'</td>').join('')+'</tr>').join('');
+  document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
+    const p=P.find(x=>x.id===b.dataset.plan),c=p.checkout;
+    if(c.type==='free')free(p);
+    else paid(p);
+  });
+}
+fetch('plans.json').then(r=>r.json()).then(render).catch(()=>{
+  document.getElementById('plans-grid').innerHTML='<p class="note">Could not load plans. Open the site through a web server (not file://).</p>';
+});
+</script>
+</body></html>';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='receipt-'+no+'.html';document.body.appendChild(a);a.click();a.remove();
+}
+function renderCalc(P){
+  const f=x=>'₪'+Math.round(x).toLocaleString('en-US');
+  document.getElementById('calc-body').innerHTML=P.map(p=>{
+    const c=p.checkout,ps=c.type==='free'?0:c.price/(c.unit==='minute'?60:1);
+    return '<tr><td>'+esc(p.name)+'</td><td>'+f(ps*3600)+'</td><td>'+f(ps*86400)+'</td><td>'+f(ps*86400*30)+'</td></tr>';
+  }).join('');
+}
+(function(){
+  const box=document.getElementById('chat'),msgs=document.getElementById('msgs'),inp=document.getElementById('cmsg'),btn=document.getElementById('csend');
+  const add=(cls,txt)=>{const d=document.createElement('div');d.className='m '+cls;d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+  document.getElementById('chat-open').onclick=()=>{box.classList.add('on');inp.focus()};
+  document.getElementById('chat-close').onclick=()=>box.classList.remove('on');
+  document.getElementById('cform').onsubmit=e=>{
+    e.preventDefault();const q=inp.value.trim();if(!q||btn.disabled)return;
+    add('u',q);inp.value='';btn.disabled=true;
+    const a=ADS[Math.floor(Math.random()*ADS.length)];let n=4;
+    const ad=add('a','Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')');
+    const t=setInterval(()=>{n--;if(n>0)ad.textContent='Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')';
+      else{clearInterval(t);ad.remove();add('b','Have you tried turning it off and on again?');btn.disabled=false;inp.focus()}},1000);
+  };
+})();
+const CK='<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
+function render(d){
+  const P=d.plans;
+  document.getElementById('plan-count').textContent=P.length;
+  renderCalc(P);
   document.getElementById('plans-grid').innerHTML=P.map(p=>
     '<div class="plan'+(p.hot?' hot':'')+'">'+(p.badge?'<span class="tag">'+esc(p.badge)+'</span>':'')+
     '<h3>'+esc(p.name)+'</h3><p class="sub">'+esc(p.tagline)+'</p>'+
