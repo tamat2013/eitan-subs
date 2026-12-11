@@ -7,6 +7,6 @@ export const firebaseConfig = {
   storageBucket: "eitan-subs.firebasestorage.app",
   messagingSenderId: "120911339567",
   appId: "1:120911339567:web:c16cdb16b3aad8f436e6da",
-  measurementId: "" // G-XXXXXXX, needed for Google Analytics
+  measurementId: "G-HM6LDQ7KD2" // G-XXXXXXX, needed for Google Analytics
 };
 export const AI_MODEL = "gemini-2.5-flash";
