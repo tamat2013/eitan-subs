@@ -233,7 +233,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 <div class="chat" id="chat">
   <header><span>Support</span><button id="chat-close" aria-label="Close">&times;</button></header>
   <div class="msgs" id="msgs"><div class="m b">Hi! How can we help? (There will be an ad before every answer.)</div></div>
-  <form class="cin" id="cform"><input id="cmsg" autocomplete="off" placeholder="Type your question"><button id="csend">Send</button></form>
+  <form class="cin" id="cform"><input id="cmsg" dir="auto" autocomplete="off" placeholder="Type your question"><button id="csend">Send</button></form>
 </div>
 <div class="co" id="co">
   <div class="co-top"><div class="c"><span class="logo">Subscription</span><button id="co-back">&larr; Back to plans</button></div></div>
@@ -394,7 +394,7 @@ function renderCalc(P){
 (function(){
   const box=document.getElementById('chat'),msgs=document.getElementById('msgs'),inp=document.getElementById('cmsg'),btn=document.getElementById('csend');
   const hist=[];
-  const add=(cls,txt)=>{const d=document.createElement('div');d.className='m '+cls;d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+  const add=(cls,txt)=>{const d=document.createElement('div');d.className='m '+cls;d.dir='auto';d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
   document.getElementById('chat-open').onclick=()=>{box.classList.add('on');inp.focus()};
   document.getElementById('chat-close').onclick=()=>box.classList.remove('on');
   document.getElementById('cform').onsubmit=e=>{
