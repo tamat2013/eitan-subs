@@ -2,14 +2,16 @@
 // Exposes window.askSupportAI(history, plansData) -> Promise<string>. Rejects if Firebase is not configured.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-ai.js";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app-check.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app-check.js";
 import { getAnalytics, logEvent, isSupported } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-analytics.js";
 import { firebaseConfig, AI_MODELS, RECAPTCHA_SITE_KEY } from "./firebase-config.js";
 
 // One Firebase app for the page. App Check (reCAPTCHA Enterprise) proves requests come from this site.
 const app = firebaseConfig.apiKey ? initializeApp(firebaseConfig) : null;
 if (app && RECAPTCHA_SITE_KEY) {
-  initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  const appCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  // Get the token now, so the first chat message does not wait for reCAPTCHA.
+  getToken(appCheck).catch(e => console.warn("App Check token:", (e && e.message) || e));
 }
 
 
@@ -74,37 +76,58 @@ function getModel(name, plans) {
   return models.get(name);
 }
 
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const HEDGE_MS = 2500;      // no answer yet after this long: also ask the next model, keep the first one running
+const COOLDOWN_MS = 60000;  // a busy model is skipped for this long
+const busyUntil = new Map(); // model name -> time it may be tried first again
 const status = e => { const m = /\[(\d{3})/.exec((e && e.message) || ""); return m ? +m[1] : 0; };
-// Busy or temporary errors: worth one retry on the same model.
+// Busy or temporary errors: the model is put on cooldown.
 const isBusy = e => [429, 500, 503].includes(status(e)) || /overloaded|unavailable|try again/i.test((e && e.message) || "");
 // The model does not exist for this project: skip it for the rest of the visit.
 const isGone = e => [400, 403, 404].includes(status(e)) && /model|not found|no longer available|not supported/i.test((e && e.message) || "");
 
 // history: [{role:'user'|'model', parts:[{text}]}], last item is the new user message.
-// Tries AI_MODELS in order (best first). On a busy error it retries once, then falls back to the next model.
-window.askSupportAI = async function (history, plans) {
+// Tries AI_MODELS best first, starting right away (the ad runs meanwhile).
+// A model that fails hands over to the next one at once. A model that is slow gets company:
+// after HEDGE_MS the next model is asked too, and the first good answer wins.
+// Busy models are skipped for COOLDOWN_MS, so later messages go straight to a working model.
+window.askSupportAI = function (history, plans) {
   const last = history[history.length - 1].parts[0].text;
   const past = history.slice(0, -1);
-  let lastErr;
-  for (let i = startIndex; i < AI_MODELS.length; i++) {
-    const name = AI_MODELS[i];
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const res = await getModel(name, plans).startChat({ history: past }).sendMessage(last);
-        const text = res.response.text().trim();
-        if (text) return text;
-        throw new Error("empty answer");
-      } catch (e) {
-        lastErr = e;
-        console.warn("Support AI: " + name + " failed (attempt " + (attempt + 1) + "):", (e && e.message) || e);
-        if (isGone(e)) { if (i === startIndex) startIndex = i + 1; break; }
-        if (attempt === 0 && isBusy(e)) { await sleep(1200); continue; }
-        break;
+  const now = Date.now();
+  const all = AI_MODELS.slice(startIndex);
+  const fresh = all.filter(n => !(busyUntil.get(n) > now));
+  const order = fresh.concat(all.filter(n => !fresh.includes(n))); // busy ones last, still tried
+
+  return new Promise((resolve, reject) => {
+    let next = 0, running = 0, finished = false, lastErr, timer;
+    const launch = () => {
+      clearTimeout(timer);
+      if (finished || next >= order.length) {
+        if (!finished && running === 0) { finished = true; reject(lastErr || new Error("no model available")); }
+        return;
       }
-    }
-  }
-  throw lastErr || new Error("no model available");
+      const name = order[next++];
+      running++;
+      timer = setTimeout(launch, HEDGE_MS);
+      Promise.resolve()
+        .then(() => getModel(name, plans).startChat({ history: past }).sendMessage(last))
+        .then(res => {
+          const text = res.response.text().trim();
+          if (!text) throw new Error("empty answer");
+          running--;
+          if (!finished) { finished = true; clearTimeout(timer); console.info("Support AI: answered by " + name); resolve(text); }
+        })
+        .catch(e => {
+          running--;
+          lastErr = e;
+          console.warn("Support AI: " + name + " failed:", (e && e.message) || e);
+          if (isGone(e)) { const i = AI_MODELS.indexOf(name); if (i === startIndex) startIndex = i + 1; }
+          else if (isBusy(e)) busyUntil.set(name, Date.now() + COOLDOWN_MS);
+          if (!finished) launch();
+        });
+    };
+    launch();
+  });
 };
 
 // Analytics: which plans people "buy". Only plan id, name, price. No card or personal data.
