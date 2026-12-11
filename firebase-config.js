@@ -10,3 +10,5 @@ export const firebaseConfig = {
   measurementId: "G-HM6LDQ7KD2" // G-XXXXXXX, needed for Google Analytics
 };
 export const AI_MODEL = "gemini-2.5-flash";
+// reCAPTCHA Enterprise site key for App Check (allowed on tamat2013.github.io, localhost, 127.0.0.1)
+export const RECAPTCHA_SITE_KEY = "6Lc4BEUuAAAAACUZf1XTDKeUFKTdljLHsEdSLzdU";

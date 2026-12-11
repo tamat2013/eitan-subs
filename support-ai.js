@@ -2,8 +2,15 @@
 // Exposes window.askSupportAI(history, plansData) -> Promise<string>. Rejects if Firebase is not configured.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-ai.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app-check.js";
 import { getAnalytics, logEvent, isSupported } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-analytics.js";
-import { firebaseConfig, AI_MODEL } from "./firebase-config.js";
+import { firebaseConfig, AI_MODEL, RECAPTCHA_SITE_KEY } from "./firebase-config.js";
+
+// One Firebase app for the page. App Check (reCAPTCHA Enterprise) proves requests come from this site.
+const app = firebaseConfig.apiKey ? initializeApp(firebaseConfig) : null;
+if (app && RECAPTCHA_SITE_KEY) {
+  initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
+}
 
 let model = null;
 let modelPlans = null;
@@ -21,9 +28,8 @@ function rules(plans) {
 }
 
 function getModel(plans) {
-  if (!firebaseConfig.apiKey) throw new Error("not-configured");
+  if (!app) throw new Error("not-configured");
   if (!model || modelPlans !== plans) {
-    const app = window.__fbApp || (window.__fbApp = initializeApp(firebaseConfig));
     const ai = getAI(app, { backend: new GoogleAIBackend() });
     model = getGenerativeModel(ai, {
       model: AI_MODEL,
@@ -46,10 +52,9 @@ window.askSupportAI = async function (history, plans) {
 
 // Analytics: which plans people "buy". Only plan id, name, price. No card or personal data.
 (async () => {
-  if (!firebaseConfig.apiKey || !firebaseConfig.measurementId) return;
+  if (!app || !firebaseConfig.measurementId) return;
   try {
     if (!(await isSupported())) return;
-    const app = window.__fbApp || (window.__fbApp = initializeApp(firebaseConfig));
     const an = getAnalytics(app);
     window.track = (name, params) => logEvent(an, name, params);
   } catch (e) {}
