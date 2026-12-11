@@ -65,7 +65,7 @@ function getModel(plans) {
     model = getGenerativeModel(ai, {
       model: AI_MODEL,
       systemInstruction: rules(plans),
-      generationConfig: { maxOutputTokens: 300, temperature: 0.7 }
+      generationConfig: { maxOutputTokens: 2048, temperature: 0.7 }
     });
     modelPlans = plans;
   }
