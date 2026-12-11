@@ -4,7 +4,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebas
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-ai.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app-check.js";
 import { getAnalytics, logEvent, isSupported } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-analytics.js";
-import { firebaseConfig, AI_MODEL, RECAPTCHA_SITE_KEY } from "./firebase-config.js";
+import { firebaseConfig, AI_MODELS, RECAPTCHA_SITE_KEY } from "./firebase-config.js";
 
 // One Firebase app for the page. App Check (reCAPTCHA Enterprise) proves requests come from this site.
 const app = firebaseConfig.apiKey ? initializeApp(firebaseConfig) : null;
@@ -12,8 +12,6 @@ if (app && RECAPTCHA_SITE_KEY) {
   initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
 }
 
-let model = null;
-let modelPlans = null;
 
 function rules(plans) {
   return `You are "Support", the customer support agent of "Subscription", a pricing website for an AI question service.
@@ -58,27 +56,55 @@ The site is a joke that looks completely serious. It copies the style of real Sa
 ${JSON.stringify(plans)}`;
 }
 
-function getModel(plans) {
+const models = new Map(); // model name -> GenerativeModel (for the current plans data)
+let modelsPlans = null;
+let startIndex = 0; // skip models that were not found earlier in this visit
+
+function getModel(name, plans) {
   if (!app) throw new Error("not-configured");
-  if (!model || modelPlans !== plans) {
+  if (modelsPlans !== plans) { models.clear(); modelsPlans = plans; }
+  if (!models.has(name)) {
     const ai = getAI(app, { backend: new GoogleAIBackend() });
-    model = getGenerativeModel(ai, {
-      model: AI_MODEL,
+    models.set(name, getGenerativeModel(ai, {
+      model: name,
       systemInstruction: rules(plans),
       generationConfig: { maxOutputTokens: 2048, temperature: 0.7 }
-    });
-    modelPlans = plans;
+    }));
   }
-  return model;
+  return models.get(name);
 }
 
-// history: [{role:'user'|'model', parts:[{text}]}], last item is the new user message
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const status = e => { const m = /\[(\d{3})/.exec((e && e.message) || ""); return m ? +m[1] : 0; };
+// Busy or temporary errors: worth one retry on the same model.
+const isBusy = e => [429, 500, 503].includes(status(e)) || /overloaded|unavailable|try again/i.test((e && e.message) || "");
+// The model does not exist for this project: skip it for the rest of the visit.
+const isGone = e => [400, 403, 404].includes(status(e)) && /model|not found|no longer available|not supported/i.test((e && e.message) || "");
+
+// history: [{role:'user'|'model', parts:[{text}]}], last item is the new user message.
+// Tries AI_MODELS in order (best first). On a busy error it retries once, then falls back to the next model.
 window.askSupportAI = async function (history, plans) {
-  const m = getModel(plans);
   const last = history[history.length - 1].parts[0].text;
-  const chat = m.startChat({ history: history.slice(0, -1) });
-  const res = await chat.sendMessage(last);
-  return res.response.text();
+  const past = history.slice(0, -1);
+  let lastErr;
+  for (let i = startIndex; i < AI_MODELS.length; i++) {
+    const name = AI_MODELS[i];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await getModel(name, plans).startChat({ history: past }).sendMessage(last);
+        const text = res.response.text().trim();
+        if (text) return text;
+        throw new Error("empty answer");
+      } catch (e) {
+        lastErr = e;
+        console.warn("Support AI: " + name + " failed (attempt " + (attempt + 1) + "):", (e && e.message) || e);
+        if (isGone(e)) { if (i === startIndex) startIndex = i + 1; break; }
+        if (attempt === 0 && isBusy(e)) { await sleep(1200); continue; }
+        break;
+      }
+    }
+  }
+  throw lastErr || new Error("no model available");
 };
 
 // Analytics: which plans people "buy". Only plan id, name, price. No card or personal data.
