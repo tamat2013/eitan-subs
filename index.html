@@ -129,6 +129,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 .pr input{margin:0!important}
 .pr .btn{width:auto!important;margin:0!important;padding:0 18px}
 .calc td:first-child{font-weight:600}
+.pick{margin-top:24px;padding-top:4px;border-top:1px solid var(--line)}
 .chatbtn{position:fixed;right:20px;bottom:20px;z-index:30;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:14px 22px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 8px 24px #4f46e540}
 .chat{position:fixed;right:20px;bottom:20px;z-index:31;width:340px;max-width:calc(100vw - 40px);height:460px;max-height:calc(100vh - 40px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0f172a33;display:none;flex-direction:column;overflow:hidden}
 .chat.on{display:flex}
@@ -203,10 +204,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
     <details><summary>Can I pay for the whole month in advance?</summary><p>No. On Plus, Premium and Max you pay for every second separately, and on Pro and Ultra for every minute separately. Not in advance, not afterwards, and not everything at once.</p></details>
     <details><summary>Why is Pro cheaper than Plus?</summary><p>Because ₪144 per minute is ₪2.40 per second, while Plus costs ₪12 per second.</p></details>
     <details><summary>Is there a plan without ads?</summary><p>No. The closest is Max, where the chance of an ad aims at 100% lower but never gets there. On Ultra the chance is 75% lower, on Premium 50% lower and on Pro 25% lower.</p></details>
+    <details><summary>Can I choose which ad I see?</summary><p>On Premium, Ultra and Max, yes. It costs ₪1,728 per ad on Premium, ₪144 per ad on Ultra and ₪12 per ad on Max. Every ad is paid separately. You still can't skip it.</p></details>
     <details><summary>Why is Premium more expensive than Pro?</summary><p>Because ₪144 per second is 60 times ₪144 per minute. For that you get 5x the questions and better luck against the ads.</p></details>
     <details><summary>Why does Ultra cost ₪1,728 per minute?</summary><p>Because that is 12 times Pro. For that you get 10x the questions and a 75% lower chance of an ad.</p></details>
     <details><summary>How much is a minute of Max?</summary><p>₪1,728 per second is ₪103,680 per minute, and you pay for every second separately. For that you get unlimited questions.</p></details>
-    <details><summary>Is it true that my money can go in the trash on Max?</summary><p>Yes. Each payment on Max has a 0.1% chance of going in the trash. You still get the second.</p></details>
+    <details><summary>Is it true that my money can go in the trash on Max?</summary><p>Yes. Each payment on Max has a 0.1% chance of going in the trash. You still get what you paid for.</p></details>
     </div>
   </div>
 </section>
@@ -310,12 +312,12 @@ function paid(p){
     if(!/^\d{3,4}$/.test(v('cv')))return 'Enter the CVC: 3 or 4 digits, numbers only.';
     return {last4:num.slice(-4),name:v('cn'),country:document.getElementById('co2').value,address:v('ad'),biz:v('bn'),taxType:document.getElementById('tt').value,taxId:v('ti'),invName:v('iv')};
   };
-  const ledger=[],all=[];let cancelStep=0;
-  const charge=()=>{
-    total+=c.price;n++;
-    track('purchase',{plan_id:p.id,plan_name:p.name,value:c.price,currency:'ILS',unit:u,charge_number:n});
+  const ledger=[],all=[];let cancelStep=0,since=0;
+  const charge=(amount=c.price,item=u)=>{
+    total+=amount;n++;
+    track('purchase',{plan_id:p.id,plan_name:p.name,value:amount,currency:'ILS',unit:item,charge_number:n});
     const lost=!!c.trashChance&&Math.random()<(DEBUG?0.99:c.trashChance);
-    const e={id:'R-'+Math.random().toString(36).slice(2,8).toUpperCase(),lost,t:new Date().toLocaleTimeString('en-GB')};
+    const e={id:'R-'+Math.random().toString(36).slice(2,8).toUpperCase(),lost,amount,item,t:new Date().toLocaleTimeString('en-GB')};
     all.push(e);ledger.unshift(e);
     if(ledger.length>6)ledger.pop();
     return lost;
@@ -335,31 +337,49 @@ function paid(p){
     document.getElementById('rc').onclick=()=>downloadReceipt(p,c,card,all,total);
     document.getElementById('done').onclick=hide;
   };
-  const live=()=>{
+  const liveBox=()=>{
+    let box=document.getElementById('live');if(box)return box;
+    main.innerHTML='<div id="live"></div>'+(c.adPrice?'<div class="pick" id="pick"><h3 class="fh">Choose your ad</h3><div id="chosen"></div>'+
+      '<label class="f">Ad<select id="adsel">'+ADS.map((a,i)=>'<option value="'+i+'">'+esc(a[0])+'</option>').join('')+'</select></label>'+
+      '<button class="btn btn-o" id="adbuy">Show this ad for '+money(c.adPrice)+'</button><p class="fine">Each ad is paid separately.</p></div>':'');
+    if(c.adPrice)document.getElementById('adbuy').onclick=()=>{
+      const a=ADS[document.getElementById('adsel').value];
+      charge(c.adPrice,'ad: '+a[0]);
+      document.getElementById('chosen').innerHTML='<div class="adc"><small>Your ad</small><h4>'+esc(a[0])+'</h4>'+esc(a[1])+'</div>';
+      live(false);
+    };
+    return document.getElementById('live');
+  };
+  const live=(restart=true)=>{
     summary(p,[['Plan',p.name],['Billing','Every '+u+', automatic'],['Charges',String(n)]],['Paid so far',money(total)]);
+    const box=liveBox(),pick=document.getElementById('pick');
+    if(pick)pick.style.display=cancelStep>0?'none':'';
     if(cancelStep>0){
       const st=CANCEL[cancelStep-1];
-      main.innerHTML='<h2>'+esc(st[0])+' ('+cancelStep+'/5)</h2><p class="lead">'+esc(st[1])+' Payments continue until you finish canceling.</p>'+
+      box.innerHTML='<h2>'+esc(st[0])+' ('+cancelStep+'/5)</h2><p class="lead">'+esc(st[1])+' Payments continue until you finish canceling.</p>'+
         '<button class="btn btn-p" id="keep">Keep my plan</button><button class="btn btn-o" id="yes">'+(cancelStep===5?'Yes, cancel my plan':'Yes, continue')+'</button>';
       document.getElementById('keep').onclick=()=>{cancelStep=0;live()};
       document.getElementById('yes').onclick=()=>{if(cancelStep===5)finish();else{cancelStep++;live()}};
       return;
     }
     const lostNow=ledger[0]&&ledger[0].lost;
-    main.innerHTML=(lostNow?'<div class="alert"><b>Your last payment was lost.</b> It went in the trash (a 0.1% chance on every Max payment). We are sorry. There is no refund, but your '+u+' is still active.</div>':'')+
+    box.innerHTML=(lostNow?'<div class="alert"><b>Your last payment was lost.</b> It went in the trash (a 0.1% chance on every Max payment). We are sorry. There is no refund, but you still get what you paid for.</div>':'')+
       '<div class="ok">'+CHECK+'<div><h2>Plan active</h2></div></div>'+
       '<p class="lead">Each '+u+' is paid separately and automatically.'+(u==='minute'?' Next charge in <b id="cd"></b>.':'')+'</p>'+
       '<div class="pb"><i></i></div>'+
-      ledger.map(l=>'<div class="row"><span>'+esc(l.t)+' · '+esc(l.id)+(l.lost?' · lost':'')+'</span><span>'+money(c.price)+'</span></div>').join('')+
+      ledger.map(l=>'<div class="row"><span>'+esc(l.t)+' · '+esc(l.id)+(l.item===u?'':' · ad')+(l.lost?' · lost':'')+'</span><span>'+money(l.amount)+'</span></div>').join('')+
       '<button class="btn btn-p" id="rc">Download receipt</button><button class="btn btn-o" id="end">Cancel plan</button>';
     document.getElementById('rc').onclick=()=>downloadReceipt(p,c,card,all,total);
     document.getElementById('end').onclick=()=>{cancelStep=1;live()};
-    const bi=main.querySelector('.pb i');
-    bi.style.transition='none';bi.style.width='0';
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{bi.style.transition='width '+c.seconds+'s linear';bi.style.width='100%'}));
-    let left=c.seconds;const cd=document.getElementById('cd');
+    // Buying an ad redraws the list but must not restart the countdown to the next payment.
+    if(restart)since=Date.now();
+    const done=(Date.now()-since)/1000,bi=main.querySelector('.pb i');
+    bi.style.transition='none';bi.style.width=Math.min(done/c.seconds*100,100)+'%';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{bi.style.transition='width '+Math.max(c.seconds-done,0)+'s linear';bi.style.width='100%'}));
+    const left=()=>Math.max(Math.ceil(c.seconds-(Date.now()-since)/1000),0)+'s';
+    const cd=document.getElementById('cd');
     clearInterval(window._cd);
-    if(cd){cd.textContent=left+'s';window._cd=setInterval(()=>{left--;const e=document.getElementById('cd');if(e)e.textContent=Math.max(left,0)+'s'},1000)}
+    if(cd){cd.textContent=left();window._cd=setInterval(()=>{const e=document.getElementById('cd');if(e)e.textContent=left()},1000)}
   };
   const process=()=>{
     main.innerHTML='<div class="spin"></div><p class="lead" style="text-align:center">Processing payment...</p>';
@@ -375,7 +395,7 @@ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function downloadReceipt(p,c,card,all,total){
   const no='INV-'+Math.random().toString(36).slice(2,9).toUpperCase();
   const bill=[card.invName||card.name,card.biz,card.address,card.country,card.taxId?(card.taxType||'Tax ID')+': '+card.taxId:''].filter(Boolean).map(esc).join('<br>');
-  const rows=all.map(e=>'<tr><td>'+esc(e.t)+'</td><td>'+esc(e.id)+'</td><td>'+esc(p.name)+' - 1 '+esc(c.unit)+(e.lost?' (lost in the trash)':'')+'</td><td style="text-align:right">'+money(c.price)+'</td></tr>').join('');
+  const rows=all.map(e=>'<tr><td>'+esc(e.t)+'</td><td>'+esc(e.id)+'</td><td>'+esc(p.name)+' - 1 '+esc(e.item)+(e.lost?' (lost in the trash)':'')+'</td><td style="text-align:right">'+money(e.amount)+'</td></tr>').join('');
   const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Receipt '+no+'</title><style>body{font-family:Arial,sans-serif;max-width:720px;margin:40px auto;color:#0f172a}table{width:100%;border-collapse:collapse;margin:24px 0}th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px}.t{font-size:20px;font-weight:700;text-align:right}small{color:#64748b}</style></head><body>'+
     '<h1>Receipt</h1><p><b>Our Subscriptions</b><br>Receipt no. '+no+'<br>Date: '+new Date().toLocaleDateString('en-GB')+'</p>'+
     '<h3>Billed to</h3><p>'+bill+'<br>Test card ending in '+esc(card.last4)+'</p>'+
