@@ -20,6 +20,9 @@ button.p{background:var(--ink);border-color:var(--ink);color:#fff}
 #msg{color:#b91c1c;margin:16px 0 0;overflow-wrap:anywhere}
 #login{text-align:center;padding:96px 0}
 #login p{color:var(--muted);margin:0 0 20px}
+#form{display:grid;gap:10px;max-width:320px;margin:auto}
+#form input{font:inherit;padding:10px 12px;border:1px solid #d6d2c6;border-radius:8px;background:#fff}
+#form .link{border:0;background:none;color:var(--muted);font-size:.85rem;text-decoration:underline}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
 .stat span{display:block;color:var(--muted);font-size:.85rem}
@@ -40,7 +43,12 @@ td button{padding:5px 10px;font-size:.82rem}
   <div id="login">
     <h1>ניהול</h1>
     <p>הדף הזה רק למנהל של האתר.</p>
-    <button class="p" id="in">התחברות עם Google</button>
+    <form id="form">
+      <input id="email" type="email" dir="ltr" placeholder="מייל" autocomplete="username" required>
+      <input id="pass" type="password" dir="ltr" placeholder="סיסמה" autocomplete="current-password" required>
+      <button class="p">התחברות</button>
+      <button class="link" type="button" id="reset">אין לי סיסמה / שכחתי סיסמה</button>
+    </form>
   </div>
   <div id="app" hidden>
     <header>
@@ -58,7 +66,7 @@ td button{padding:5px 10px;font-size:.82rem}
   <p id="msg"></p>
 </div>
 <script type="module">
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, setPersistence, browserSessionPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDocs, deleteDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-lite.js";
 import { app } from "../firebase-app.js";
 
@@ -136,7 +144,23 @@ async function load() {
   }
 }
 
-$("in").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => say("ההתחברות נכשלה: " + e.message));
+$("form").onsubmit = async e => {
+  e.preventDefault(); say("");
+  try {
+    await setPersistence(auth, browserSessionPersistence);
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("pass").value);
+    $("pass").value = "";
+  } catch (err) {
+    say(err.code === "auth/invalid-credential" ? "המייל או הסיסמה לא נכונים." : "ההתחברות נכשלה: " + err.message);
+  }
+};
+$("reset").onclick = async () => {
+  if (!$("email").reportValidity()) return;
+  try {
+    await sendPasswordResetEmail(auth, $("email").value.trim());
+    say("אם המייל רשום, נשלח אליו קישור לבחירת סיסמה. כדאי לבדוק גם בספאם.");
+  } catch (err) { say("השליחה נכשלה: " + err.message); }
+};
 $("out").onclick = () => signOut(auth);
 $("refresh").onclick = load;
 onAuthStateChanged(auth, user => {
