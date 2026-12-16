@@ -143,6 +143,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 .chatbtn{position:fixed;right:20px;bottom:20px;z-index:30;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:14px 22px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 8px 24px #4f46e540}
 .chat{position:fixed;right:20px;bottom:20px;z-index:31;width:340px;max-width:calc(100vw - 40px);height:460px;max-height:calc(100vh - 40px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0f172a33;display:none;flex-direction:column;overflow:hidden}
 .chat.on{display:flex}
+.subpill{position:fixed;left:20px;bottom:20px;z-index:15;display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:calc(100vw - 170px);background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:14px;padding:10px 16px;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 24px #1a1a1a1f}
+.subpill[hidden]{display:none}
+.subpill b{font-size:.92rem}
+.subpill span{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .chat header{position:static;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--ink);color:#fff;font-weight:600;border:0}
 .chat header button{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
 .msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
@@ -212,6 +216,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 <details><summary>Can I skip the ads?</summary><p>No.</p></details>
     <details><summary>Why does the number of questions on the Free plan change?</summary><p>Because every day you get a random number of questions from 1-20. That's part of the fun.</p></details>
     <details><summary>Can I pay for the whole month in advance?</summary><p>No. On Plus, Premium and Max you pay for every second separately, and on Pro and Ultra for every minute separately. Not in advance, not afterwards, and not everything at once.</p></details>
+    <details><summary>What happens if I leave the payment page?</summary><p>Your plan stays active. A button in the corner takes you back to it. We remember you with a cookie until you cancel the plan. Payments continue while the site is open.</p></details>
     <details><summary>Why is Pro cheaper than Plus?</summary><p>Because ₪144 per minute is ₪2.40 per second, while Plus costs ₪12 per second.</p></details>
     <details><summary>Is there a plan without ads?</summary><p>No. The closest is Max, where the chance of an ad aims at 100% lower but never gets there. On Ultra the chance is 75% lower, on Premium 50% lower and on Pro 25% lower.</p></details>
     <details><summary>Can I choose which ad I see?</summary><p>On Premium, Ultra and Max you can write your own ad. It costs ₪1,728 per ad on Premium, ₪144 per ad on Ultra and ₪12 per ad on Max. Every ad is paid separately, and it joins the ad pool that everyone sees. You still can't skip ads.</p></details>
@@ -248,6 +253,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
   <div class="msgs" id="msgs"><div class="m b">Hi! How can we help? (There will be an ad before every answer.)</div></div>
   <form class="cin" id="cform"><input id="cmsg" dir="auto" autocomplete="off" maxlength="500" placeholder="Type your question"><button id="csend">Send</button></form>
 </div>
+<button class="subpill" id="subpill" hidden><b></b><span></span></button>
 <div class="co" id="co">
   <div class="co-top"><div class="c"><span class="logo">Subscription</span><button id="co-back">&larr; Back to plans</button></div></div>
   <div class="co-grid"><div class="card" id="co-main"></div><div class="card" id="co-sum"></div></div>
@@ -323,8 +329,28 @@ function renderBoosts(onPaid){
 const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
 const saved=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){}return v||''};
 const buyerId=saved('buyer')||saved('buyer',rid());
-function record(id,data){if(window.store)window.store.saveSession(id,Object.assign({buyer:buyerId,charges:0,total:0,lost:0,ads:[]},data))}
-let endSession=null;
+function record(id,data,resumed){if(window.store)window.store.saveSession(id,Object.assign({buyer:buyerId,charges:0,total:0,lost:0,ads:[]},data),resumed)}
+// The active paid plan. It survives leaving the checkout, and a cookie brings it back on the next visit.
+let sub=null,subTimer=null,subView=false;
+const pill=document.getElementById('subpill');
+pill.onclick=()=>{if(sub)sub.open()};
+function drawPill(){
+  pill.hidden=!sub;if(!sub)return;
+  pill.querySelector('b').textContent=sub.plan.name+' plan active';
+  pill.querySelector('span').textContent=money(sub.total())+' paid · Open payment page';
+}
+function subCookie(v){
+  document.cookie='sub='+(v?encodeURIComponent(JSON.stringify(v)):'')+'; max-age='+(v?400*86400:0)+'; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax';
+}
+function restoreSub(P){
+  if(sub)return;
+  try{
+    const m=document.cookie.match(/(?:^|; )sub=([^;]+)/);if(!m)return;
+    const st=JSON.parse(decodeURIComponent(m[1])),p=P.find(x=>x.id===st.planId&&x.checkout.type==='paid');
+    if(!p||typeof st.sid!=='string'||!(st.n>0)||!(st.total>=0)||!Array.isArray(st.ledger))return subCookie(null);
+    paid(p,st);
+  }catch(e){subCookie(null)}
+}
 const admk=document.getElementById('admk');
 function createAd(price,onPublished){
   const $=id=>document.getElementById('admk-'+id),t=$('title'),x=$('text');
@@ -355,9 +381,9 @@ const money=n=>'₪'+n.toLocaleString('en-US');
 const CHECK='<i><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></i>';
 let timer=null;
 function show(){co.classList.add('on');co.scrollTop=0;document.body.style.overflow='hidden'}
-function hide(){if(endSession)endSession('left');if(admk.open)admk.close();co.classList.remove('on');clearTimeout(timer);clearInterval(timer);clearInterval(window._cd);document.body.style.overflow=''}
+function hide(){subView=false;if(admk.open)admk.close();co.classList.remove('on');clearTimeout(timer);clearInterval(timer);clearInterval(window._cd);document.body.style.overflow=''}
 document.getElementById('co-back').onclick=hide;
-window.addEventListener('pagehide',()=>{if(endSession)endSession('left')});
+window.addEventListener('pagehide',()=>{if(sub)sub.save('left',true)});
 function bar(sec,done){const b=main.querySelector('.pb i');if(!b)return;b.style.transition='none';b.style.width='0';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='width '+sec+'s linear';b.style.width='100%'}));
   timer=setTimeout(done,sec*1000)}
@@ -366,6 +392,7 @@ function summary(p,rows,total){
   (total?'<div class="row total"><span>'+esc(total[0])+'</span><span>'+esc(total[1])+'</span></div>':'');
 }
 function free(p){
+  subView=false;
   const a=pickAd();
   summary(p,[['Plan','Free'],['Questions per day','Random, 1-20'],['Ads','100%']],['Due today','₪0']);
   main.innerHTML='<h2>Create your free account</h2><p class="lead">Your ad plays first. Then you can finish sign-up.</p><div class="adc"><small>Ad</small><h4>'+esc(a[0])+'</h4>'+esc(a[1])+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="go" disabled>Finish sign-up</button><p class="fine">Ads can\'t be skipped.</p>';
@@ -374,8 +401,8 @@ function free(p){
     g.onclick=()=>{record(rid(),{planId:p.id,planName:p.name,status:'signed up'});track('sign_up',{plan_id:p.id,plan_name:p.name});main.innerHTML='<div class="ok">'+CHECK+'<div><h2>You\'re signed up</h2></div></div><p class="lead">Tomorrow you get a random number of questions from 1-20, with an ad before every answer.</p><button class="btn btn-p" id="done">Done</button>';document.getElementById('done').onclick=hide};
   });
 }
-function paid(p){
-  const c=p.checkout,u=c.unit;let total=0,n=0,card=null;
+function paid(p,st){
+  const c=p.checkout,u=c.unit;let total=st?st.total:0,n=st?st.n:0,card=st?{last4:saved('subCard')||'----'}:null,lostN=st?+st.lost||0:0,me=null;
   const review=()=>{
     clearTimeout(timer);
     const first=n===0;
@@ -418,12 +445,17 @@ function paid(p){
     if(!/^\d{3,4}$/.test(v('cv')))return 'Enter the CVC: 3 or 4 digits, numbers only.';
     return {last4:num.slice(-4),name:v('cn'),country:document.getElementById('co2').value,address:v('ad'),biz:v('bn'),taxType:document.getElementById('tt').value,taxId:v('ti'),invName:v('iv')};
   };
-  const ledger=[],all=[],sid=rid(),myAds=[];let cancelStep=0,since=0,sentAt=0;
+  const ledger=st?st.ledger.slice(0,6):[],all=st?[{id:'-',t:'Earlier',amount:total,item:n+' earlier payment'+(n===1?'':'s')}]:[],sid=st?st.sid:rid(),myAds=[];let cancelStep=0,since=0,sentAt=0;
+  if(st)try{myAds.push(...JSON.parse(saved('subAds')||'[]'))}catch(e){}
   // For the manager page. Charges can come every second, so routine saves are limited to one per 10s.
   const save=(status='active',now=false)=>{
     if(!now&&Date.now()-sentAt<10000)return;
     sentAt=Date.now();
-    record(sid,{planId:p.id,planName:p.name,status,charges:n,total,lost:all.filter(e=>e.lost).length,ads:myAds.slice(-100)});
+    record(sid,{planId:p.id,planName:p.name,status,charges:n,total,lost:lostN,ads:myAds.slice(-100)},!!st);
+  };
+  const persist=()=>{
+    subCookie({planId:p.id,sid,n,total,lost:lostN,ledger});
+    saved('subCard',card.last4);saved('subAds',JSON.stringify(myAds.slice(-100)));
   };
   const charge=(amount=c.price,item=u)=>{
     total+=amount;n++;
@@ -432,7 +464,8 @@ function paid(p){
     const e={id:'R-'+Math.random().toString(36).slice(2,8).toUpperCase(),lost,amount,item,t:new Date().toLocaleTimeString('en-GB')};
     all.push(e);ledger.unshift(e);
     if(ledger.length>6)ledger.pop();
-    endSession=s=>{endSession=null;save(s,true)};
+    if(lost)lostN++;
+    persist();
     save();
     return lost;
   };
@@ -444,8 +477,9 @@ function paid(p){
     ['Final question','This is your last chance. Cancel for real?']
   ];
   const finish=()=>{
-    clearInterval(timer);clearInterval(window._cd);
-    if(endSession)endSession('canceled');
+    clearInterval(subTimer);clearInterval(window._cd);
+    save('canceled',true);
+    sub=null;subView=false;subCookie(null);saved('subCard','');saved('subAds','');drawPill();
     summary(p,[['Plan',p.name],['Charges',String(n)]],['Paid in total',money(total)]);
     main.innerHTML='<div class="ok">'+CHECK+'<div><h2>Plan canceled</h2></div></div><p class="lead">You were charged '+n+' time'+(n===1?'':'s')+' ('+money(total)+' in total). The ads are sad, but they understand.</p>'+
       '<button class="btn btn-p" id="rc">Download receipt</button><button class="btn btn-o" id="done">Back to plans</button>';
@@ -456,10 +490,10 @@ function paid(p){
     let box=document.getElementById('live');if(box)return box;
     main.innerHTML='<div id="live"></div>'+(c.adPrice?'<div class="pick" id="pick"><h3 class="fh">Create your own ad</h3><div id="boosts"></div>'+
       '<button class="btn btn-o" id="adbuy">Create an ad for '+money(c.adPrice)+'</button><p class="fine">Each ad is paid separately. ₪1 adds 1% to the chance that your ad is shown (2% becomes 3%), up to ₪12 per ad. It lasts a week, then drops 1% a day.</p></div>':'');
-    const boosted=a=>{if(!endSession)return;charge(BOOST_PRICE,'ad boost: '+a.title);save('active',true);live(false)};
+    const boosted=a=>{if(!sub||sub!==me)return;charge(BOOST_PRICE,'ad boost: '+a.title);save('active',true);live(false)};
     if(c.adPrice)renderBoosts(boosted);
     if(c.adPrice)document.getElementById('adbuy').onclick=()=>createAd(c.adPrice,a=>{
-      if(!endSession)return;
+      if(!sub||sub!==me)return;
       renderBoosts(boosted);
       myAds.push(a[0]+' - '+a[1]);
       charge(c.adPrice,'ad: '+a[0]);save('active',true);
@@ -468,6 +502,10 @@ function paid(p){
     return document.getElementById('live');
   };
   const live=(restart=true)=>{
+    // The plan keeps running while its page is closed. Only the drawing stops.
+    if(restart)since=Date.now();
+    drawPill();
+    if(!subView)return;
     summary(p,[['Plan',p.name],['Billing','Every '+u+', automatic'],['Charges',String(n)]],['Paid so far',money(total)]);
     const box=liveBox(),pick=document.getElementById('pick');
     if(pick)pick.style.display=cancelStep>0?'none':'';
@@ -488,8 +526,7 @@ function paid(p){
       '<button class="btn btn-p" id="rc">Download receipt</button><button class="btn btn-o" id="end">Cancel plan</button>';
     document.getElementById('rc').onclick=()=>downloadReceipt(p,c,card,all,total);
     document.getElementById('end').onclick=()=>{cancelStep=1;live()};
-    // Buying an ad redraws the list but must not restart the countdown to the next payment.
-    if(restart)since=Date.now();
+    // Buying an ad or reopening the page must not restart the countdown to the next payment.
     const done=(Date.now()-since)/1000,bi=main.querySelector('.pb i');
     bi.style.transition='none';bi.style.width=Math.min(done/c.seconds*100,100)+'%';
     requestAnimationFrame(()=>requestAnimationFrame(()=>{bi.style.transition='width '+Math.max(c.seconds-done,0)+'s linear';bi.style.width='100%'}));
@@ -501,10 +538,13 @@ function paid(p){
   const process=()=>{
     main.innerHTML='<div class="spin"></div><p class="lead" style="text-align:center">Processing payment...</p>';
     timer=setTimeout(()=>{
-      charge();live();
-      timer=setInterval(()=>{charge();live()},c.seconds*1000);
+      sub=me;subView=true;charge();live();
+      run();
     },1200);
   };
+  const run=()=>{clearInterval(subTimer);subTimer=setInterval(()=>{charge();live()},c.seconds*1000)};
+  me={plan:p,total:()=>total,save,open:()=>{subView=true;cancelStep=0;main.innerHTML='';show();live(false)}};
+  if(st){sub=me;since=Date.now();drawPill();run();return}
   review();
 }
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -568,8 +608,10 @@ function render(d){
     const p=P.find(x=>x.id===b.dataset.plan),c=p.checkout;
     track('select_plan',{plan_id:p.id,plan_name:p.name,plan_type:c.type});
     if(c.type==='free')free(p);
+    else if(sub)sub.open();
     else paid(p);
   });
+  restoreSub(P);
 }
 fetch('plans.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{
   document.getElementById('plans-grid').innerHTML='<p class="note">Could not load plans. Open the site through a web server (not file://).</p>';

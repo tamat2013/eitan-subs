@@ -22,11 +22,17 @@ if (app) {
       await updateDoc(ref, { boost, paid: increment(1), boostedAt: serverTimestamp() });
       return { boost, paid: (a.paid || 0) + 1, at: Date.now() };
     },
-    saveSession(id, data) {
+    // resumed: the session was restored from a cookie, so its document probably exists already.
+    saveSession(id, data, resumed) {
       queue = queue.then(async () => {
-        const fields = { ...data, updated: serverTimestamp() };
-        if (!started.has(id)) fields.started = serverTimestamp();
-        await setDoc(doc(db, "sessions", id), fields, { merge: true });
+        const write = create => {
+          const fields = { ...data, updated: serverTimestamp() };
+          if (create) fields.started = serverTimestamp();
+          return setDoc(doc(db, "sessions", id), fields, { merge: true });
+        };
+        const known = started.has(id);
+        try { await write(!known && !resumed); }
+        catch (e) { if (known || !resumed) throw e; await write(true); }
         started.add(id);
       }).catch(e => console.warn("Could not save session:", (e && e.message) || e));
     }
