@@ -1,0 +1,10 @@
+#!/bin/sh
+# Keeps the Support chat up to date: uploads the prompt template on every push to main.
+# A failed upload never blocks the push.
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "Updating the Support chat..."
+    node "$(git rev-parse --show-toplevel)/support/push-template.js" || echo "WARNING: the Support chat was not updated. Run: node support/push-template.js"
+  fi
+done
+exit 0
