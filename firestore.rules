@@ -35,6 +35,19 @@ service cloud.firestore {
       allow delete: if isManager();
     }
 
+    // Issued receipts, for verify.html. Anyone with the code can read one. Nobody can change one.
+    match /receipts/{code} {
+      allow get: if true;
+      allow list, delete: if isManager();
+      allow create: if code.matches('^[0-9a-f]{24}$')
+        && request.resource.data.keys().hasOnly(['planId', 'planName', 'total', 'payments', 'issued'])
+        && request.resource.data.planId is string && request.resource.data.planId.size() <= 40
+        && request.resource.data.planName is string && request.resource.data.planName.size() <= 60
+        && request.resource.data.total is int && request.resource.data.total >= 0
+        && request.resource.data.payments is int && request.resource.data.payments >= 0
+        && request.resource.data.issued == request.time;
+    }
+
     match /sessions/{id} {
       function valid() {
         let d = request.resource.data;

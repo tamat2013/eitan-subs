@@ -285,6 +285,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
   </form>
 </dialog>
 <script src="ad.js"></script>
+<script src="receipt.js"></script>
 <script>
 window.track=window.track||function(){};
 const co=document.getElementById('co'),main=document.getElementById('co-main'),sum=document.getElementById('co-sum');
@@ -421,7 +422,7 @@ function free(p){
   main.innerHTML='<h2>Create your free account</h2><p class="lead">Your ad plays first. Then you can finish sign-up.</p><div class="adc"><small>Ad</small>'+adBody(a[0],a[1],a[4])+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="go" disabled>Finish sign-up</button><p class="fine">Ads can\'t be skipped.</p>';
   show();
   bar(5,()=>{const g=document.getElementById('go');if(!g)return;g.disabled=false;
-    g.onclick=()=>{record(rid(),{planId:p.id,planName:p.name,status:'signed up'});track('sign_up',{plan_id:p.id,plan_name:p.name});main.innerHTML='<div class="ok">'+CHECK+'<div><h2>You\'re signed up</h2></div></div><p class="lead">Tomorrow you get a random number of questions from 1-20, with an ad before every answer.</p><button class="btn btn-p" id="done">Done</button>';document.getElementById('done').onclick=hide};
+    g.onclick=()=>{record(rid(),{planId:p.id,planName:p.name,status:'signed up'});track('sign_up',{plan_id:p.id,plan_name:p.name});main.innerHTML='<div class="ok">'+CHECK+'<div><h2>You\'re signed up</h2></div></div><p class="lead">Tomorrow you get a random number of questions from 1-20, with an ad before every answer.</p><button class="btn btn-p" id="rc">Download receipt</button><button class="btn btn-o" id="done">Done</button>';document.getElementById('done').onclick=hide;document.getElementById('rc').onclick=e=>downloadReceipt(p,{last4:'none'},[],0,0,e.currentTarget)};
   });
 }
 function paid(p,st){
@@ -506,7 +507,7 @@ function paid(p,st){
     summary(p,[['Plan',p.name],['Charges',String(n)]],['Paid in total',money(total)]);
     main.innerHTML='<div class="ok">'+CHECK+'<div><h2>Plan canceled</h2></div></div><p class="lead">You were charged '+n+' time'+(n===1?'':'s')+' ('+money(total)+' in total). The ads are sad, but they understand.</p>'+
       '<button class="btn btn-p" id="rc">Download receipt</button><button class="btn btn-o" id="done">Back to plans</button>';
-    document.getElementById('rc').onclick=()=>downloadReceipt(p,c,card,all,total);
+    document.getElementById('rc').onclick=e=>downloadReceipt(p,card,all,total,n,e.currentTarget);
     document.getElementById('done').onclick=hide;
   };
   const liveBox=()=>{
@@ -547,7 +548,7 @@ function paid(p,st){
       '<div class="pb"><i></i></div>'+
       ledger.map(l=>'<div class="row"><span>'+esc(l.t)+' · '+esc(l.id)+(l.item===u?'':' · ad')+(l.lost?' · lost':'')+'</span><span>'+money(l.amount)+'</span></div>').join('')+
       '<button class="btn btn-p" id="rc">Download receipt</button><button class="btn btn-o" id="end">Cancel plan</button>';
-    document.getElementById('rc').onclick=()=>downloadReceipt(p,c,card,all,total);
+    document.getElementById('rc').onclick=e=>downloadReceipt(p,card,all,total,n,e.currentTarget);
     document.getElementById('end').onclick=()=>{cancelStep=1;live()};
     // Buying an ad or reopening the page must not restart the countdown to the next payment.
     const done=(Date.now()-since)/1000,bi=main.querySelector('.pb i');
@@ -571,18 +572,6 @@ function paid(p,st){
   review();
 }
 
-function downloadReceipt(p,c,card,all,total){
-  const no='INV-'+Math.random().toString(36).slice(2,9).toUpperCase();
-  const bill=[card.invName||card.name,card.biz,card.address,card.country,card.taxId?(card.taxType||'Tax ID')+': '+card.taxId:''].filter(Boolean).map(esc).join('<br>');
-  const rows=all.map(e=>'<tr><td>'+esc(e.t)+'</td><td>'+esc(e.id)+'</td><td>'+esc(p.name)+' - 1 '+esc(e.item)+(e.lost?' (lost in the trash)':'')+'</td><td style="text-align:right">'+money(e.amount)+'</td></tr>').join('');
-  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Receipt '+no+'</title><style>body{font-family:Arial,sans-serif;max-width:720px;margin:40px auto;color:#0f172a}table{width:100%;border-collapse:collapse;margin:24px 0}th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px}.t{font-size:20px;font-weight:700;text-align:right}small{color:#64748b}</style></head><body>'+
-    '<h1>Receipt</h1><p><b>Our Subscriptions</b><br>Receipt no. '+no+'<br>Date: '+new Date().toLocaleDateString('en-GB')+'</p>'+
-    '<h3>Billed to</h3><p>'+bill+'<br>Test card ending in '+esc(card.last4)+'</p>'+
-    '<table><thead><tr><th>Time</th><th>Reference</th><th>Description</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    '<p class="t">Total: '+money(total)+'</p><p><small>Demo receipt. This is not a real invoice or tax document, and nothing was charged.</small></p></bo'+'dy></html>';
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
-  a.download='receipt-'+no+'.html';document.body.appendChild(a);a.click();a.remove();
-}
 function renderCalc(P){
   const f=x=>'₪'+Math.round(x).toLocaleString('en-US');
   document.getElementById('calc-body').innerHTML=P.map(p=>{
