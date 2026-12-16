@@ -1,4 +1,4 @@
-// Paste into Firebase console > Firestore > Rules, with YOUR_EMAIL replaced by the manager's Google email.
+// Paste into Firebase console > Firestore > Rules, with YOUR_EMAIL replaced by the managers' Google emails (a list: 'a', 'b').
 // The repo is public, so keep the placeholder here.
 rules_version = '2';
 service cloud.firestore {
@@ -6,7 +6,7 @@ service cloud.firestore {
     function isManager() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email == 'YOUR_EMAIL';
+        && request.auth.token.email in ['YOUR_EMAIL'];
     }
 
     match /ads/{id} {
