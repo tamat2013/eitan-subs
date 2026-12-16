@@ -1,0 +1,42 @@
+// Paste into Firebase console > Firestore > Rules, with YOUR_EMAIL replaced by the manager's Google email.
+// The repo is public, so keep the placeholder here.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isManager() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'YOUR_EMAIL';
+    }
+
+    match /ads/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['title', 'text', 'created'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 60
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 200
+        && request.resource.data.created == request.time;
+      allow delete: if isManager();
+    }
+
+    match /sessions/{id} {
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['buyer', 'planId', 'planName', 'status', 'charges', 'total', 'lost', 'ads', 'started', 'updated'])
+          && d.buyer is string && d.buyer.size() <= 40
+          && d.planId is string && d.planId.size() <= 40
+          && d.planName is string && d.planName.size() <= 60
+          && d.status in ['active', 'canceled', 'left', 'signed up']
+          && d.charges is int && d.charges >= 0
+          && d.total is number && d.total >= 0
+          && d.lost is int && d.lost >= 0
+          && d.ads is list && d.ads.size() <= 100
+          && d.updated == request.time;
+      }
+      allow read, delete: if isManager();
+      allow create: if valid() && request.resource.data.started == request.time;
+      allow update: if valid() && request.resource.data.started == resource.data.started;
+    }
+  }
+}

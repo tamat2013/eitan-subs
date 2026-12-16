@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ניהול | Subscription</title>
+<style>
+:root{--ink:#1a1a18;--muted:#6b6a64;--line:#e8e5dc;--bg:#faf9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+.c{max-width:1140px;margin:auto;padding:32px 20px 72px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:1.7rem;margin:0}
+h2{font-size:1.15rem;margin:40px 0 12px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #d6d2c6;background:#fff;color:var(--ink);padding:9px 16px}
+button:hover{border-color:var(--ink)}
+button.p{background:var(--ink);border-color:var(--ink);color:#fff}
+.acts{display:flex;gap:8px}
+#msg{color:#b91c1c;margin:16px 0 0;overflow-wrap:anywhere}
+#login{text-align:center;padding:96px 0}
+#login p{color:var(--muted);margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat span{display:block;color:var(--muted);font-size:.85rem}
+.stat b{font-size:1.5rem;font-weight:600}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td{overflow-wrap:anywhere}
+td button{padding:5px 10px;font-size:.82rem}
+.empty{color:var(--muted);text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="c">
+  <div id="login">
+    <h1>ניהול</h1>
+    <p>הדף הזה רק למנהל של האתר.</p>
+    <button class="p" id="in">התחברות עם Google</button>
+  </div>
+  <div id="app" hidden>
+    <header>
+      <h1>ניהול</h1>
+      <div class="acts"><button id="refresh">רענון</button><button id="out">התנתקות</button></div>
+    </header>
+    <div class="stats" id="stats"></div>
+    <h2>לפי מנוי</h2>
+    <div class="tw"><table><thead><tr><th>מנוי</th><th>פעמים</th><th>אנשים</th><th>חיובים</th><th>סה״כ</th></tr></thead><tbody id="plans"></tbody></table></div>
+    <h2>כל הקניות וההרשמות</h2>
+    <div class="tw"><table><thead><tr><th>מי</th><th>מנוי</th><th>מצב</th><th>חיובים</th><th>סה״כ</th><th>לפח</th><th>פרסומות שיצר</th><th>התחיל</th><th>עדכון אחרון</th><th></th></tr></thead><tbody id="sessions"></tbody></table></div>
+    <h2>מאגר הפרסומות של הגולשים</h2>
+    <div class="tw"><table><thead><tr><th>כותרת</th><th>טקסט</th><th>נוצרה</th><th></th></tr></thead><tbody id="ads"></tbody></table></div>
+  </div>
+  <p id="msg"></p>
+</div>
+<script type="module">
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDocs, deleteDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-lite.js";
+import { app } from "../firebase-app.js";
+
+const auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const money = n => "₪" + Number(n || 0).toLocaleString("en-US");
+const when = t => t ? t.toDate().toLocaleString("he-IL") : "";
+const STATUS = { active: "פעיל", canceled: "ביטל", left: "יצא בלי לבטל", "signed up": "נרשם" };
+const say = t => { $("msg").textContent = t; };
+
+// Everything here was typed by visitors, so it is only ever inserted as text.
+function row(cells, onDelete) {
+  const tr = document.createElement("tr");
+  for (const v of cells) {
+    const td = document.createElement("td");
+    td.dir = "auto"; td.textContent = v; tr.appendChild(td);
+  }
+  if (onDelete) {
+    const b = document.createElement("button");
+    b.textContent = "מחיקה"; b.onclick = onDelete;
+    tr.appendChild(document.createElement("td")).appendChild(b);
+  }
+  return tr;
+}
+function fill(id, rows) {
+  const body = $(id);
+  body.replaceChildren(...rows);
+  if (!rows.length) {
+    const td = document.createElement("td");
+    td.colSpan = 10; td.className = "empty"; td.textContent = "אין עדיין כלום";
+    body.appendChild(document.createElement("tr")).appendChild(td);
+  }
+}
+const remover = (coll, id) => async () => {
+  if (!confirm("למחוק לתמיד?")) return;
+  try { await deleteDoc(doc(db, coll, id)); load(); } catch (e) { say("המחיקה נכשלה: " + e.message); }
+};
+
+async function load() {
+  say("");
+  try {
+    const [ss, ads] = await Promise.all([
+      getDocs(query(collection(db, "sessions"), orderBy("updated", "desc"), limit(1000))),
+      getDocs(query(collection(db, "ads"), orderBy("created", "desc"), limit(500)))
+    ]);
+    const list = ss.docs.map(d => ({ id: d.id, ...d.data() }));
+    const sum = k => list.reduce((t, s) => t + (s[k] || 0), 0);
+    const stats = [
+      ["אנשים", new Set(list.map(s => s.buyer)).size], ["קניות והרשמות", list.length],
+      ["חיובים", sum("charges").toLocaleString("en-US")], ["סה״כ ״שולם״", money(sum("total"))],
+      ["תשלומים שהלכו לפח", sum("lost")], ["פרסומות במאגר", ads.size]
+    ];
+    $("stats").replaceChildren(...stats.map(([label, value]) => {
+      const d = document.createElement("div"); d.className = "stat";
+      d.appendChild(document.createElement("span")).textContent = label;
+      d.appendChild(document.createElement("b")).textContent = value;
+      return d;
+    }));
+    const by = new Map();
+    for (const s of list) {
+      const p = by.get(s.planName) || { n: 0, who: new Set(), charges: 0, total: 0 };
+      p.n++; p.who.add(s.buyer); p.charges += s.charges || 0; p.total += s.total || 0;
+      by.set(s.planName, p);
+    }
+    fill("plans", [...by].map(([name, p]) => row([name, p.n, p.who.size, p.charges, money(p.total)])));
+    fill("sessions", list.map(s => row([
+      "#" + String(s.buyer).slice(0, 6), s.planName, STATUS[s.status] || s.status,
+      s.charges, money(s.total), s.lost, (s.ads || []).join("\n"), when(s.started), when(s.updated)
+    ], remover("sessions", s.id))));
+    fill("ads", ads.docs.map(d => row([d.data().title, d.data().text, when(d.data().created)], remover("ads", d.id))));
+  } catch (e) {
+    say(e.code === "permission-denied"
+      ? "אין הרשאה. התחברת עם " + auth.currentUser?.email + ". בדוק שזה המייל שכתוב ב-Rules של Firestore."
+      : "הטעינה נכשלה: " + e.message);
+  }
+}
+
+$("in").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => say("ההתחברות נכשלה: " + e.message));
+$("out").onclick = () => signOut(auth);
+$("refresh").onclick = load;
+onAuthStateChanged(auth, user => {
+  $("login").hidden = !!user; $("app").hidden = !user;
+  if (user) load(); else say("");
+});
+</script>
+</body>
+</html>

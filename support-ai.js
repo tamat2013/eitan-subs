@@ -2,20 +2,14 @@
 // The prompt, model and limits live on the server (support/template.prompt, uploaded by support/push-template.js).
 // The browser only sends the new message and a short history, and the server checks their size.
 // Exposes window.askSupportAI(history) -> Promise<string>. Rejects if Firebase is not configured.
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import { getAI, getTemplateGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-ai.js";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app-check.js";
+import { app } from "./firebase-app.js";
 import { getAnalytics, logEvent, isSupported } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
-import { firebaseConfig, AI_TEMPLATES, RECAPTCHA_SITE_KEY } from "./firebase-config.js";
+import { firebaseConfig, AI_TEMPLATES } from "./firebase-config.js";
 
 // Same limits as the template's input schema. Longer input is cut here, so the server never rejects it.
 const MAX_MESSAGE = 500, MAX_PAST = 10, MAX_PAST_TEXT = 1000;
 
-// One Firebase app for the page. App Check (reCAPTCHA Enterprise) proves requests come from this site.
-const app = firebaseConfig.apiKey ? initializeApp(firebaseConfig) : null;
-if (app && RECAPTCHA_SITE_KEY) {
-  initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
-}
 // Limited-use App Check tokens: a fresh token for every request, so a copied token cannot be reused.
 const model = app ? getTemplateGenerativeModel(getAI(app, { backend: new GoogleAIBackend(), useLimitedUseAppCheckTokens: true })) : null;
 

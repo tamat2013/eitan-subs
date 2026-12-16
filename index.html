@@ -130,6 +130,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 .pr .btn{width:auto!important;margin:0!important;padding:0 18px}
 .calc td:first-child{font-weight:600}
 .pick{margin-top:24px;padding-top:4px;border-top:1px solid var(--line)}
+.admk{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;padding:28px;color:var(--ink);background:#fff}
+.admk::backdrop{background:#1a1a1866}
+.admk h2{margin:0 0 4px;font-size:1.4rem}
+.admk .lead{color:var(--muted);margin:0 0 20px}
+.admk textarea{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-weight:400;border:1px solid transparent;border-radius:8px;background:#f1f3f6;color:var(--ink);resize:vertical}
+.admk textarea:focus{outline:2px solid var(--brand);background:#fff}
+.admk .btn{width:100%;margin-top:10px}
+.admk .btn:disabled{opacity:.5;cursor:not-allowed}
+.adc{overflow-wrap:anywhere}
+.m{overflow-wrap:anywhere}
 .chatbtn{position:fixed;right:20px;bottom:20px;z-index:30;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:14px 22px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 8px 24px #4f46e540}
 .chat{position:fixed;right:20px;bottom:20px;z-index:31;width:340px;max-width:calc(100vw - 40px);height:460px;max-height:calc(100vh - 40px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0f172a33;display:none;flex-direction:column;overflow:hidden}
 .chat.on{display:flex}
@@ -204,7 +214,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
     <details><summary>Can I pay for the whole month in advance?</summary><p>No. On Plus, Premium and Max you pay for every second separately, and on Pro and Ultra for every minute separately. Not in advance, not afterwards, and not everything at once.</p></details>
     <details><summary>Why is Pro cheaper than Plus?</summary><p>Because ₪144 per minute is ₪2.40 per second, while Plus costs ₪12 per second.</p></details>
     <details><summary>Is there a plan without ads?</summary><p>No. The closest is Max, where the chance of an ad aims at 100% lower but never gets there. On Ultra the chance is 75% lower, on Premium 50% lower and on Pro 25% lower.</p></details>
-    <details><summary>Can I choose which ad I see?</summary><p>On Premium, Ultra and Max, yes. It costs ₪1,728 per ad on Premium, ₪144 per ad on Ultra and ₪12 per ad on Max. Every ad is paid separately. You still can't skip it.</p></details>
+    <details><summary>Can I choose which ad I see?</summary><p>On Premium, Ultra and Max you can write your own ad. It costs ₪1,728 per ad on Premium, ₪144 per ad on Ultra and ₪12 per ad on Max. Every ad is paid separately, and it joins the ad pool that everyone sees. You still can't skip ads.</p></details>
     <details><summary>Why is Premium more expensive than Pro?</summary><p>Because ₪144 per second is 60 times ₪144 per minute. For that you get 5x the questions and better luck against the ads.</p></details>
     <details><summary>Why does Ultra cost ₪1,728 per minute?</summary><p>Because that is 12 times Pro. For that you get 10x the questions and a 75% lower chance of an ad.</p></details>
     <details><summary>How much is a minute of Max?</summary><p>₪1,728 per second is ₪103,680 per minute, and you pay for every second separately. For that you get unlimited questions.</p></details>
@@ -241,17 +251,62 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
   <div class="co-top"><div class="c"><span class="logo">Subscription</span><button id="co-back">&larr; Back to plans</button></div></div>
   <div class="co-grid"><div class="card" id="co-main"></div><div class="card" id="co-sum"></div></div>
 </div>
+<dialog class="admk" id="admk">
+  <form id="admk-form">
+    <h2>Create your ad</h2>
+    <p class="lead">It joins the ad pool, so everyone who visits can get it. Don't include personal details.</p>
+    <label class="f">Headline<input id="admk-title" dir="auto" maxlength="60" autocomplete="off" placeholder="Air in a can"></label>
+    <label class="f">Ad text<textarea id="admk-text" dir="auto" maxlength="200" rows="3" placeholder="Fresh air, now in a can."></textarea></label>
+    <div class="adc"><small>Preview</small><h4 id="admk-pt" dir="auto"></h4><span id="admk-px" dir="auto"></span></div>
+    <p class="err" id="admk-err"></p>
+    <button class="btn btn-p" id="admk-pay"></button>
+    <button type="button" class="btn btn-o" id="admk-close">Not now</button>
+    <p class="fine">This is a demo. Nothing is charged.</p>
+  </form>
+</dialog>
 <script>
 window.track=window.track||function(){};
 const co=document.getElementById('co'),main=document.getElementById('co-main'),sum=document.getElementById('co-sum');
 const DEBUG=new URLSearchParams(location.search).has('debug'); // add ?debug to the URL to test (99% trash chance)
 const ADS=[["Bottled water","Water you can also get from the tap. Now only ₪12."],["Solid soap","Because liquid is so last year."],["Smart socks","They aren't smart, but they are socks."],["Course: how not to get annoyed by ads","3 payments of ₪499."],["Air in a can", "Fresh air, now in a can. The old air is free, but this one is canned."],["Invisible umbrella", "Never gets lost. Never keeps you dry."],["Left-handed spoon", "Also works with the right hand."],["Cloud storage", "Real clouds. Bring a ladder."],["Pre-owned water", "Barely used. One careful owner."],["Square wheels", "Smooth ride in theory."],["Silent alarm clock", "You will not hear it ring."],["Extra Monday", "Add a 8th day to your week. Only Mondays."],["Salt-free salt", "Tastes like nothing, on purpose."],["Digital paper", "Print it and get paper. Very modern."],["Dry water", "Zero wet. Free shipping."],["Subs Insurance", "Insure your subscription against your subscription."],["Left sock only", "Sold as a single item."],["Used clouds", "Slightly rained on."],["Mystery box", "Might be empty. Always costs ₪99."],["Premium silence", "Silence, but with a logo."]];
+window.ADS=ADS; // store.js adds everyone's ads to this pool
+// Who is buying, for the manager page: a random id for this browser.
+const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+const saved=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){}return v||''};
+const buyerId=saved('buyer')||saved('buyer',rid());
+function record(id,data){if(window.store)window.store.saveSession(id,Object.assign({buyer:buyerId,charges:0,total:0,lost:0,ads:[]},data))}
+let endSession=null;
+const admk=document.getElementById('admk');
+function createAd(price,onPublished){
+  const $=id=>document.getElementById('admk-'+id),t=$('title'),x=$('text');
+  const preview=()=>{$('pt').textContent=t.value||'Your headline';$('px').textContent=x.value||'Your text'};
+  t.value=x.value='';$('err').textContent='';preview();t.oninput=x.oninput=preview;
+  $('pay').disabled=false;$('pay').textContent='Pay '+money(price)+' and publish';
+  $('close').onclick=()=>admk.close();
+  $('form').onsubmit=async e=>{
+    e.preventDefault();
+    const a=[t.value.trim(),x.value.trim()];
+    if(!a[0])return $('err').textContent='Write a headline.';
+    if(!a[1])return $('err').textContent='Write the ad text.';
+    $('err').textContent='';$('pay').disabled=true;
+    try{
+      if(!window.store)throw new Error('no store');
+      await Promise.race([window.store.publishAd(a[0],a[1]),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),15000))]);
+    }catch(err){
+      console.warn('Could not publish the ad:',err);
+      $('pay').disabled=false;return $('err').textContent="Couldn't publish the ad. You weren't charged. Try again later.";
+    }
+    ADS.push(a);admk.close();onPublished(a);
+  };
+  admk.showModal();
+}
 const money=n=>'₪'+n.toLocaleString('en-US');
 const CHECK='<i><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></i>';
 let timer=null;
 function show(){co.classList.add('on');co.scrollTop=0;document.body.style.overflow='hidden'}
-function hide(){co.classList.remove('on');clearTimeout(timer);clearInterval(timer);clearInterval(window._cd);document.body.style.overflow=''}
+function hide(){if(endSession)endSession('left');if(admk.open)admk.close();co.classList.remove('on');clearTimeout(timer);clearInterval(timer);clearInterval(window._cd);document.body.style.overflow=''}
 document.getElementById('co-back').onclick=hide;
+window.addEventListener('pagehide',()=>{if(endSession)endSession('left')});
 function bar(sec,done){const b=main.querySelector('.pb i');if(!b)return;b.style.transition='none';b.style.width='0';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='width '+sec+'s linear';b.style.width='100%'}));
   timer=setTimeout(done,sec*1000)}
@@ -265,7 +320,7 @@ function free(p){
   main.innerHTML='<h2>Create your free account</h2><p class="lead">Your ad plays first. Then you can finish sign-up.</p><div class="adc"><small>Ad</small><h4>'+esc(a[0])+'</h4>'+esc(a[1])+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="go" disabled>Finish sign-up</button><p class="fine">Ads can\'t be skipped.</p>';
   show();
   bar(5,()=>{const g=document.getElementById('go');if(!g)return;g.disabled=false;
-    g.onclick=()=>{track('sign_up',{plan_id:p.id,plan_name:p.name});main.innerHTML='<div class="ok">'+CHECK+'<div><h2>You\'re signed up</h2></div></div><p class="lead">Tomorrow you get a random number of questions from 1-100, with an ad before every answer.</p><button class="btn btn-p" id="done">Done</button>';document.getElementById('done').onclick=hide};
+    g.onclick=()=>{record(rid(),{planId:p.id,planName:p.name,status:'signed up'});track('sign_up',{plan_id:p.id,plan_name:p.name});main.innerHTML='<div class="ok">'+CHECK+'<div><h2>You\'re signed up</h2></div></div><p class="lead">Tomorrow you get a random number of questions from 1-100, with an ad before every answer.</p><button class="btn btn-p" id="done">Done</button>';document.getElementById('done').onclick=hide};
   });
 }
 function paid(p){
@@ -312,7 +367,13 @@ function paid(p){
     if(!/^\d{3,4}$/.test(v('cv')))return 'Enter the CVC: 3 or 4 digits, numbers only.';
     return {last4:num.slice(-4),name:v('cn'),country:document.getElementById('co2').value,address:v('ad'),biz:v('bn'),taxType:document.getElementById('tt').value,taxId:v('ti'),invName:v('iv')};
   };
-  const ledger=[],all=[];let cancelStep=0,since=0;
+  const ledger=[],all=[],sid=rid(),myAds=[];let cancelStep=0,since=0,sentAt=0;
+  // For the manager page. Charges can come every second, so routine saves are limited to one per 10s.
+  const save=(status='active',now=false)=>{
+    if(!now&&Date.now()-sentAt<10000)return;
+    sentAt=Date.now();
+    record(sid,{planId:p.id,planName:p.name,status,charges:n,total,lost:all.filter(e=>e.lost).length,ads:myAds.slice(-100)});
+  };
   const charge=(amount=c.price,item=u)=>{
     total+=amount;n++;
     track('purchase',{plan_id:p.id,plan_name:p.name,value:amount,currency:'ILS',unit:item,charge_number:n});
@@ -320,6 +381,8 @@ function paid(p){
     const e={id:'R-'+Math.random().toString(36).slice(2,8).toUpperCase(),lost,amount,item,t:new Date().toLocaleTimeString('en-GB')};
     all.push(e);ledger.unshift(e);
     if(ledger.length>6)ledger.pop();
+    endSession=s=>{endSession=null;save(s,true)};
+    save();
     return lost;
   };
   const CANCEL=[
@@ -331,6 +394,7 @@ function paid(p){
   ];
   const finish=()=>{
     clearInterval(timer);clearInterval(window._cd);
+    if(endSession)endSession('canceled');
     summary(p,[['Plan',p.name],['Charges',String(n)]],['Paid in total',money(total)]);
     main.innerHTML='<div class="ok">'+CHECK+'<div><h2>Plan canceled</h2></div></div><p class="lead">You were charged '+n+' time'+(n===1?'':'s')+' ('+money(total)+' in total). The ads are sad, but they understand.</p>'+
       '<button class="btn btn-p" id="rc">Download receipt</button><button class="btn btn-o" id="done">Back to plans</button>';
@@ -339,15 +403,15 @@ function paid(p){
   };
   const liveBox=()=>{
     let box=document.getElementById('live');if(box)return box;
-    main.innerHTML='<div id="live"></div>'+(c.adPrice?'<div class="pick" id="pick"><h3 class="fh">Choose your ad</h3><div id="chosen"></div>'+
-      '<label class="f">Ad<select id="adsel">'+ADS.map((a,i)=>'<option value="'+i+'">'+esc(a[0])+'</option>').join('')+'</select></label>'+
-      '<button class="btn btn-o" id="adbuy">Show this ad for '+money(c.adPrice)+'</button><p class="fine">Each ad is paid separately.</p></div>':'');
-    if(c.adPrice)document.getElementById('adbuy').onclick=()=>{
-      const a=ADS[document.getElementById('adsel').value];
-      charge(c.adPrice,'ad: '+a[0]);
-      document.getElementById('chosen').innerHTML='<div class="adc"><small>Your ad</small><h4>'+esc(a[0])+'</h4>'+esc(a[1])+'</div>';
+    main.innerHTML='<div id="live"></div>'+(c.adPrice?'<div class="pick" id="pick"><h3 class="fh">Create your own ad</h3><div id="chosen"></div>'+
+      '<button class="btn btn-o" id="adbuy">Create an ad for '+money(c.adPrice)+'</button><p class="fine">Each ad is paid separately.</p></div>':'');
+    if(c.adPrice)document.getElementById('adbuy').onclick=()=>createAd(c.adPrice,a=>{
+      const el=document.getElementById('chosen');if(!el||!endSession)return;
+      myAds.push(a[0]+' - '+a[1]);
+      charge(c.adPrice,'ad: '+a[0]);save('active',true);
+      el.innerHTML='<div class="adc"><small>Your ad</small><h4 dir="auto">'+esc(a[0])+'</h4><span dir="auto">'+esc(a[1])+'</span></div>';
       live(false);
-    };
+    });
     return document.getElementById('live');
   };
   const live=(restart=true)=>{
@@ -461,5 +525,6 @@ fetch('plans.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>
 
 </script>
 <script type="module" src="support-ai.js"></script>
+<script type="module" src="store.js"></script>
 </body>
 </html>

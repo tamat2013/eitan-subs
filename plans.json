@@ -5,7 +5,7 @@
     { "key": "questions", "label": "Questions per day" },
     { "key": "ads", "label": "Ads" },
     { "key": "adEveryAnswer", "label": "Ad before every answer" },
-    { "key": "chooseAd", "label": "Choose your ad" },
+    { "key": "chooseAd", "label": "Create your own ad" },
     { "key": "trash", "label": "Chance your payment goes in the trash" },
     { "key": "payment", "label": "How you pay" }
   ],
@@ -100,7 +100,7 @@
         "Pay for every second separately. You can't pay in advance or afterwards for everything at once",
         "5x the questions of the Free plan",
         "Each answer has a 50% lower chance of showing you an ad",
-        "Choose your ad for ₪1,728 per ad. Each ad is paid separately"
+        "Create your own ad for ₪1,728 per ad. Each ad is paid separately"
       ],
       "compare": {
         "price": "₪144 per second",
@@ -126,7 +126,7 @@
         "Pay for every minute separately. You can't pay for everything at once",
         "10x the questions of the Free plan",
         "Each answer has a 75% lower chance of showing you an ad",
-        "Choose your ad for ₪144 per ad. Each ad is paid separately"
+        "Create your own ad for ₪144 per ad. Each ad is paid separately"
       ],
       "compare": {
         "price": "₪1,728 per minute",
@@ -153,7 +153,7 @@
         "Unlimited questions",
         "The chance of an ad per answer aims at 100% lower",
         "Each payment has a 0.1% chance of going in the trash",
-        "Choose your ad for ₪12 per ad. Each ad is paid separately"
+        "Create your own ad for ₪12 per ad. Each ad is paid separately"
       ],
       "compare": {
         "price": "₪1,728 per second",
