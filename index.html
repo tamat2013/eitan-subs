@@ -284,25 +284,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
     <p class="fine">This is a demo. Nothing is charged.</p>
   </form>
 </dialog>
+<script src="ad.js"></script>
 <script>
 window.track=window.track||function(){};
 const co=document.getElementById('co'),main=document.getElementById('co-main'),sum=document.getElementById('co-sum');
 const DEBUG=new URLSearchParams(location.search).has('debug'); // add ?debug to the URL to test (99% trash chance)
 const ADS=[["Bottled water","Water you can also get from the tap. Now only ₪12."],["Solid soap","Because liquid is so last year."],["Smart socks","They aren't smart, but they are socks."],["Course: how not to get annoyed by ads","3 payments of ₪499."],["Air in a can", "Fresh air, now in a can. The old air is free, but this one is canned."],["Invisible umbrella", "Never gets lost. Never keeps you dry."],["Left-handed spoon", "Also works with the right hand."],["Cloud storage", "Real clouds. Bring a ladder."],["Pre-owned water", "Barely used. One careful owner."],["Square wheels", "Smooth ride in theory."],["Silent alarm clock", "You will not hear it ring."],["Extra Monday", "Add a 8th day to your week. Only Mondays."],["Salt-free salt", "Tastes like nothing, on purpose."],["Digital paper", "Print it and get paper. Very modern."],["Dry water", "Zero wet. Free shipping."],["Subs Insurance", "Insure your subscription against your subscription."],["Left sock only", "Sold as a single item."],["Used clouds", "Slightly rained on."],["Mystery box", "Might be empty. Always costs ₪99."],["Premium silence", "Silence, but with a logo."]];
 window.ADS=ADS; // store.js adds everyone's ads to this pool: [title, text, boost, id, html]
-// Visitors' HTML is untrusted: the empty sandbox blocks scripts, links and forms, and the CSP allows only styles and images.
-function adFrame(html){
-  return html?'<iframe class="adf" sandbox="" title="Ad" srcdoc="'+esc('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src https: data:">'+html)+'"></iframe>':'';
-}
-// Ad text is untrusted: escape first, then add only these Markdown tags. Links are http(s) only.
-function md(s){
-  return esc(s).replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/\S*[^\s.,!?)*])|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*|`([^`\n]+)`/g,(m,label,href,url,b,i,c)=>
-    href||url?'<a href="'+(href||url)+'" target="_blank" rel="noopener nofollow ugc">'+(label||url)+'</a>':b?'<b>'+b+'</b>':i?'<i>'+i+'</i>':'<code>'+c+'</code>');
-}
-// An ad is an HTML design, or a headline with text.
-function adBody(title,text,html){
-  return html?adFrame(html):'<h4 dir="auto">'+esc(title)+'</h4><div class="md" dir="auto">'+md(text)+'</div>';
-}
 // What is left of a boost: full for a week after the last payment, then 1% less every day.
 function boostNow(boost,at,now=Date.now()){
   const late=at?Math.floor((now-at)/864e5)-7:0;
@@ -582,7 +570,6 @@ function paid(p,st){
   if(st){sub=me;since=Date.now();drawPill();run();return}
   review();
 }
-const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function downloadReceipt(p,c,card,all,total){
   const no='INV-'+Math.random().toString(36).slice(2,9).toUpperCase();

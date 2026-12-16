@@ -33,6 +33,10 @@ th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);ver
 th{color:var(--muted);font-weight:500;white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}
 td{overflow-wrap:anywhere}
+#ads td:first-child{width:440px;min-width:280px}
+#ads h4{margin:0 0 4px}
+.md{white-space:pre-wrap}
+.adf{display:block;width:100%;height:200px;border:0;border-radius:8px;background:#fff}
 td button{padding:5px 10px;font-size:.82rem}
 .empty{color:var(--muted);text-align:center}
 [hidden]{display:none!important}
@@ -61,10 +65,11 @@ td button{padding:5px 10px;font-size:.82rem}
     <h2>כל הקניות וההרשמות</h2>
     <div class="tw"><table><thead><tr><th>מי</th><th>מנוי</th><th>מצב</th><th>חיובים</th><th>סה״כ</th><th>לפח</th><th>פרסומות שיצר</th><th>התחיל</th><th>עדכון אחרון</th><th></th></tr></thead><tbody id="sessions"></tbody></table></div>
     <h2>מאגר הפרסומות של הגולשים</h2>
-    <div class="tw"><table><thead><tr><th>כותרת</th><th>טקסט</th><th>HTML</th><th>נוצרה</th><th></th></tr></thead><tbody id="ads"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>פרסומת</th><th>נוצרה</th><th></th></tr></thead><tbody id="ads"></tbody></table></div>
   </div>
   <p id="msg"></p>
 </div>
+<script src="../ad.js"></script>
 <script type="module">
 import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, setPersistence, browserSessionPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDocs, deleteDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-lite.js";
@@ -77,7 +82,7 @@ const when = t => t ? t.toDate().toLocaleString("he-IL") : "";
 const STATUS = { active: "פעיל", canceled: "ביטל", left: "יצא בלי לבטל", "signed up": "נרשם" };
 const say = t => { $("msg").textContent = t; };
 
-// Everything here was typed by visitors, so it is only ever inserted as text.
+// Everything here was typed by visitors, so it is inserted as text (ads are drawn safely by ad.js).
 function row(cells, onDelete) {
   const tr = document.createElement("tr");
   for (const v of cells) {
@@ -136,7 +141,11 @@ async function load() {
       "#" + String(s.buyer).slice(0, 6), s.planName, STATUS[s.status] || s.status,
       s.charges, money(s.total), s.lost, (s.ads || []).join("\n"), when(s.started), when(s.updated)
     ], remover("sessions", s.id))));
-    fill("ads", ads.docs.map(d => row([d.data().title, d.data().text, d.data().html || "", when(d.data().created)], remover("ads", d.id))));
+    fill("ads", ads.docs.map(d => {
+      const a = d.data(), tr = row(["", when(a.created)], remover("ads", d.id));
+      tr.cells[0].innerHTML = adBody(a.title, a.text, a.html); // ad.js escapes the text and sandboxes the HTML
+      return tr;
+    }));
   } catch (e) {
     say(e.code === "permission-denied"
       ? "אין הרשאה. התחברת עם " + auth.currentUser?.email + ". בדוק שזה המייל שכתוב ב-Rules של Firestore."
