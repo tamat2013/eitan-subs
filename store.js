@@ -1,7 +1,7 @@
 // The shared ad pool and the purchase log (Firestore). Access rules are in firestore.rules.
 // Exposes window.store = { publishAd(title, text), boostAd(id), saveSession(id, data) }.
 // Never send card details, full names or addresses here.
-import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, increment, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-lite.js";
+import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, increment, getDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-lite.js";
 import { app } from "./firebase-app.js";
 
 if (app) {
@@ -13,9 +13,14 @@ if (app) {
     publishAd(title, text) {
       return addDoc(collection(db, "ads"), { title, text, created: serverTimestamp() });
     },
-    // +1% chance for this ad to be the one shown. The rules stop it at 12.
-    boostAd(id) {
-      return updateDoc(doc(db, "ads", id), { boost: increment(1) });
+    // One paid boost: +1% on top of what is left of the earlier ones, and the week starts again.
+    // The clock is read 10 minutes ahead, so a slightly slow clock never asks for more than the rules allow.
+    async boostAd(id) {
+      const ref = doc(db, "ads", id), a = (await getDoc(ref)).data();
+      if (!a) throw new Error("ad not found");
+      const boost = window.boostNow(a.boost, a.boostedAt?.toMillis(), Date.now() + 600000) + 1;
+      await updateDoc(ref, { boost, paid: increment(1), boostedAt: serverTimestamp() });
+      return { boost, paid: (a.paid || 0) + 1, at: Date.now() };
     },
     saveSession(id, data) {
       queue = queue.then(async () => {
@@ -29,6 +34,6 @@ if (app) {
 
   // Everyone's ads join the built-in ones, for the Free plan and the support chat.
   getDocs(query(collection(db, "ads"), orderBy("created", "desc"), limit(100)))
-    .then(snap => snap.forEach(d => { const a = d.data(); window.ADS.push([String(a.title), String(a.text), Math.min(Number(a.boost) || 0, 12), d.id]); }))
+    .then(snap => snap.forEach(d => { const a = d.data(); window.ADS.push([String(a.title), String(a.text), window.boostNow(a.boost, a.boostedAt?.toMillis()), d.id]); }))
     .catch(e => console.warn("Could not load the ad pool:", (e && e.message) || e));
 }

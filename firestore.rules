@@ -17,11 +17,20 @@ service cloud.firestore {
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 200
         && request.resource.data.created == request.time;
-      // A paid boost: one more percent at a time, up to 12, and nothing else may change.
-      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['boost'])
+      // A paid boost: at most 12 payments per ad. It is full for a week, then loses 1% a day.
+      function boostNow() {
+        let d = resource.data;
+        let late = 'boostedAt' in d ? math.floor((request.time.toMillis() - d.boostedAt.toMillis()) / 86400000) - 7 : 0;
+        let left = d.get('boost', 0) - (late > 0 ? late : 0);
+        return left > 0 ? left : 0;
+      }
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['boost', 'boostedAt', 'paid'])
+        && request.resource.data.paid == resource.data.get('paid', 0) + 1
+        && request.resource.data.paid <= 12
+        && request.resource.data.boostedAt == request.time
         && request.resource.data.boost is int
-        && request.resource.data.boost == resource.data.get('boost', 0) + 1
-        && request.resource.data.boost <= 12;
+        && request.resource.data.boost >= 1
+        && request.resource.data.boost <= boostNow() + 1;
       allow delete: if isManager();
     }
 

@@ -215,7 +215,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
     <details><summary>Why is Pro cheaper than Plus?</summary><p>Because ₪144 per minute is ₪2.40 per second, while Plus costs ₪12 per second.</p></details>
     <details><summary>Is there a plan without ads?</summary><p>No. The closest is Max, where the chance of an ad aims at 100% lower but never gets there. On Ultra the chance is 75% lower, on Premium 50% lower and on Pro 25% lower.</p></details>
     <details><summary>Can I choose which ad I see?</summary><p>On Premium, Ultra and Max you can write your own ad. It costs ₪1,728 per ad on Premium, ₪144 per ad on Ultra and ₪12 per ad on Max. Every ad is paid separately, and it joins the ad pool that everyone sees. You still can't skip ads.</p></details>
-    <details><summary>Can I make more people see my ad?</summary><p>Yes. Every ₪1 you pay gives your ad a 1% higher chance of being the ad that others see. Each shekel is paid separately, up to ₪12 (12%) per ad.</p></details>
+    <details><summary>Can I make more people see my ad?</summary><p>Yes. When nobody pays, every ad has the same chance of being shown. Every ₪1 adds 1% to your ad's chance. For example, a 2% chance becomes 3%. Each shekel is paid separately, up to ₪12 (12%) per ad. The boost is full for a week after your last payment. Then it drops by 1% a day, until your ad is back at its normal chance.</p></details>
     <details><summary>Why is Premium more expensive than Pro?</summary><p>Because ₪144 per second is 60 times ₪144 per minute. For that you get 5x the questions and better luck against the ads.</p></details>
     <details><summary>Why does Ultra cost ₪1,728 per minute?</summary><p>Because that is 12 times Pro. For that you get 10x the questions and a 75% lower chance of an ad.</p></details>
     <details><summary>How much is a minute of Max?</summary><p>₪1,728 per second is ₪103,680 per minute, and you pay for every second separately. For that you get unlimited questions.</p></details>
@@ -271,31 +271,50 @@ const co=document.getElementById('co'),main=document.getElementById('co-main'),s
 const DEBUG=new URLSearchParams(location.search).has('debug'); // add ?debug to the URL to test (99% trash chance)
 const ADS=[["Bottled water","Water you can also get from the tap. Now only ₪12."],["Solid soap","Because liquid is so last year."],["Smart socks","They aren't smart, but they are socks."],["Course: how not to get annoyed by ads","3 payments of ₪499."],["Air in a can", "Fresh air, now in a can. The old air is free, but this one is canned."],["Invisible umbrella", "Never gets lost. Never keeps you dry."],["Left-handed spoon", "Also works with the right hand."],["Cloud storage", "Real clouds. Bring a ladder."],["Pre-owned water", "Barely used. One careful owner."],["Square wheels", "Smooth ride in theory."],["Silent alarm clock", "You will not hear it ring."],["Extra Monday", "Add a 8th day to your week. Only Mondays."],["Salt-free salt", "Tastes like nothing, on purpose."],["Digital paper", "Print it and get paper. Very modern."],["Dry water", "Zero wet. Free shipping."],["Subs Insurance", "Insure your subscription against your subscription."],["Left sock only", "Sold as a single item."],["Used clouds", "Slightly rained on."],["Mystery box", "Might be empty. Always costs ₪99."],["Premium silence", "Silence, but with a logo."]];
 window.ADS=ADS; // store.js adds everyone's ads to this pool: [title, text, boost, id]
-// Each paid boost point gives its ad a 1% chance to be the one shown. Otherwise any ad, at random.
+// What is left of a boost: full for a week after the last payment, then 1% less every day.
+function boostNow(boost,at,now=Date.now()){
+  const late=at?Math.floor((now-at)/864e5)-7:0;
+  return Math.max((+boost||0)-Math.max(late,0),0);
+}
+window.boostNow=boostNow;
+// Without boosts every ad has the same chance. A boost adds percentage points (2% becomes 3%),
+// and the ads without a boost share what is left.
+function adChances(ads){
+  const base=100/ads.length,w=ads.map(a=>base+(a[2]||0)),free=ads.filter(a=>!(a[2]>0)).length;
+  const taken=w.reduce((t,x,i)=>t+(ads[i][2]>0?x:0),0);
+  if(free&&taken<100)return w.map((x,i)=>ads[i][2]>0?x:(100-taken)/free);
+  const sum=w.reduce((t,x)=>t+x,0);
+  return w.map(x=>x*100/sum);
+}
 function pickAd(){
-  const b=ADS.filter(a=>a[2]>0);
-  let r=Math.random()*Math.max(100,b.reduce((t,a)=>t+a[2],0));
-  for(const a of b){if(r<a[2])return a;r-=a[2]}
-  return ADS[Math.floor(Math.random()*ADS.length)];
+  const p=adChances(ADS);let r=Math.random()*100;
+  for(let i=0;i<ADS.length;i++){r-=p[i];if(r<0)return ADS[i]}
+  return ADS[ADS.length-1];
 }
 // Ads created in this browser, so their owner can boost them.
 const BOOST_MAX=12,BOOST_PRICE=1;
 function ownAds(){try{const l=JSON.parse(saved('myAds')||'[]');return Array.isArray(l)?l:[]}catch(e){return []}}
+function boostLabel(a){
+  const b=boostNow(a.boost,a.at);
+  if(!b)return 'normal chance';
+  const end=a.at+7*864e5;
+  return '+'+b+'% chance · '+(Date.now()<end?'full until '+new Date(end).toLocaleDateString('en-GB')+', then 1% less a day':'1% less every day');
+}
 function renderBoosts(onPaid){
   const el=document.getElementById('boosts');if(!el)return;
   const list=ownAds();
-  el.innerHTML=list.map((a,i)=>'<div class="adc"><small>Your ad · +'+(+a.boost||0)+'% chance to be shown</small><h4 dir="auto">'+esc(a.title)+'</h4><span dir="auto">'+esc(a.text)+'</span>'+
-    (a.boost>=BOOST_MAX?'<p class="fine">Maximum boost reached ('+money(BOOST_MAX*BOOST_PRICE)+').</p>':'<button class="btn btn-o" data-boost="'+i+'">Pay '+money(BOOST_PRICE)+' for +1% chance</button><p class="err"></p>')+'</div>').join('');
+  el.innerHTML=list.map((a,i)=>'<div class="adc"><small>Your ad · '+boostLabel(a)+'</small><h4 dir="auto">'+esc(a.title)+'</h4><span dir="auto">'+esc(a.text)+'</span>'+
+    ((a.paid||0)>=BOOST_MAX?'<p class="fine">Maximum boost reached ('+money(BOOST_MAX*BOOST_PRICE)+').</p>':'<button class="btn btn-o" data-boost="'+i+'">Pay '+money(BOOST_PRICE)+' for +1% ('+(a.paid||0)+'/'+BOOST_MAX+')</button><p class="err"></p>')+'</div>').join('');
   el.querySelectorAll('[data-boost]').forEach(btn=>btn.onclick=async()=>{
     const a=list[btn.dataset.boost];btn.disabled=true;
     try{
       if(!window.store)throw new Error('no store');
-      await window.store.boostAd(a.id);
+      Object.assign(a,await window.store.boostAd(a.id));
     }catch(err){
       console.warn('Could not boost the ad:',err);
       btn.disabled=false;btn.nextElementSibling.textContent="Couldn't boost the ad. You weren't charged. Try again later.";return;
     }
-    a.boost=(+a.boost||0)+1;saved('myAds',JSON.stringify(list));
+    saved('myAds',JSON.stringify(list));
     const p=ADS.find(x=>x[3]===a.id);if(p)p[2]=a.boost;
     renderBoosts(onPaid);onPaid(a);
   });
@@ -436,7 +455,7 @@ function paid(p){
   const liveBox=()=>{
     let box=document.getElementById('live');if(box)return box;
     main.innerHTML='<div id="live"></div>'+(c.adPrice?'<div class="pick" id="pick"><h3 class="fh">Create your own ad</h3><div id="boosts"></div>'+
-      '<button class="btn btn-o" id="adbuy">Create an ad for '+money(c.adPrice)+'</button><p class="fine">Each ad is paid separately. You can pay ₪1 for a 1% higher chance that others see your ad, up to ₪12 per ad.</p></div>':'');
+      '<button class="btn btn-o" id="adbuy">Create an ad for '+money(c.adPrice)+'</button><p class="fine">Each ad is paid separately. ₪1 adds 1% to the chance that your ad is shown (2% becomes 3%), up to ₪12 per ad. It lasts a week, then drops 1% a day.</p></div>':'');
     const boosted=a=>{if(!endSession)return;charge(BOOST_PRICE,'ad boost: '+a.title);save('active',true);live(false)};
     if(c.adPrice)renderBoosts(boosted);
     if(c.adPrice)document.getElementById('adbuy').onclick=()=>createAd(c.adPrice,a=>{
