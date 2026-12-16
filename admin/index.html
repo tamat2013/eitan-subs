@@ -61,7 +61,7 @@ td button{padding:5px 10px;font-size:.82rem}
     <h2>כל הקניות וההרשמות</h2>
     <div class="tw"><table><thead><tr><th>מי</th><th>מנוי</th><th>מצב</th><th>חיובים</th><th>סה״כ</th><th>לפח</th><th>פרסומות שיצר</th><th>התחיל</th><th>עדכון אחרון</th><th></th></tr></thead><tbody id="sessions"></tbody></table></div>
     <h2>מאגר הפרסומות של הגולשים</h2>
-    <div class="tw"><table><thead><tr><th>כותרת</th><th>טקסט</th><th>נוצרה</th><th></th></tr></thead><tbody id="ads"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>כותרת</th><th>טקסט</th><th>HTML</th><th>נוצרה</th><th></th></tr></thead><tbody id="ads"></tbody></table></div>
   </div>
   <p id="msg"></p>
 </div>
@@ -136,7 +136,7 @@ async function load() {
       "#" + String(s.buyer).slice(0, 6), s.planName, STATUS[s.status] || s.status,
       s.charges, money(s.total), s.lost, (s.ads || []).join("\n"), when(s.started), when(s.updated)
     ], remover("sessions", s.id))));
-    fill("ads", ads.docs.map(d => row([d.data().title, d.data().text, when(d.data().created)], remover("ads", d.id))));
+    fill("ads", ads.docs.map(d => row([d.data().title, d.data().text, d.data().html || "", when(d.data().created)], remover("ads", d.id))));
   } catch (e) {
     say(e.code === "permission-denied"
       ? "אין הרשאה. התחברת עם " + auth.currentUser?.email + ". בדוק שזה המייל שכתוב ב-Rules של Firestore."

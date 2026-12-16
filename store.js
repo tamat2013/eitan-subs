@@ -1,5 +1,5 @@
 // The shared ad pool and the purchase log (Firestore). Access rules are in firestore.rules.
-// Exposes window.store = { publishAd(title, text), boostAd(id), saveSession(id, data) }.
+// Exposes window.store = { publishAd(title, text, html), boostAd(id), saveSession(id, data) }.
 // Never send card details, full names or addresses here.
 import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, increment, getDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-lite.js";
 import { app } from "./firebase-app.js";
@@ -10,8 +10,8 @@ if (app) {
   let queue = Promise.resolve(); // writes go one by one, so a create always lands before its updates
 
   window.store = {
-    publishAd(title, text) {
-      return addDoc(collection(db, "ads"), { title, text, created: serverTimestamp() });
+    publishAd(title, text, html) {
+      return addDoc(collection(db, "ads"), { title, text, ...(html && { html }), created: serverTimestamp() });
     },
     // One paid boost: +1% on top of what is left of the earlier ones, and the week starts again.
     // The clock is read 10 minutes ahead, so a slightly slow clock never asks for more than the rules allow.
@@ -40,6 +40,6 @@ if (app) {
 
   // Everyone's ads join the built-in ones, for the Free plan and the support chat.
   getDocs(query(collection(db, "ads"), orderBy("created", "desc"), limit(100)))
-    .then(snap => snap.forEach(d => { const a = d.data(); window.ADS.push([String(a.title), String(a.text), window.boostNow(a.boost, a.boostedAt?.toMillis()), d.id]); }))
+    .then(snap => snap.forEach(d => { const a = d.data(); window.ADS.push([String(a.title), String(a.text), window.boostNow(a.boost, a.boostedAt?.toMillis()), d.id, String(a.html || "")]); }))
     .catch(e => console.warn("Could not load the ad pool:", (e && e.message) || e));
 }

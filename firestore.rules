@@ -11,11 +11,12 @@ service cloud.firestore {
 
     match /ads/{id} {
       allow read: if true;
-      allow create: if request.resource.data.keys().hasOnly(['title', 'text', 'created'])
+      allow create: if request.resource.data.keys().hasOnly(['title', 'text', 'html', 'created'])
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 60
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 200
+        && request.resource.data.get('html', '') is string && request.resource.data.get('html', '').size() <= 20000
         && request.resource.data.created == request.time;
       // A paid boost: at most 12 payments per ad. It is full for a week, then loses 1% a day.
       function boostNow() {

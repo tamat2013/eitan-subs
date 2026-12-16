@@ -139,6 +139,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 .admk .btn{width:100%;margin-top:10px}
 .admk .btn:disabled{opacity:.5;cursor:not-allowed}
 .adc{overflow-wrap:anywhere}
+.adf{display:block;width:100%;height:200px;border:0;border-radius:8px;background:#fff;margin-top:8px}
+.admk textarea#admk-html{font-family:ui-monospace,Consolas,monospace;font-size:.82rem}
 .m{overflow-wrap:anywhere}
 .chatbtn{position:fixed;right:20px;bottom:20px;z-index:30;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:14px 22px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 8px 24px #4f46e540}
 .chat{position:fixed;right:20px;bottom:20px;z-index:31;width:340px;max-width:calc(100vw - 40px);height:460px;max-height:calc(100vh - 40px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0f172a33;display:none;flex-direction:column;overflow:hidden}
@@ -219,7 +221,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
     <details><summary>What happens if I leave the payment page?</summary><p>Your plan stays active. A button in the corner takes you back to it. We remember you with a cookie until you cancel the plan. Payments continue while the site is open.</p></details>
     <details><summary>Why is Pro cheaper than Plus?</summary><p>Because ₪144 per minute is ₪2.40 per second, while Plus costs ₪12 per second.</p></details>
     <details><summary>Is there a plan without ads?</summary><p>No. The closest is Max, where the chance of an ad aims at 100% lower but never gets there. On Ultra the chance is 75% lower, on Premium 50% lower and on Pro 25% lower.</p></details>
-    <details><summary>Can I choose which ad I see?</summary><p>On Premium, Ultra and Max you can write your own ad. It costs ₪1,728 per ad on Premium, ₪144 per ad on Ultra and ₪12 per ad on Max. Every ad is paid separately, and it joins the ad pool that everyone sees. You still can't skip ads.</p></details>
+    <details><summary>Can I choose which ad I see?</summary><p>On Premium, Ultra and Max you can write your own ad, or upload your own HTML design. It costs ₪1,728 per ad on Premium, ₪144 per ad on Ultra and ₪12 per ad on Max. Every ad is paid separately, and it joins the ad pool that everyone sees. You still can't skip ads.</p></details>
     <details><summary>Can I make more people see my ad?</summary><p>Yes. When nobody pays, every ad has the same chance of being shown. Every ₪1 adds 1% to your ad's chance. For example, a 2% chance becomes 3%. Each shekel is paid separately, up to ₪12 (12%) per ad. The boost is full for a week after your last payment. Then it drops by 1% a day, until your ad is back at its normal chance.</p></details>
     <details><summary>Why is Premium more expensive than Pro?</summary><p>Because ₪144 per second is 60 times ₪144 per minute. For that you get 5x the questions and better luck against the ads.</p></details>
     <details><summary>Why does Ultra cost ₪1,728 per minute?</summary><p>Because that is 12 times Pro. For that you get 10x the questions and a 75% lower chance of an ad.</p></details>
@@ -264,7 +266,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
     <p class="lead">It joins the ad pool, so everyone who visits can get it. Don't include personal details.</p>
     <label class="f">Headline<input id="admk-title" dir="auto" maxlength="60" autocomplete="off" placeholder="Air in a can"></label>
     <label class="f">Ad text<textarea id="admk-text" dir="auto" maxlength="200" rows="3" placeholder="Fresh air, now in a can."></textarea></label>
-    <div class="adc"><small>Preview</small><h4 id="admk-pt" dir="auto"></h4><span id="admk-px" dir="auto"></span></div>
+    <label class="f">HTML design (optional): upload a file<input type="file" id="admk-file" accept=".html,.htm,text/html"></label>
+    <label class="f">or paste the code<textarea id="admk-html" dir="ltr" maxlength="20000" rows="4" spellcheck="false" placeholder="<h1>Air in a can</h1>"></textarea></label>
+    <div class="adc"><small>Preview</small><h4 id="admk-pt" dir="auto"></h4><span id="admk-px" dir="auto"></span><div id="admk-ph"></div></div>
     <p class="err" id="admk-err"></p>
     <button class="btn btn-p" id="admk-pay"></button>
     <button type="button" class="btn btn-o" id="admk-close">Not now</button>
@@ -276,7 +280,11 @@ window.track=window.track||function(){};
 const co=document.getElementById('co'),main=document.getElementById('co-main'),sum=document.getElementById('co-sum');
 const DEBUG=new URLSearchParams(location.search).has('debug'); // add ?debug to the URL to test (99% trash chance)
 const ADS=[["Bottled water","Water you can also get from the tap. Now only ₪12."],["Solid soap","Because liquid is so last year."],["Smart socks","They aren't smart, but they are socks."],["Course: how not to get annoyed by ads","3 payments of ₪499."],["Air in a can", "Fresh air, now in a can. The old air is free, but this one is canned."],["Invisible umbrella", "Never gets lost. Never keeps you dry."],["Left-handed spoon", "Also works with the right hand."],["Cloud storage", "Real clouds. Bring a ladder."],["Pre-owned water", "Barely used. One careful owner."],["Square wheels", "Smooth ride in theory."],["Silent alarm clock", "You will not hear it ring."],["Extra Monday", "Add a 8th day to your week. Only Mondays."],["Salt-free salt", "Tastes like nothing, on purpose."],["Digital paper", "Print it and get paper. Very modern."],["Dry water", "Zero wet. Free shipping."],["Subs Insurance", "Insure your subscription against your subscription."],["Left sock only", "Sold as a single item."],["Used clouds", "Slightly rained on."],["Mystery box", "Might be empty. Always costs ₪99."],["Premium silence", "Silence, but with a logo."]];
-window.ADS=ADS; // store.js adds everyone's ads to this pool: [title, text, boost, id]
+window.ADS=ADS; // store.js adds everyone's ads to this pool: [title, text, boost, id, html]
+// Visitors' HTML is untrusted: the empty sandbox blocks scripts, links and forms, and the CSP allows only styles and images.
+function adFrame(html){
+  return html?'<iframe class="adf" sandbox="" title="Ad" srcdoc="'+esc('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src https: data:">'+html)+'"></iframe>':'';
+}
 // What is left of a boost: full for a week after the last payment, then 1% less every day.
 function boostNow(boost,at,now=Date.now()){
   const late=at?Math.floor((now-at)/864e5)-7:0;
@@ -309,7 +317,7 @@ function boostLabel(a){
 function renderBoosts(onPaid){
   const el=document.getElementById('boosts');if(!el)return;
   const list=ownAds();
-  el.innerHTML=list.map((a,i)=>'<div class="adc"><small>Your ad · '+boostLabel(a)+'</small><h4 dir="auto">'+esc(a.title)+'</h4><span dir="auto">'+esc(a.text)+'</span>'+
+  el.innerHTML=list.map((a,i)=>'<div class="adc"><small>Your ad · '+boostLabel(a)+'</small><h4 dir="auto">'+esc(a.title)+'</h4><span dir="auto">'+esc(a.text)+'</span>'+adFrame(a.html)+
     ((a.paid||0)>=BOOST_MAX?'<p class="fine">Maximum boost reached ('+money(BOOST_MAX*BOOST_PRICE)+').</p>':'<button class="btn btn-o" data-boost="'+i+'">Pay '+money(BOOST_PRICE)+' for +1% ('+(a.paid||0)+'/'+BOOST_MAX+')</button><p class="err"></p>')+'</div>').join('');
   el.querySelectorAll('[data-boost]').forEach(btn=>btn.onclick=async()=>{
     const a=list[btn.dataset.boost];btn.disabled=true;
@@ -353,27 +361,33 @@ function restoreSub(P){
 }
 const admk=document.getElementById('admk');
 function createAd(price,onPublished){
-  const $=id=>document.getElementById('admk-'+id),t=$('title'),x=$('text');
-  const preview=()=>{$('pt').textContent=t.value||'Your headline';$('px').textContent=x.value||'Your text'};
-  t.value=x.value='';$('err').textContent='';preview();t.oninput=x.oninput=preview;
+  const $=id=>document.getElementById('admk-'+id),t=$('title'),x=$('text'),h=$('html'),f=$('file');
+  const preview=()=>{$('pt').textContent=t.value||'Your headline';$('px').textContent=x.value||'Your text';$('ph').innerHTML=adFrame(h.value)};
+  t.value=x.value=h.value=f.value='';$('err').textContent='';preview();t.oninput=x.oninput=h.oninput=preview;
+  f.onchange=async()=>{
+    const file=f.files[0];if(!file)return;
+    const code=await file.text();
+    if(code.length>h.maxLength){f.value='';return $('err').textContent='The file is too big. The limit is 20,000 characters.'}
+    h.value=code;$('err').textContent='';preview();
+  };
   $('pay').disabled=false;$('pay').textContent='Pay '+money(price)+' and publish';
   $('close').onclick=()=>admk.close();
   $('form').onsubmit=async e=>{
     e.preventDefault();
-    const a=[t.value.trim(),x.value.trim()];
+    const a=[t.value.trim(),x.value.trim()],html=h.value.trim();
     if(!a[0])return $('err').textContent='Write a headline.';
     if(!a[1])return $('err').textContent='Write the ad text.';
     $('err').textContent='';$('pay').disabled=true;
     let ref;
     try{
       if(!window.store)throw new Error('no store');
-      ref=await Promise.race([window.store.publishAd(a[0],a[1]),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),15000))]);
+      ref=await Promise.race([window.store.publishAd(a[0],a[1],html),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),15000))]);
     }catch(err){
       console.warn('Could not publish the ad:',err);
       $('pay').disabled=false;return $('err').textContent="Couldn't publish the ad. You weren't charged. Try again later.";
     }
-    saved('myAds',JSON.stringify([{id:ref.id,title:a[0],text:a[1],boost:0}].concat(ownAds())));
-    ADS.push([a[0],a[1],0,ref.id]);admk.close();onPublished(a);
+    saved('myAds',JSON.stringify([{id:ref.id,title:a[0],text:a[1],html,boost:0}].concat(ownAds())));
+    ADS.push([a[0],a[1],0,ref.id,html]);admk.close();onPublished(a);
   };
   admk.showModal();
 }
@@ -395,7 +409,7 @@ function free(p){
   subView=false;
   const a=pickAd();
   summary(p,[['Plan','Free'],['Questions per day','Random, 1-20'],['Ads','100%']],['Due today','₪0']);
-  main.innerHTML='<h2>Create your free account</h2><p class="lead">Your ad plays first. Then you can finish sign-up.</p><div class="adc"><small>Ad</small><h4>'+esc(a[0])+'</h4>'+esc(a[1])+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="go" disabled>Finish sign-up</button><p class="fine">Ads can\'t be skipped.</p>';
+  main.innerHTML='<h2>Create your free account</h2><p class="lead">Your ad plays first. Then you can finish sign-up.</p><div class="adc"><small>Ad</small><h4>'+esc(a[0])+'</h4>'+esc(a[1])+adFrame(a[4])+'</div><div class="pb"><i></i></div><button class="btn btn-p" id="go" disabled>Finish sign-up</button><p class="fine">Ads can\'t be skipped.</p>';
   show();
   bar(5,()=>{const g=document.getElementById('go');if(!g)return;g.disabled=false;
     g.onclick=()=>{record(rid(),{planId:p.id,planName:p.name,status:'signed up'});track('sign_up',{plan_id:p.id,plan_name:p.name});main.innerHTML='<div class="ok">'+CHECK+'<div><h2>You\'re signed up</h2></div></div><p class="lead">Tomorrow you get a random number of questions from 1-20, with an ad before every answer.</p><button class="btn btn-p" id="done">Done</button>';document.getElementById('done').onclick=hide};
@@ -578,15 +592,16 @@ function renderCalc(P){
     e.preventDefault();const q=inp.value.trim();if(!q||btn.disabled)return;
     add('u',q);inp.value='';btn.disabled=true;
     const a=pickAd();let n=4,ans=null,done=false;
-    const ad=add('a','Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')');
+    const ad=add('a',''),line=ad.appendChild(document.createElement('span'));
+    line.textContent='Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')';ad.insertAdjacentHTML('beforeend',adFrame(a[4]));msgs.scrollTop=msgs.scrollHeight;
     hist.push({role:'user',parts:[{text:q}]});
     (window.askSupportAI?window.askSupportAI(hist.slice(-11)):Promise.reject(new Error('no ai')))
       .then(t=>{hist.push({role:'model',parts:[{text:t}]});return t})
       .catch(e=>{console.warn('Support AI failed:',e&&e.message||e);hist.pop();return 'Have you tried turning it off and on again?'})
       .then(t=>{ans=t;if(done)finish()});
     const finish=()=>{ad.remove();add('b',ans);btn.disabled=false;inp.focus()};
-    const t=setInterval(()=>{n--;if(n>0)ad.textContent='Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')';
-      else{clearInterval(t);done=true;if(ans!==null)finish();else ad.textContent='Ad: '+a[0]+'. '+a[1]+' (almost there...)'}},1000);
+    const t=setInterval(()=>{n--;if(n>0)line.textContent='Ad: '+a[0]+'. '+a[1]+' (answer in '+n+')';
+      else{clearInterval(t);done=true;if(ans!==null)finish();else line.textContent='Ad: '+a[0]+'. '+a[1]+' (almost there...)'}},1000);
   };
 })();
 const CK='<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
