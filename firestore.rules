@@ -17,6 +17,11 @@ service cloud.firestore {
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 200
         && request.resource.data.created == request.time;
+      // A paid boost: one more percent at a time, up to 12, and nothing else may change.
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['boost'])
+        && request.resource.data.boost is int
+        && request.resource.data.boost == resource.data.get('boost', 0) + 1
+        && request.resource.data.boost <= 12;
       allow delete: if isManager();
     }
 
